@@ -9,3 +9,4 @@ data/smoke*.txt
 .env.local
 data/seo-report.*
 data/*.log
+.bale.local

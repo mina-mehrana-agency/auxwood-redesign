@@ -1,5 +1,5 @@
 // Prints the chat ids that recently wrote to the Bale bot (Bale keeps the last 2000 updates for 24 hours).
-// 1) put BALE_TOKEN=... in .env.local   2) send /start (or any text) to the bot from the account or group
+// 1) put BALE_TOKEN=... in .bale.local   2) send /start (or any text) to the bot from the account or group
 // that should receive the leads   3) run: node tools/bale-chat-id.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,14 +7,14 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 let token = process.env.BALE_TOKEN || '';
-for (const f of ['.env.local', '.env']) {
+for (const f of ['.bale.local', '.env.local', '.env']) {
   const p = path.join(ROOT, f);
   if (token || !fs.existsSync(p)) continue;
   const m = fs.readFileSync(p, 'utf8').match(/^\s*BALE_TOKEN\s*=\s*["']?([^"'\r\n]+)/m);
   if (m) token = m[1].trim();
 }
 if (!token) {
-  console.error('BALE_TOKEN not found. Add it to .env.local first.');
+  console.error('BALE_TOKEN not found. Add it to .bale.local first.');
   process.exit(1);
 }
 const base = `https://tapi.bale.ai/bot${token}`;

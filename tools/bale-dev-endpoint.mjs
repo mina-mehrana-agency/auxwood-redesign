@@ -1,6 +1,6 @@
 // Local stand-in for the AUX Bale Leads WordPress plugin, so the "save picture" flow can be tested on localhost.
 // Answers POST /wp-json/aux-bale/v1/lead exactly like the plugin: checks the phone, keeps a copy of the lead
-// under .leads/, and sends the picture + details to the Bale bot(s) in BALE_TOKEN / BALE_CHAT_ID (.env.local).
+// under .leads/, and sends the picture + details to the Bale bot(s) in BALE_TOKEN / BALE_CHAT_ID (.bale.local).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +13,8 @@ const hits = new Map(); // ip -> [timestamps]
 
 function env() {
   const out = {};
-  for (const f of ['.env.local', '.env']) {
+  // .bale.local first: Vite restarts the dev server whenever a .env file changes, so the secrets live elsewhere.
+  for (const f of ['.bale.local', '.env.local', '.env']) {
     const p = path.join(ROOT, f);
     if (!fs.existsSync(p)) continue;
     for (const line of fs.readFileSync(p, 'utf8').split(/\r?\n/)) {
@@ -123,7 +124,7 @@ export function baleDevEndpoint() {
     let result = { sent: false, errors: ['not configured'] };
     if (cfg.token && cfg.chats.length) result = await sendBale(cfg, text, jpeg);
     fs.writeFileSync(baseName + '.json', JSON.stringify({ phone, items: data.items, page: data.page, caption: text, ...result }, null, 2));
-    if (!cfg.token || !cfg.chats.length) return reply(503, { ok: false, stored: true, message: 'Bale bot not configured (BALE_TOKEN / BALE_CHAT_ID in .env.local)' });
+    if (!cfg.token || !cfg.chats.length) return reply(503, { ok: false, stored: true, message: 'Bale bot not configured (BALE_TOKEN / BALE_CHAT_ID in .bale.local)' });
     return reply(200, { ok: true, sent: result.sent, ...(result.sent ? {} : { errors: result.errors }) });
   };
   // Run before Astro's own middleware: Astro puts its trailing-slash check first in a post hook,
