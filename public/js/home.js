@@ -4,27 +4,32 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const faNum = (n) => n.toLocaleString('en-US').replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]).replace(/,/g, '٬');
 
-// Hero: the photo layers drift a little toward the pointer and apart while scrolling, each by its --depth (no tilt).
+// Hero: the stack leans toward the pointer; scrolling pulls the cards apart in depth.
 const scene = document.getElementById('scene');
 const stack = document.getElementById('stack');
-if (scene && stack && !reduce) {
-  let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+if (scene && !reduce) {
+  let rx = 7, ry = -16, tx = 7, ty = -16, raf = 0;
   const loop = () => {
-    x += (tx - x) * 0.08; y += (ty - y) * 0.08;
-    stack.style.setProperty('--px', x.toFixed(3));
-    stack.style.setProperty('--py', y.toFixed(3));
-    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.002 ? requestAnimationFrame(loop) : 0;
+    rx += (tx - rx) * 0.08; ry += (ty - ry) * 0.08;
+    stack.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+    stack.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+    raf = Math.abs(tx - rx) + Math.abs(ty - ry) > 0.02 ? requestAnimationFrame(loop) : 0;
   };
+  stack.style.transition = 'none';
   if (fine) {
     addEventListener('pointermove', (e) => {
       const b = scene.getBoundingClientRect();
       if (b.bottom < 0) return;
-      tx = clamp((e.clientX - b.left) / b.width, -0.5, 1.5) - 0.5;
-      ty = clamp((e.clientY - b.top) / b.height, -0.5, 1.5) - 0.5;
+      const x = clamp((e.clientX - b.left) / b.width, -0.5, 1.5) - 0.5;
+      const y = clamp((e.clientY - b.top) / b.height, -0.5, 1.5) - 0.5;
+      ty = -16 + x * 14; tx = 7 - y * 9;
       if (!raf) raf = requestAnimationFrame(loop);
     }, { passive: true });
   }
-  const onScroll = () => stack.style.setProperty('--sy', clamp(scrollY / (innerHeight * 0.9)).toFixed(3));
+  const onScroll = () => {
+    const p = clamp(scrollY / (innerHeight * 0.9));
+    stack.style.setProperty('--spread', (p * 140).toFixed(1) + 'px');
+  };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 }
