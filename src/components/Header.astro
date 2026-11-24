@@ -11,18 +11,35 @@ const kind = (m: MenuItem) => {
   if (m.href.startsWith('/product-cat/')) return 'tiles';
   return 'small';
 };
+// Menu pictures: hand-picked real AUX project photos without the "AUX" watermark pattern
+// (the 2025/07 "…-cabinet-N.jpg" series carries it), one per cabinet category.
+const U = '/wp-content/uploads/';
+const MENU_IMG: Record<string, string> = {
+  '/product-cat/aluminum-cabinet/': U + '2026/01/Screenshot-2026-01-05-at-1.16.00-PM.png',
+  '/product-cat/cabinet-without-handles/': U + '2026/08/IMG_6984-1-960x640.webp',
+  '/product-cat/wooden-cabinet/': U + '2026/07/IMG_6345.webp',
+  '/product-cat/wood-veneer-cabinet/': U + '2026/07/Artboard-81-8-1.webp',
+  '/product-cat/classic-cabinet/': U + '2025/07/Curved-cabinet-25-960x651.jpg',
+  '/product-cat/modern-cabinet/': U + '2026/10/IMG_7692.webp',
+  '/product-cat/membrane-cabinet/': U + '2026/07/IMG_6463-960x640.webp',
+  '/product-cat/curved-cabinet/': U + '2023/11/IMG_6827-960x640.jpg',
+  '/product-cat/neoclassic-cabinet/': U + '2026/07/IMG_6176-960x640.webp',
+  '/kitchen-cabinet/': U + '2026/07/Artboard-81-5.webp',
+  products: U + '2026/07/IMG_6050.webp',
+};
 const tileFor = (href: string) => {
+  if (MENU_IMG[href]) return MENU_IMG[href];
   const cat = cabinetCats.find((c) => c.path === href);
   const first = cat ? cabinetsIn(cat.id)[0] : undefined;
   return first ? cardImage(first) : '';
 };
 const isCurrent = (m: MenuItem) => m.href === current || (m.children || []).some((c) => c.href === current || (c.children || []).some((g) => g.href === current));
 const megaImage = (m: MenuItem) => {
+  if (MENU_IMG[m.href]) return MENU_IMG[m.href];
   const p = pageByPath(m.href);
   return p?.images?.[0]?.src || p?.ogImage || '';
 };
-const products = menu.find((m) => kind(m) === 'mega' && m.href === '#');
-const productsImage = pageByPath('/products/monabat/')?.images?.[0]?.src || '';
+const productsImage = MENU_IMG.products;
 ---
 <a class="skip" href="#main">رفتن به محتوا</a>
 <header class="nav" id="nav" data-current={current}>
@@ -82,7 +99,7 @@ const productsImage = pageByPath('/products/monabat/')?.images?.[0]?.src || '';
         <a class="tiles__all" href={m.href}><span>{m.label}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         {m.children!.map((c) => (
           <a class="tile" href={c.href}>
-            <span class="tile__img">{tileFor(c.href) && <img src={tileFor(c.href)} alt="" loading="lazy" />}</span>
+            <span class:list={['tile__img', { 'tile__img--product': /\.png$/i.test(tileFor(c.href)) }]}>{tileFor(c.href) && <img src={tileFor(c.href)} alt="" loading="lazy" />}</span>
             <span>{c.label}</span>
           </a>
         ))}
@@ -135,5 +152,8 @@ const productsImage = pageByPath('/products/monabat/')?.images?.[0]?.src || '';
   .tile__img { display: block; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: var(--sand); }
   .tile__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
   .tile:hover .tile__img img { transform: scale(1.06); }
+  /* a single door photographed on white (aluminium frames) sits whole on a light card */
+  .tile__img--product { background: radial-gradient(100% 100% at 50% 30%, #fff, #ebe6de); }
+  .tile__img--product img { object-fit: contain; padding: 8px; }
   .tile:hover { color: var(--wood); }
 </style>

@@ -75,7 +75,8 @@ function needed(n: string) {
 function calcPrice() {
   const style = val('select-2'), material = val('select-3'), shape = val('select-4');
   let price = 0;
-  if (material === 'polish') price = 55000000;
+  // frameless has no price in the live formula; Mina set it like polish (2026-11-24)
+  if (material === 'polish' || material === 'frameless') price = 55000000;
   else if (style === 'classic') { if (material === 'polyurethane') price = 55000000; if (material === 'memberane') price = 45000000; }
   else if (style === 'neoclassic') { if (material === 'polyurethane') price = 50000000; if (material === 'memberane') price = 40000000; }
   else if (style === 'modern') { if (material === 'memberane') price = 35000000; if (material === 'polyurethane') price = 45000000; }
