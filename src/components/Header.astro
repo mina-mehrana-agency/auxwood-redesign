@@ -1,7 +1,18 @@
 ---
-import { chrome, cabinetCats, cabinetsIn, cardImage, pageByPath, type MenuItem } from '../lib/site';
+import { chrome, cabinetCats, cabinetsIn, cardImage, pageByPath, CONTACT, type MenuItem } from '../lib/site';
 const { current = '/' } = Astro.props as { current?: string };
-const menu = chrome.menu;
+// Catalogue menu (Mina 2026-11-24): first the catalogues in the Bale channel, then the PDFs as «دانلود مستقیم …».
+const menu = chrome.menu.map((m) => m.href === '/catalogue/' && m.children?.length ? {
+  ...m,
+  children: [
+    { label: 'دریافت کاتالوگ ها در بله', href: CONTACT.bale },
+    ...m.children.map((c) => ({ ...c, label: c.label.replace(/^دانلود کاتالوگ/, 'دانلود مستقیم کاتالوگ') })),
+  ],
+} : m);
+const isBale = (href: string) => href === CONTACT.bale;
+const external = (href: string) => /\.pdf$/i.test(href) || isBale(href);
+// Bale's mark: the green bubble with its white check, small
+const baleLogo = '<svg class="bale-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00b894" d="M2.5 2.5h10a9.5 9.5 0 1 1-9.5 9.5L2.5 2.5Z"/><path fill="#fff" d="m8.77 11.3 2.17 2.1 4.63-5.04 2.06 1.89-6.57 7.16-4.24-4.1Z"/></svg>';
 const chev = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // Which panel each top item opens.
@@ -108,8 +119,9 @@ const productsImage = MENU_IMG.products;
   ) : kind(m) === 'small' ? (
     <div class="panel panel--small glass" id={`panel-${i}`} data-lg data-small>
       {m.children!.map((c) => (
-        <a href={c.href} {...(/\.pdf$/i.test(c.href) ? { target: '_blank', rel: 'noopener' } : {})}>
+        <a href={c.href} class:list={{ 'panel__bale': isBale(c.href) }} {...(external(c.href) ? { target: '_blank', rel: 'noopener' } : {})}>
           <span>{c.label}</span>
+          {isBale(c.href) && <Fragment set:html={baleLogo} />}
           {/\.pdf$/i.test(c.href) && <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>}
         </a>
       ))}
@@ -130,7 +142,7 @@ const productsImage = MENU_IMG.products;
             {c.href !== '#' ? <a href={c.href}><b>{c.label}</b></a> : <b>{c.label}</b>}
             {c.children.map((g) => <a href={g.href}>{g.label}</a>)}
           </>
-        ) : <a href={c.href}>{c.label}</a>)}
+        ) : isBale(c.href) ? <a class="sub__bale" href={c.href} target="_blank" rel="noopener"><span>{c.label}</span><Fragment set:html={baleLogo} /></a> : <a href={c.href}>{c.label}</a>)}
       </div>
     </details>
   ))}
@@ -156,4 +168,9 @@ const productsImage = MENU_IMG.products;
   .tile__img--product { background: radial-gradient(100% 100% at 50% 30%, #fff, #ebe6de); }
   .tile__img--product img { object-fit: contain; padding: 8px; }
   .tile:hover { color: var(--wood); }
+  /* the Bale channel row heads the catalogue menu; a thin line sets it apart from the direct downloads */
+  .panel__bale { margin-bottom: 6px; position: relative; font-weight: 500; }
+  .panel__bale::after { content: ''; position: absolute; inset: auto 14px -4px; height: 1px; background: rgb(22 23 26 / 0.08); }
+  .sub__bale { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  :global(.bale-logo) { width: 18px; height: 18px; flex: none; }
 </style>

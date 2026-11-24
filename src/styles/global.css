@@ -290,6 +290,12 @@ p { margin: 0; }
 .prose .tilegrid__item figure.solo img { width: 100%; max-height: none; aspect-ratio: 1; object-fit: cover; border-radius: 16px; box-shadow: none; }
 .prose .tilegrid__item > :not(figure) { margin: 0; padding: 0 4px; font-size: 15px; font-weight: 700; color: var(--ink); text-align: center; }
 .prose .tilegrid__item a { text-decoration: none; color: inherit; }
+/* a linked tile: the whole card (picture and title) opens the page */
+.prose .tilegrid__item:has(a.imglink) { position: relative; cursor: pointer; }
+.prose .tilegrid__item a.imglink::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 24px; }
+.prose .tilegrid__item:has(a.imglink) > :not(figure) { transition: color 0.2s ease; }
+.prose .tilegrid__item:has(a.imglink):hover > :not(figure) { color: var(--wood); }
+.prose .tilegrid__item a.imglink:focus-visible::after { outline: 2px solid var(--wood); outline-offset: 3px; }
 .prose .downloads { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
 .prose .downloads p { margin: 0; }
 .prose .downloads a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; font-weight: 500; }
