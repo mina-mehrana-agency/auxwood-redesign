@@ -35,12 +35,12 @@ function floorTexture() {
   const c = document.createElement('canvas');
   c.width = c.height = 512;
   const g = c.getContext('2d');
-  g.fillStyle = '#c9bfb1';
+  g.fillStyle = '#5f5850';
   g.fillRect(0, 0, 512, 512);
   const rnd = mulberry(3);
   for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
-    const v = 200 + Math.floor(rnd() * 12);
-    g.fillStyle = `rgb(${v},${v - 4},${v - 10})`;
+    const v = 104 + Math.floor(rnd() * 10);
+    g.fillStyle = `rgb(${v},${v - 6},${v - 13})`;
     g.fillRect(i * 256 + 2, j * 256 + 2, 252, 252);
   }
   const t = new THREE.CanvasTexture(c);
@@ -111,7 +111,8 @@ export function createKitchen(host) {
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#e9e2d8');
+  // Mid-tone warm grey backdrop: light doors (cream, white, sage) stand out, dark modern doors still read.
+  scene.background = new THREE.Color('#8d857b');
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.45;
@@ -135,7 +136,7 @@ export function createKitchen(host) {
 
   const tex = { marble: marbleTexture(), floor: floorTexture() };
   const M = {
-    wall: new THREE.MeshStandardMaterial({ color: '#ddd5ca', roughness: 0.95, envMapIntensity: 0.5 }),
+    wall: new THREE.MeshStandardMaterial({ color: '#a0978c', roughness: 0.95, envMapIntensity: 0.5 }),
     floor: new THREE.MeshStandardMaterial({ map: tex.floor, roughness: 0.55, envMapIntensity: 0.6 }),
     carcass: new THREE.MeshStandardMaterial({ color: '#d6cec2', roughness: 0.7 }),
     plinth: new THREE.MeshStandardMaterial({ color: '#222326', roughness: 0.6 }),
