@@ -10,3 +10,6 @@ data/smoke*.txt
 data/seo-report.*
 data/*.log
 .bale.local
+
+# third-party reels used only as local placeholders for the home stories (never deploy)
+public/stories/reel-*
