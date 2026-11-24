@@ -31,15 +31,6 @@ const checkout = (lp?.l || []).includes('/checkout/');
 const irr = (n: number) => `${Math.round(n).toLocaleString('en-US').replace(/,/g, '،')}ریال`;
 const range = (x: any) => (x.min && x.max && x.min !== x.max ? { lo: irr(x.min), hi: irr(x.max) } : null);
 const pr = range(p as any);
-const url = 'https://auxwood.com' + encodeURI(p.path);
-const t = encodeURIComponent(p.name).replace(/%20/g, '+');
-const share = [
-  ['Facebook', `https://www.facebook.com/sharer.php?u=${url}`],
-  ['Twitter', `https://twitter.com/intent/tweet?text=${t}&url=${url}`],
-  ['LinkedIn', `https://www.linkedin.com/shareArticle?mini=true&url=${url}&title=${t}`],
-  ['Google +', `https://plus.google.com/share?url=${url}`],
-  ['Email', `mailto:?subject=${t}&body=${url}`],
-];
 const productOf = (href: string) => products.find((x) => x.path === href) as any;
 ---
 <Base title={p.name} current={p.path}>
@@ -80,7 +71,6 @@ const productOf = (href: string) => products.find((x) => x.path === href) as any
             <a class="btn btn--ghost" href="/contact-us/">تماس با ما</a>
           </div>
           {catInfo && <p class="pd__meta">دسته: <a href={catInfo.path} rel="tag">{catInfo.name}</a></p>}
-          <div class="pd__share">{share.map(([n, h]) => <a href={h} target="_blank" rel="noopener noreferrer nofollow" title={n}>{n}</a>)}</div>
           {p.sku && <p class="muted" style="margin-top:16px;font-size:13px">کد: {p.sku}</p>}
           {nav.length > 0 && (
             <div class="pd__nav">
@@ -151,8 +141,6 @@ const productOf = (href: string) => products.find((x) => x.path === href) as any
   .pd__top { margin-bottom: 18px; }
   .pd__meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
   .pd__meta a { color: var(--wood); }
-  .pd__share { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-  .pd__share a { padding: 4px 10px; border-radius: 999px; font-size: 12px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); direction: ltr; }
   .tile__price { font-size: 12.5px; color: var(--ink-2); direction: rtl; }
   .tile__call { margin-top: auto; font-size: 12.5px; color: var(--wood); font-weight: 500; }
   .pd__h1 { font-size: 14px; font-weight: 500; color: var(--muted); }
