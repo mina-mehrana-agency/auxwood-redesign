@@ -9,6 +9,7 @@ import productCatsJson from '../../data/product-cats.json';
 import cabinetsJson from '../../data/cabinets.json';
 import cabinetCatsJson from '../../data/cabinet-cats.json';
 import projectsJson from '../../data/projects.json';
+import branchesJson from '../../data/branches.json';
 
 export type Heading = { level: number; text: string };
 export type MenuItem = { label: string; href: string; children?: MenuItem[] };
@@ -30,6 +31,8 @@ export const productCats = productCatsJson as Cat[];
 export const cabinets = cabinetsJson as Cabinet[];
 export const cabinetCats = cabinetCatsJson as Cat[];
 export const projects = (projectsJson as Project[]).slice().sort((a, b) => b.date.localeCompare(a.date));
+// designer ("مجری") pages, read field by field from the live site (tools/fetch-branches.mjs)
+export const branches = branchesJson as any[];
 
 export const pageByPath = (p: string) => pages.find((x) => x.path === p);
 
@@ -89,7 +92,7 @@ export function enhance(html: string) {
     let k = i; const pdfs: string[] = [];
     while (k < blocks.length && isPdf(blocks[k])) pdfs.push(blocks[k++]);
     if (pdfs.length >= 2) { out.push(`<div class="downloads">${pdfs.join('')}</div>`); i = k; continue; }
-    out.push(blocks[i]); i++;
+    out.push(blocks[i].startsWith('<table') ? `<div class="table-wrap">${blocks[i]}</div>` : blocks[i]); i++;
   }
   return out.join('\n');
 }

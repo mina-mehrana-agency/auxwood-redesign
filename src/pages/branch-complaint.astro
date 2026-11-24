@@ -1,0 +1,296 @@
+---
+// Complaint form about a designer: the live Gravity Form's fields, labels, required marks and button.
+// Every field is checked on the page (name = letters only, phones = 11 digits with the leading 0) and the
+// designer is picked from the site's designers. Sent to the Bale bot through the AUX Bale Leads plugin route
+// (POST /wp-json/aux-bale/v1/complaint; the local dev server answers the same route, tools/bale-dev-endpoint.mjs).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { pageByPath, branches, fa } from '../lib/site';
+const page = pageByPath('/branch-complaint/')!;
+const thumb = (src: string) => (src || '').replace(/(\.[a-z0-9]+)$/i, '-150x150$1');
+const designers = branches
+  .map((b: any) => ({ name: String(b.name || ''), code: String(b.code || ''), logo: thumb(b.logo?.src || '') }))
+  .filter((d) => d.name)
+  .sort((a, b) => a.name.localeCompare(b.name, 'fa'));
+type F = { name: string; label: string; req: boolean; type: string; auto: string; check: string; max: number; ph?: string };
+const PH = '۰۹۱۲۳۴۵۶۷۸۹';
+const before: F[] = [
+  { name: 'input_9', label: 'نام و نام خانوادگی شما', req: true, type: 'text', auto: 'name', check: 'name', max: 60 },
+  { name: 'input_4', label: 'شماره تماس شما', req: true, type: 'tel', auto: 'tel', check: 'phone', max: 16, ph: PH },
+  { name: 'input_5', label: 'آدرس ایمیل شما', req: false, type: 'email', auto: 'email', check: 'email', max: 100, ph: 'name@gmail.com' },
+];
+const after: F[] = [
+  { name: 'input_8', label: 'شماره تماس مجری', req: true, type: 'tel', auto: 'off', check: 'phone', max: 16, ph: PH },
+  { name: 'input_7', label: 'آدرس پروژه انجام شده', req: true, type: 'text', auto: 'off', check: 'text', max: 200 },
+];
+---
+<Base title={page.seoTitle} description={page.description} current="/branch-complaint/">
+  <PageHero title={page.h1 || 'فرم شکایت از مجریان'} path="/branch-complaint/" simple />
+  <section class="section" style="padding-top:24px">
+    <div class="wrap">
+      <h2 class="vh">فرم شکایت از مجریان</h2>
+      <div class="vh"><p><a href="/author/auxwood/">سیما گودرزی</a></p><p>1403-01-15T10:41:14+03:30</p></div>
+      <form class="cf rv" id="cf" novalidate>
+        <h2 class="cf__title">فرم شکایت از مجریان</h2>
+        <div class="cf__grid">
+          {before.map((f) => (
+            <label class="cf__field" data-field={f.name}>
+              <span>{f.label}{f.req && <em> (ضروری)</em>}</span>
+              <input name={f.name} type={f.type} autocomplete={f.auto} required={f.req} maxlength={f.max} placeholder={f.ph}
+                data-check={f.check} aria-describedby={`e-${f.name}`} inputmode={f.type === 'tel' ? 'tel' : undefined}
+                dir={f.type === 'email' || f.type === 'tel' ? 'ltr' : undefined} />
+              <small class="cf__err" id={`e-${f.name}`} hidden></small>
+            </label>
+          ))}
+          <div class="cf__field" data-field="input_6">
+            <span id="dd-l">نام مجری موردنظر<em> (ضروری)</em></span>
+            <div class="dd">
+              <button type="button" class="dd__btn" id="dd-b" aria-haspopup="listbox" aria-expanded="false" aria-controls="dd-list" aria-labelledby="dd-l dd-v" aria-describedby="e-input_6">
+                <i class="dd__logo" aria-hidden="true"></i>
+                <span class="dd__val" id="dd-v">انتخاب کنید</span>
+                <svg class="dd__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <ul class="dd__list" id="dd-list" role="listbox" aria-labelledby="dd-l" tabindex="-1" hidden>
+                {designers.map((d, i) => (
+                  <li role="option" id={`dd-o${i}`} aria-selected="false" data-value={d.name}>
+                    <i class="dd__logo" style={`background-image:url('${d.logo}')`} aria-hidden="true"></i>
+                    <span>{d.name}</span>
+                    {d.code && <small>کدهمکار {fa(d.code)}</small>}
+                  </li>
+                ))}
+              </ul>
+              <input type="hidden" name="input_6" data-check="designer" />
+            </div>
+            <small class="cf__err" id="e-input_6" hidden></small>
+          </div>
+          {after.map((f) => (
+            <label class="cf__field" data-field={f.name}>
+              <span>{f.label}{f.req && <em> (ضروری)</em>}</span>
+              <input name={f.name} type={f.type} autocomplete={f.auto} required={f.req} maxlength={f.max} placeholder={f.ph}
+                data-check={f.check} aria-describedby={`e-${f.name}`} inputmode={f.type === 'tel' ? 'tel' : undefined}
+                dir={f.type === 'email' || f.type === 'tel' ? 'ltr' : undefined} />
+              <small class="cf__err" id={`e-${f.name}`} hidden></small>
+            </label>
+          ))}
+          <label class="cf__field cf__field--wide" data-field="input_3">
+            <span>توضیحات<em> (ضروری)</em></span>
+            <textarea name="input_3" rows="6" required maxlength="2000" data-check="text" aria-describedby="e-input_3 h-input_3"></textarea>
+            <small class="cf__err" id="e-input_3" hidden></small>
+            <small id="h-input_3">لطفا توضیحات خود را در مورد نماینده موردنظر بنویسید.</small>
+          </label>
+        </div>
+        <div class="cf__hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" /></div>
+        <p class="cf__status" role="alert" hidden></p>
+        <button class="btn btn--wood" type="submit">ارسال</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const ENDPOINT = '/wp-json/aux-bale/v1/complaint';
+  const form = document.getElementById('cf') as HTMLFormElement;
+  const MSG: Record<string, string> = {
+    empty: 'این فیلد را پر کنید.',
+    name: 'نام را فقط با حروف بنویسید (بدون عدد و علامت).',
+    nameDigit: 'در نام عدد نمی‌شود نوشت.',
+    phone: 'شماره را ۱۱ رقمی و با صفر اول بنویسید، مثل ۰۹۱۲۳۴۵۶۷۸۹ یا ۰۲۱۷۲۰۳۹۰۰۰.',
+    phoneChar: 'در شماره تماس فقط عدد بنویسید.',
+    email: 'ایمیل درست نیست، مثل name@gmail.com',
+    designer: 'یک مجری را از فهرست انتخاب کنید.',
+    fail: 'ارسال نشد، لطفاً دوباره امتحان کنید.',
+    many: 'تعداد ارسال‌ها زیاد بود، چند دقیقه بعد دوباره امتحان کنید.',
+  };
+  const latin = (s: string) => s.replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  // any Iranian phone number, mobile or landline with its area code: 0 + 10 digits (+98 / 0098 accepted)
+  function phoneOk(v: string) {
+    let d = latin(v).replace(/\D/g, '');
+    if (d.startsWith('0098')) d = '0' + d.slice(4);
+    else if (d.startsWith('98') && d.length === 12) d = '0' + d.slice(2);
+    else if (d.length === 10 && /^[1-9]/.test(d)) d = '0' + d;
+    return /^0[1-9]\d{9}$/.test(d);
+  }
+  const nameOk = (v: string) => /^[\p{L}\p{M}‌ ]+$/u.test(v) && (v.match(/\p{L}/gu) || []).length >= 3;
+  const emailOk = (v: string) => /^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i.test(v);
+
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+  const fields = [...form.querySelectorAll('[data-check]')] as Field[];
+  const designers = [...form.querySelectorAll('.dd__list [role=option]')].map((o) => (o as HTMLElement).dataset.value || '');
+
+  function setErr(name: string, msg: string) {
+    const e = document.getElementById('e-' + name);
+    if (e) { e.textContent = msg; e.hidden = !msg; }
+    form.querySelector(`[data-field="${name}"]`)?.classList.toggle('is-bad', !!msg);
+    const el = form.elements.namedItem(name) as HTMLElement | null;
+    if (el && el.getAttribute('type') !== 'hidden') el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+  function check(el: Field) {
+    const v = el.value.trim();
+    const kind = el.dataset.check;
+    const required = (el as HTMLInputElement).required || kind === 'designer';
+    if (!v) return required ? (kind === 'designer' ? MSG.designer : MSG.empty) : '';
+    if (kind === 'name') return nameOk(v) ? '' : MSG.name;
+    if (kind === 'phone') return phoneOk(v) ? '' : MSG.phone;
+    if (kind === 'email') return emailOk(v) ? '' : MSG.email;
+    if (kind === 'designer') return designers.includes(v) ? '' : MSG.designer;
+    return v.length >= 3 ? '' : MSG.empty;
+  }
+
+  // While typing: digits never go into a name, letters never go into a phone number.
+  for (const el of fields) {
+    if (el.type === 'hidden') continue;
+    el.addEventListener('input', () => {
+      const kind = el.dataset.check;
+      const clean = kind === 'name' ? el.value.replace(/[0-9۰-۹٠-٩]/g, '')
+        : kind === 'phone' ? el.value.replace(/[^0-9۰-۹٠-٩+\s-]/g, '') : el.value;
+      if (clean !== el.value) { el.value = clean; setErr(el.name, kind === 'name' ? MSG.nameDigit : MSG.phoneChar); return; }
+      if (el.closest('.is-bad')) setErr(el.name, check(el));
+    });
+    el.addEventListener('blur', () => { if (el.value.trim()) setErr(el.name, check(el)); });
+  }
+
+  // Designer drop-down (listbox): click or arrow keys open it, Enter / click picks, Esc closes.
+  const dd = form.querySelector('.dd') as HTMLElement;
+  const btn = dd.querySelector('.dd__btn') as HTMLButtonElement;
+  const list = dd.querySelector('.dd__list') as HTMLUListElement;
+  const opts = [...list.querySelectorAll('[role=option]')] as HTMLLIElement[];
+  const chosen = dd.querySelector('input[name="input_6"]') as HTMLInputElement;
+  let active = -1;
+  const move = (i: number) => {
+    active = (i + opts.length) % opts.length;
+    opts.forEach((o, k) => o.classList.toggle('is-active', k === active));
+    list.setAttribute('aria-activedescendant', opts[active].id);
+    opts[active].scrollIntoView({ block: 'nearest' });
+  };
+  const open = () => {
+    list.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    const sel = opts.findIndex((o) => o.getAttribute('aria-selected') === 'true');
+    move(sel >= 0 ? sel : 0);
+    list.focus({ preventScroll: true });
+  };
+  const close = (focusBtn = true) => {
+    list.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    if (focusBtn) btn.focus();
+  };
+  const pick = (i: number) => {
+    const o = opts[i];
+    opts.forEach((x) => x.setAttribute('aria-selected', String(x === o)));
+    chosen.value = o.dataset.value || '';
+    (btn.querySelector('.dd__val') as HTMLElement).textContent = chosen.value;
+    (btn.querySelector('.dd__logo') as HTMLElement).style.backgroundImage = (o.querySelector('.dd__logo') as HTMLElement).style.backgroundImage;
+    btn.classList.add('has-value');
+    setErr('input_6', '');
+    close();
+  };
+  btn.addEventListener('click', () => (list.hidden ? open() : close()));
+  btn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+  list.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(active - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); move(0); }
+    else if (e.key === 'End') { e.preventDefault(); move(opts.length - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(active); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'Tab') close(false);
+  });
+  opts.forEach((o, i) => {
+    o.addEventListener('click', () => pick(i));
+    o.addEventListener('mousemove', () => { if (active !== i) move(i); });
+  });
+  document.addEventListener('click', (e) => { if (!list.hidden && !dd.contains(e.target as Node)) close(false); });
+
+  // Send
+  const status = form.querySelector('.cf__status') as HTMLElement;
+  const go = form.querySelector('[type=submit]') as HTMLButtonElement;
+  const FIELD: Record<string, [string, string]> = {
+    name: ['input_9', MSG.name], phone: ['input_4', MSG.phone], email: ['input_5', MSG.email], designer: ['input_6', MSG.designer],
+    designerPhone: ['input_8', MSG.phone], address: ['input_7', MSG.empty], text: ['input_3', MSG.empty],
+  };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.hidden = true;
+    let first: Field | null = null;
+    for (const el of fields) {
+      const m = check(el);
+      setErr(el.name, m);
+      if (m && !first) first = el;
+    }
+    if (first) { (first.type === 'hidden' ? btn : first).focus(); return; }
+    const v = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value || '').trim();
+    go.disabled = true;
+    go.textContent = 'در حال ارسال…';
+    try {
+      const r = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: v('input_9'), phone: v('input_4'), email: v('input_5'), designer: v('input_6'), designerPhone: v('input_8'),
+          address: v('input_7'), text: v('input_3'), website: v('website'), page: location.href,
+        }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) {
+        const done = document.createElement('div');
+        done.className = 'cf__done';
+        done.setAttribute('role', 'status');
+        done.innerHTML = '<b>ارسال شد ✓</b><span>شکایت شما ثبت شد.</span>';
+        form.replaceChildren(form.querySelector('.cf__title')!, done);
+        return;
+      }
+      if (r.status === 400 && Array.isArray(j.fields)) {
+        for (const f of j.fields) if (FIELD[f]) setErr(FIELD[f][0], FIELD[f][1]);
+      }
+      status.textContent = r.status === 429 ? MSG.many : MSG.fail;
+      status.hidden = false;
+    } catch {
+      status.textContent = MSG.fail;
+      status.hidden = false;
+    }
+    go.disabled = false;
+    go.textContent = 'ارسال';
+  });
+</script>
+
+<style>
+  .cf { max-width: 880px; margin: 0 auto; padding: 28px; border-radius: 30px; background: var(--surface); box-shadow: var(--shadow-lg); display: grid; gap: 20px; }
+  .cf__title { font-size: 20px; }
+  .cf__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cf__field { display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); align-content: start; min-width: 0; }
+  .cf__field em { font-style: normal; color: #c0392b; font-size: 12px; }
+  .cf__field--wide { grid-column: 1 / -1; }
+  .cf__field input, .cf__field textarea, .dd__btn { width: 100%; padding: 13px 16px; border: 0; border-radius: 16px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); font: inherit; font-size: 15px; color: var(--ink); outline: none; resize: vertical; transition: box-shadow 0.2s ease; }
+  .cf__field input[dir='ltr'] { text-align: right; }
+  .cf__field input::placeholder { color: var(--muted); opacity: 0.6; }
+  .cf__field input:focus, .cf__field textarea:focus, .dd__btn:focus-visible, .dd__btn[aria-expanded='true'] { box-shadow: inset 0 0 0 1.5px var(--wood); }
+  .cf__field.is-bad input, .cf__field.is-bad textarea, .cf__field.is-bad .dd__btn { box-shadow: inset 0 0 0 1.5px #c0392b; }
+  .cf__field small { color: var(--muted); font-size: 12.5px; }
+  .cf__field .cf__err { color: #c0392b; }
+  .cf .btn { justify-self: start; min-width: 160px; }
+  .cf .btn:disabled { opacity: 0.6; cursor: progress; transform: none; }
+  .cf__status { margin: 0; color: #c0392b; font-size: 14px; }
+  /* anti-bot field: out of sight without moving it off the page (an offset would add sideways scroll in RTL) */
+  .cf__hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* built by the script after sending, so outside the scoped styles */
+  .cf :global(.cf__done) { display: grid; gap: 6px; padding: 26px 22px; border-radius: 20px; background: var(--bg); text-align: center; font-size: 15px; color: var(--ink-2); }
+  .cf :global(.cf__done b) { font-size: 18px; color: var(--wood); }
+
+  /* designer drop-down */
+  .dd { position: relative; }
+  .dd__btn { display: flex; align-items: center; gap: 10px; text-align: right; cursor: pointer; min-height: 48px; }
+  .dd__val { flex: 1; color: var(--muted); }
+  .dd__btn.has-value .dd__val { color: var(--ink); }
+  .dd__chev { width: 18px; height: 18px; flex: none; color: var(--muted); transition: transform 0.2s ease; }
+  .dd__btn[aria-expanded='true'] .dd__chev { transform: rotate(180deg); }
+  .dd__logo { width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--bg) center / cover no-repeat; box-shadow: 0 0 0 1px var(--line); }
+  .dd__btn .dd__logo { display: none; width: 26px; height: 26px; margin-block: -4px; }
+  .dd__btn.has-value .dd__logo { display: block; }
+  .dd__list { position: absolute; inset-inline: 0; top: calc(100% + 6px); z-index: 30; margin: 0; padding: 6px; list-style: none; max-height: min(380px, 62vh); overflow-y: auto; scrollbar-width: thin; border-radius: 18px; background: rgb(255 255 255 / 0.86); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: var(--shadow-lg), 0 0 0 1px var(--line); outline: none; }
+  .dd__list[hidden] { display: none; }
+  .dd__list li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; cursor: pointer; font-size: 14.5px; color: var(--ink); }
+  .dd__list li small { margin-inline-start: auto; color: var(--muted); font-size: 12px; }
+  .dd__list li.is-active { background: var(--bg); }
+  .dd__list li[aria-selected='true'] { font-weight: 600; color: var(--wood); }
+  @media (max-width: 700px) { .cf { padding: 20px; } .cf__grid { grid-template-columns: 1fr; } }
+</style>

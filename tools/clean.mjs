@@ -107,6 +107,8 @@ export function cleanHtml(html, { dropFirstH1 = false } = {}) {
       const t = c.tagName.toLowerCase();
       if (t === 'img') return; // images are lifted out as blocks
       if (t === 'br') { s += '<br>'; return; }
+      // hidden on the live page (e.g. the full phone number next to the masked one): kept, still hidden
+      if ($(c).attr('data-vh')) { const inner = inlineHtml($('<x></x>').append($(c).clone().removeAttr('data-vh'))); if (inner.trim()) s += `<span class="vh">${inner}</span>`; return; }
       if (t === 'a') {
         const href = localUrl($(c).attr('href') || '');
         const inner = inlineHtml(c);

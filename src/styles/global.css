@@ -259,13 +259,18 @@ p { margin: 0; }
 .prose a { color: var(--wood); text-decoration: underline; text-decoration-color: rgb(138 90 54 / 0.35); text-underline-offset: 5px; transition: text-decoration-color 0.2s ease; }
 .prose a:hover { text-decoration-color: currentColor; }
 .prose a.imglink { display: block; text-decoration: none; }
+/* phone numbers inside Persian text read left to right and keep a gap from the word before them */
+.prose a[href^="tel:"] { unicode-bidi: isolate; direction: ltr; display: inline-block; margin-inline: 0.3em; }
 .prose strong { color: var(--ink); font-weight: 700; }
 .prose ul, .prose ol { padding-inline-start: 22px; }
 .prose li + li { margin-top: 8px; }
 .prose ul li::marker { color: var(--wood); }
 .prose blockquote { margin-inline: 0; padding: 22px 26px; border-radius: 20px; background: var(--wood-soft); color: var(--ink); }
-.prose table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; border-radius: 18px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); font-size: 14.5px; display: block; overflow-x: auto; }
+/* the table fills the column; a narrow screen scrolls it inside its wrapper */
+.prose .table-wrap { overflow-x: auto; border-radius: 18px; box-shadow: 0 0 0 1px var(--line); background: var(--surface); }
+.prose table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14.5px; }
 .prose th, .prose td { padding: 12px 16px; text-align: start; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.prose th:empty, .prose td:empty { padding: 0; width: 0; }
 .prose th { background: var(--wood-soft); color: var(--ink); font-weight: 700; }
 .prose tr:last-child td { border-bottom: 0; }
 .prose td img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; }
@@ -297,12 +302,11 @@ p { margin: 0; }
 .toc { padding: 18px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); font-size: 13.5px; }
 .toc b { display: block; margin-bottom: 8px; font-size: 13px; color: var(--wood); font-weight: 500; }
 .toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; max-height: 56vh; overflow: auto; }
-.toc a { display: block; padding: 6px 10px; border-radius: 10px; color: var(--ink-2); line-height: 1.7; transition: background 0.2s ease, color 0.2s ease; }
-.toc a:hover, .toc a.is-on { background: var(--wood-soft); color: var(--wood); }
+.toc ol a { display: block; padding: 6px 10px; border-radius: 10px; color: var(--ink-2); line-height: 1.7; transition: background 0.2s ease, color 0.2s ease; }
+.toc ol a:hover, .toc ol a.is-on { background: var(--wood-soft); color: var(--wood); }
 .toc .cta-mini { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
-.toc a.btn { display: inline-flex; padding: 0 18px; color: #fff; background: var(--ink); }
-.toc a.btn:hover { background: var(--ink); color: #fff; }
-.toc a.btn--ghost, .toc a.btn--ghost:hover { background: transparent; color: var(--ink); }
+/* the box buttons are ordinary site buttons: pill shape, same lift on hover */
+.toc .cta-mini .btn { width: 100%; }
 @media (max-width: 1000px) { .article { grid-template-columns: 1fr; } .toc { display: none; } .side { position: static; } }
 
 /* FAQ accordion (questions keep their heading level) */

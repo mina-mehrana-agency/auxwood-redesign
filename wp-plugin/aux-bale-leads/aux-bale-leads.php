@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: AUX Bale Leads
- * Description: شماره تماس و تصویر طرحی که مشتری در «محاسبه قیمت» ذخیره می‌کند را به بازوی بله می‌فرستد و در پیشخوان نگه می‌دارد.
- * Version: 1.0.2
+ * Description: شماره تماس و تصویر طرحی که مشتری در «محاسبه قیمت» ذخیره می‌کند، و فرم شکایت از مجریان را به بازوی بله می‌فرستد و در پیشخوان نگه می‌دارد.
+ * Version: 1.1.0
  * Author: Mehrana
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -157,6 +157,7 @@ add_filter('manage_aux_lead_posts_columns', function ($cols) {
 	return array(
 		'cb'           => $cols['cb'] ?? '',
 		'title'        => 'شماره تماس',
+		'auxbl_kind'   => 'فرم',
 		'auxbl_image'  => 'تصویر',
 		'auxbl_sent'   => 'بله',
 		'date'         => 'تاریخ',
@@ -164,6 +165,10 @@ add_filter('manage_aux_lead_posts_columns', function ($cols) {
 });
 
 add_action('manage_aux_lead_posts_custom_column', function ($col, $id) {
+	if ($col === 'auxbl_kind') {
+		$designer = get_post_meta($id, '_auxbl_designer', true);
+		echo get_post_meta($id, '_auxbl_kind', true) === 'complaint' ? esc_html('شکایت از مجری: ' . $designer) : 'محاسبه قیمت';
+	}
 	if ($col === 'auxbl_image') {
 		$url = get_post_meta($id, '_auxbl_image', true);
 		if ($url) {
@@ -185,7 +190,130 @@ add_action('rest_api_init', function () {
 		'permission_callback' => '__return_true',
 		'callback'            => 'auxbl_lead',
 	));
+	register_rest_route('aux-bale/v1', '/complaint', array(
+		'methods'             => 'POST',
+		'permission_callback' => '__return_true',
+		'callback'            => 'auxbl_complaint',
+	));
 });
+
+/** At most 6 requests per form and IP every 10 minutes. */
+function auxbl_rate_ok($form) {
+	$ip  = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
+	$key = 'auxbl_rl_' . ($form === 'lead' ? '' : $form . '_') . md5($ip);
+	$n   = (int) get_transient($key);
+	if ($n >= 6) {
+		return false;
+	}
+	set_transient($key, $n + 1, 10 * MINUTE_IN_SECONDS);
+	return true;
+}
+
+/** Any Iranian phone number, mobile or landline with its area code → 0 + 10 digits; '' otherwise. */
+function auxbl_any_phone($raw) {
+	$raw = str_replace(array('۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'), array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9'), (string) $raw);
+	$raw = str_replace(array('٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'), array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9'), $raw);
+	$d   = preg_replace('/\D+/', '', $raw);
+	if (strpos($d, '0098') === 0) {
+		$d = '0' . substr($d, 4);
+	} elseif (strpos($d, '98') === 0 && strlen($d) === 12) {
+		$d = '0' . substr($d, 2);
+	} elseif (strlen($d) === 10 && $d[0] !== '0') {
+		$d = '0' . $d;
+	}
+	return preg_match('/^0[1-9]\d{9}$/', $d) ? $d : '';
+}
+
+/** Complaint form about a designer (/branch-complaint/): checks every field, keeps it in the dashboard, sends it to Bale. */
+function auxbl_complaint(WP_REST_Request $req) {
+	$p = $req->get_json_params();
+	if (!is_array($p)) {
+		$p = $req->get_params();
+	}
+	if (!empty($p['website'])) { // honeypot
+		return new WP_REST_Response(array('ok' => true), 200);
+	}
+	$c = array(
+		'name'          => mb_substr(sanitize_text_field($p['name'] ?? ''), 0, 60),
+		'phone'         => auxbl_any_phone($p['phone'] ?? ''),
+		'email'         => sanitize_email($p['email'] ?? ''),
+		'designer'      => mb_substr(sanitize_text_field($p['designer'] ?? ''), 0, 80),
+		'designerPhone' => auxbl_any_phone($p['designerPhone'] ?? ''),
+		'address'       => mb_substr(sanitize_text_field($p['address'] ?? ''), 0, 200),
+		'text'          => mb_substr(sanitize_textarea_field($p['text'] ?? ''), 0, 2000),
+	);
+	$bad = array();
+	// a name: letters, marks, spaces and the half-space only, at least 3 letters
+	if (!preg_match('/^[\p{L}\p{M}\x{200C} ]+$/u', $c['name']) || preg_match_all('/\p{L}/u', $c['name']) < 3) {
+		$bad[] = 'name';
+	}
+	if (!$c['phone']) {
+		$bad[] = 'phone';
+	}
+	if (!empty($p['email']) && !is_email($c['email'])) {
+		$bad[] = 'email';
+	}
+	if (mb_strlen($c['designer']) < 3) {
+		$bad[] = 'designer';
+	}
+	if (!$c['designerPhone']) {
+		$bad[] = 'designerPhone';
+	}
+	if (mb_strlen($c['address']) < 3) {
+		$bad[] = 'address';
+	}
+	if (mb_strlen($c['text']) < 3) {
+		$bad[] = 'text';
+	}
+	if ($bad) {
+		return new WP_REST_Response(array('ok' => false, 'message' => 'invalid fields', 'fields' => $bad), 400);
+	}
+	if (!auxbl_rate_ok('complaint')) {
+		return new WP_Error('auxbl_rate', 'too many requests', array('status' => 429));
+	}
+
+	$page  = esc_url_raw($p['page'] ?? '');
+	$lines = array(
+		'📣 شکایت از مجری',
+		'🛠 مجری: ' . $c['designer'],
+		'☎️ شماره تماس مجری: ' . $c['designerPhone'],
+		'📍 آدرس پروژه: ' . $c['address'],
+		'',
+		'👤 ' . $c['name'],
+		'📞 ' . $c['phone'],
+	);
+	if ($c['email']) {
+		$lines[] = '✉️ ' . $c['email'];
+	}
+	array_push($lines, '', '📝 توضیحات:', $c['text'], '', '🕒 ' . wp_date('Y/m/d H:i'));
+	if ($page) {
+		$lines[] = $page;
+	}
+	$text = implode("\n", $lines);
+	if (mb_strlen($text) > 4000) {
+		$text = mb_substr($text, 0, 3999) . '…';
+	}
+
+	$post_id = wp_insert_post(array(
+		'post_type'    => 'aux_lead',
+		'post_status'  => 'private',
+		'post_title'   => $c['phone'],
+		'post_content' => $text,
+	));
+	if ($post_id && !is_wp_error($post_id)) {
+		update_post_meta($post_id, '_auxbl_kind', 'complaint');
+		update_post_meta($post_id, '_auxbl_phone', $c['phone']);
+		update_post_meta($post_id, '_auxbl_designer', $c['designer']);
+	}
+	$res = auxbl_send($text, null);
+	if ($post_id && !is_wp_error($post_id)) {
+		update_post_meta($post_id, '_auxbl_sent', $res['sent'] ? 1 : 0);
+		if (!$res['sent']) {
+			update_post_meta($post_id, '_auxbl_error', implode(' | ', $res['errors']));
+		}
+	}
+	return new WP_REST_Response(array('ok' => true, 'sent' => $res['sent']), 200);
+}
 
 /** Persian / Arabic digits, +98 / 0098 / 98 prefixes → 09XXXXXXXXX; Iranian mobile numbers only, '' otherwise. */
 function auxbl_phone($raw) {

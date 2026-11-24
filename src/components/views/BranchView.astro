@@ -1,0 +1,174 @@
+---
+// A designer's ("مجری") page: profile card, about, projects with their photos, address with a small map
+// and routing buttons, and the complaint link. Headings, links, words and hidden fields as on the live page.
+import QRCode from 'qrcode';
+import Base from '../../layouts/Base.astro';
+import Cta from '../Cta.astro';
+import Sidebar from '../Sidebar.astro';
+import { fa } from '../../lib/site';
+import { liveCrumbs, livePage } from '../../lib/seo';
+type Branch = {
+  path: string; name: string; code: string; logo: { src: string; alt: string } | null;
+  masked: { text: string; href: string } | null; phone: { text: string; href: string } | null; email: { text: string; href: string } | null;
+  social: { href: string; kind: string }[]; qr: boolean; about: string[];
+  projects: { name: string; city: string; images: { full: string; thumb: string; alt: string }[] }[];
+  address: string; lat: string; lng: string; map: string; complaint: { href: string; label: string } | null;
+};
+const { b, seoTitle, description } = Astro.props as { b: Branch; seoTitle?: string; description?: string };
+const crumbs = liveCrumbs(b.path) || [{ label: 'خانه', href: '/' }, { label: b.name, href: b.path }];
+const photos = b.projects.reduce((n, p) => n + p.images.length, 0);
+// the live page's QR code holds this page's own address
+const qr = b.qr ? 'data:image/svg+xml;utf8,' + encodeURIComponent(await QRCode.toString('https://auxwood.com' + encodeURI(b.path), { type: 'svg', errorCorrectionLevel: 'L', margin: 4 })) : '';
+const hasGeo = !!(b.lat && b.lng);
+// Routing (the live page has «مسیریابی» on every designer): the page's own coordinates, else the centre of its
+// Google map, else the address in Google Maps alone.
+const fromMap = String(b.map || '').match(/!2d(-?[\d.]+)!3d(-?[\d.]+)/);
+const geo = hasGeo ? { lat: b.lat, lng: b.lng } : fromMap ? { lat: fromMap[2], lng: fromMap[1] } : null;
+const routes = geo ? [
+  { label: 'بلد', href: `https://balad.ir/location?latitude=${geo.lat}&longitude=${geo.lng}&zoom=16.5` },
+  { label: 'نشان', href: `https://neshan.org/maps/@${geo.lat},${geo.lng},16.0z,0.0p` },
+  { label: 'گوگل مپ', href: `https://www.google.com/maps/dir/?api=1&destination=${geo.lat},${geo.lng}` },
+] : b.address ? [
+  { label: 'گوگل مپ', href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(b.address)}` },
+] : [];
+const thumb = (s: string) => s.replace(/-100x100(\.\w+)$/, '-150x150$1');
+const sidebar = !!livePage(b.path)?.sb;
+const icon = {
+  phone: '<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>',
+  telegram: '<path d="m21 4-18 7 6 2 2 6 3-4 5 4 2-15Z"/>',
+  web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+};
+---
+<Base title={seoTitle || b.name} description={description} current={b.path}>
+  <section class="bp">
+    <div class="wrap">
+      <ol class="crumbs rv">{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</li>)}</ol>
+      <div class="bp-card rv">
+        <div class="bp-id">
+          {b.logo && <img class="bp-logo" src={b.logo.src} alt={b.logo.alt} width="120" height="120" fetchpriority="high" />}
+          <div>
+            <h1>{b.name}</h1>
+            <p class="bp-meta">
+              {b.code && <span class="chip">کدهمکار {b.code}</span>}
+              {b.projects.length > 0 && <span class="chip">{fa(b.projects.length)} پروژه</span>}
+              {photos > 0 && <span class="chip">{fa(photos)} تصویر</span>}
+            </p>
+          </div>
+        </div>
+        <div class="bp-contact">
+          {b.masked && (
+            <a class="btn" href={b.masked.href} dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={icon.phone} /></svg>{b.masked.text}</a>
+          )}
+          {b.phone && <span class="vh"><a href={b.phone.href}>{b.phone.text}</a></span>}
+          {b.email && <a class="btn btn--ghost" href={b.email.href}><svg viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={icon.mail} /></svg><span dir="ltr">{b.email.text}</span></a>}
+          {b.social.map((s) => <a class="icon-btn bp-soc" href={s.href} target="_blank" rel="noopener" aria-label={s.kind}><svg viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={icon[s.kind as keyof typeof icon] || icon.web} /></svg></a>)}
+        </div>
+        {qr && <img class="bp-qr" src={qr} alt="QR Code" width="96" height="96" loading="lazy" />}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:36px">
+    <div class="wrap">
+      <div class:list={['bp-grid', { 'bp-grid--side': sidebar }]}>
+        <div class="bp-main">
+          <div class="bp-box rv">
+            <h2 class="title title--s">درباره مجری</h2>
+            {b.about.map((t) => <p class="bp-about">{t}</p>)}
+          </div>
+
+          <div class="bp-box rv">
+            <h2 class="title title--s">نمونه پروژه های انجام شده</h2>
+            {b.projects.length === 0 && <p class="bp-empty">هیچ پروژه ای برای این کابینت کار ثبت نشده است</p>}
+            {b.projects.length > 0 && (
+              <div class="bp-projects" data-lb>
+                {b.projects.map((p) => (
+                  <article class="bp-proj">
+                    <header><p class="bp-proj__name">{p.name}</p>{p.city && <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={icon.pin} /></svg>{p.city}</span>}<span class="bp-proj__n">{fa(p.images.length)} تصویر</span></header>
+                    <div class="bp-strip">
+                      {p.images.map((im) => <a href={im.full} class="bp-ph"><img src={thumb(im.thumb)} data-full={im.full} alt={im.alt} width="150" height="150" loading="lazy" decoding="async" onerror={`this.onerror=null;this.src='${im.thumb}'`} /></a>)}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+            {(b.address || b.map) && (
+              <div class="bp-place">
+                <div class="bp-place__info">
+                  {b.address && <p class="bp-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={icon.pin} /></svg>{b.address}</p>}
+                  {hasGeo && <div class="vh"><span>{b.lng}</span> <span>{b.lat}</span></div>}
+                  {routes.length > 0 && (
+                    <div class="bp-routes">
+                      <span class="bp-routes__k">مسیریابی</span>
+                      {routes.map((r) => <a class="btn btn--s btn--ghost" href={r.href} target="_blank" rel="noopener">{r.label}</a>)}
+                    </div>
+                  )}
+                </div>
+                {b.map && <iframe class="bp-map" src={b.map} loading="lazy" referrerpolicy="no-referrer-when-downgrade" title={`نقشه ${b.name}`}></iframe>}
+              </div>
+            )}
+          </div>
+
+          <div class="bp-box bp-box--soft rv">
+            <h2 class="title title--s">انتقادات و پیشنهادات درباره مجری</h2>
+            {b.complaint && <a class="btn btn--wood" href={b.complaint.href}>{b.complaint.label}</a>}
+          </div>
+        </div>
+        {sidebar && <aside class="side"><Sidebar /></aside>}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>
+
+<style>
+  .bp { padding: 112px 0 0; }
+  .bp-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 28px; align-items: center; padding: 22px 24px; border-radius: 32px; background: linear-gradient(135deg, #fff, #f7f2ea); box-shadow: var(--shadow-lg); overflow: hidden; isolation: isolate; }
+  .bp-card::after { content: ''; position: absolute; inset: auto -80px -120px auto; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(closest-side, rgb(185 138 94 / 0.18), transparent); z-index: -1; }
+  .bp-id { display: flex; align-items: center; gap: 20px; min-width: 0; }
+  .bp-logo { flex: none; width: 112px; height: 112px; border-radius: 28px; object-fit: cover; background: var(--sand); box-shadow: 0 0 0 4px #fff, var(--shadow); }
+  .bp h1 { font-size: clamp(24px, 2.6vw, 34px); }
+  .bp-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .bp-meta .chip { background: var(--wood-soft); color: var(--wood); }
+  .bp-contact { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .bp-contact .btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .bp-soc svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .bp-qr { grid-column: 2; grid-row: 1 / span 2; width: 96px; height: 96px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .bp-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+  .bp-grid--side { grid-template-columns: minmax(0, 1fr) 260px; }
+  .bp-main { display: grid; gap: 18px; min-width: 0; }
+  /* long photo rows scroll inside their card instead of widening the page */
+  .bp-main > *, .bp-projects, .bp-proj, .bp-strip { min-width: 0; max-width: 100%; }
+  .bp-box { padding: 24px; border-radius: 28px; background: var(--surface); box-shadow: var(--shadow); display: grid; gap: 14px; }
+  .bp-box--soft { background: var(--wood-soft); box-shadow: none; justify-items: start; }
+  .bp-about { font-size: 16px; line-height: 2; color: var(--ink-2); text-align: justify; }
+  .bp-empty { margin: 0; padding: 18px; border-radius: 18px; background: var(--bg); color: var(--muted); font-size: 14.5px; text-align: center; }
+  .bp-projects { display: grid; gap: 12px; }
+  .bp-proj { padding: 14px; border-radius: 20px; background: var(--bg); }
+  .bp-proj header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .bp-proj__name { font-weight: 700; }
+  .bp-proj .chip { height: 26px; background: #fff; font-size: 12px; }
+  .bp-proj .chip svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .bp-proj__n { margin-inline-start: auto; font-size: 12px; color: var(--muted); }
+  .bp-strip { display: grid; grid-auto-flow: column; grid-auto-columns: 112px; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .bp-ph { display: block; border-radius: 14px; overflow: hidden; background: var(--sand); aspect-ratio: 1; }
+  .bp-ph img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transition: transform 0.5s var(--ease); }
+  .bp-ph:hover img { transform: scale(1.06); }
+  .bp-place { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; align-items: stretch; margin-top: 4px; }
+  .bp-place__info { display: grid; gap: 14px; align-content: center; }
+  .bp-addr { display: flex; gap: 8px; align-items: flex-start; line-height: 1.9; }
+  .bp-addr svg { flex: none; width: 18px; height: 18px; margin-top: 4px; fill: none; stroke: var(--wood); stroke-width: 1.7; }
+  .bp-routes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .bp-routes__k { font-size: 13px; color: var(--muted); margin-inline-end: 2px; }
+  .bp-map { width: 100%; height: 230px; border: 0; border-radius: 20px; filter: grayscale(0.35); }
+  @media (max-width: 1000px) { .bp-grid--side { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) {
+    .bp-card { grid-template-columns: 1fr; padding: 18px; }
+    .bp-qr { grid-column: 1; grid-row: auto; justify-self: start; }
+    .bp-logo { width: 84px; height: 84px; border-radius: 22px; }
+    .bp-place { grid-template-columns: 1fr; }
+  }
+</style>

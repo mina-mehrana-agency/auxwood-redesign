@@ -1,0 +1,3604 @@
+[
+ {
+  "path": "/branch/امید-فرجی/",
+  "name": "امید فرجی",
+  "code": "",
+  "logo": {
+   "src": "/wp-content/uploads/2025/08/henza.jpg",
+   "alt": "هنزا"
+  },
+  "masked": {
+   "text": "3768****0912",
+   "href": "/branch/امید-فرجی/?phone_number_id=40575"
+  },
+  "phone": {
+   "text": "09120873768",
+   "href": "tel:+989120873768"
+  },
+  "email": {
+   "text": "HenzaHome.co@gmail.com",
+   "href": "mailto:HenzaHome.co@gmail.com"
+  },
+  "social": [
+   {
+    "href": "https://www.instagram.com/henza__home?igsh=MXdiNzVpNDd6ZGQ4aA==&utm_source=qr",
+    "kind": "instagram"
+   },
+   {
+    "href": "https://www.henzahome.com",
+    "kind": "web"
+   }
+  ],
+  "qr": true,
+  "about": [
+   "شرکت هنزاهوم در سال ۱۳۹۹ از به هم پیوستن دو مجموعه طراحی و اجرایی با سابقه با هدف خلق پروژه های خاص و لوکس مطابق سلیقه و شرایط اقتصادی همه اقشار جامعه بنا نهاده شد. در مجموعه هنزاهوم ما باور داریم هر فضا میتواند بازتابی از سبک زندگی و سلیقه شما باشد. ما با تجربه در طراحی و اجرای دکوراسیون داخلی مسکونی، اداری و تجاری ، تلاش میکنیم فضاهایی زیبا ، کاربردی و منحصر به فرد خلق کنیم. خدمات ما: طراحی اختصاصی فضای داخلی و مشاوره رایگان دکوراسیون و اجرای کامل و دقیق طبق زمان مقرر. هدف ما ساختن محیطی است که علاوه بر زیبایی و آرامش ، هویت شما را در خود جای داده باشد، و در انتها از ما به عنوان مجموعه ای دقیق و خوش قول یاد خواهید کرد."
+  ],
+  "projects": [
+   {
+    "name": "تهرانپارس 1",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3302compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3302compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3306compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3306compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3307compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3307compressed-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "تهرانپارس 2",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3770compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3770compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3777compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3777compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3779compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3779compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3781compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3781compressed-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "دماوند 1",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3526compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3526compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3530compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3530compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3531compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3531compressed-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "دماوند 2",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3583compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3583compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3585compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3585compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3589compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3589compressed-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "دماوند 3",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3630compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3630compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3632compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3632compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3633compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3633compressed-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "نارمک",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3804compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3804compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3806compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3806compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3809compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3809compressed-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "تهران نو",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3431compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3431compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3440compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3440compressed-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2025/08/IMG_3442compressed.jpg",
+      "thumb": "/wp-content/uploads/2025/08/IMG_3442compressed-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   }
+  ],
+  "address": "تهرانپارس، بلوار اتحاد، یازدهم غربی، ضلع جنوبی میدان گرمابدری، پلاک ۵۸ طبقه اول واحد ۲",
+  "lat": "",
+  "lng": "",
+  "map": "",
+  "complaint": {
+   "href": "/branch-complaint/",
+   "label": "نمایش فرم ارتباط با آکس چوب"
+  }
+ },
+ {
+  "path": "/branch/حیدر-قیصری/",
+  "name": "حیدر قیصری",
+  "code": "107",
+  "logo": {
+   "src": "/wp-content/uploads/2023/11/123456.jpg",
+   "alt": ""
+  },
+  "masked": {
+   "text": "2894****0912",
+   "href": "/branch/حیدر-قیصری/?phone_number_id=31981"
+  },
+  "phone": {
+   "text": "09126892894",
+   "href": "tel:+989126892894"
+  },
+  "email": {
+   "text": "haidar.gheysari@gmail.com",
+   "href": "mailto:haidar.gheysari@gmail.com"
+  },
+  "social": [
+   {
+    "href": "https://www.instagram.com/heydar_gheysari/?hl=en-gb",
+    "kind": "instagram"
+   }
+  ],
+  "qr": true,
+  "about": [
+   "شرکت اکس چوب از بهترین شرکت های تولید کننده محصولات چوبی که شامل بدنه،درب کابینت وکمد دیواری،دربهای منحنی میباشد.این شرکت با طراحی زیبا،بسته بندی عالی،دستگاهای تولیدی به روز ،مواد اولیه درجه یک(ام دی اف.روکش .چسب.رنگ و....)،پرسنل کاری توانمند موفق به تولید محصولات به روز و با کیفیت شده است که موجب پیشی گرفتن از رقبای خود میباشد شرکت اکس چوب فعالیت خود را از سال ۱۳۸۹ با مدیریت جناب ابوذر سهیلی شروع کردو هم اکنون شامل سه کارخانه تولیدی و یک واحد اداری با شوروم واقع در خیابان اتحاد میباشد من فعالیت خودم را در زمینه دربهای روکش دار و رنگ شده ممبران ،نئوکلاسیک و...با شرکت اکس چوب از سال ۱۳۹۷ اغاز کردم ومفتخرم که تا امروز تونستم همکاری خود را با این شرکت گسترش بدم به نحوی که موفق شدم رضایت کامل مشتریهایم را جلب کنم و کارهایم را با ضمانت تحویل بدهم از مهمترین امتیازات برجسته این شرکت مشتری مداری،زمان تحویل به موقع کار ،کیفیت بالای محصولات است که موجب شده یکی از بهترین برندهای تولیدی در زمینه فعالیت خود باشد"
+  ],
+  "projects": [
+   {
+    "name": "پروژه 1",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG-20231015-WA0012-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG-20231015-WA0012-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/۲۰۲۲۰۶۲۸_۱۸۳۸۳۹-min-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/۲۰۲۲۰۶۲۸_۱۸۳۸۳۹-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/۲۰۲۲۰۶۲۸_۱۸۳۹۰۲-min-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/۲۰۲۲۰۶۲۸_۱۸۳۹۰۲-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/۲۰۲۲۰۶۲۹_۱۵۵۱۴۳-min-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/۲۰۲۲۰۶۲۹_۱۵۵۱۴۳-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/۲۰۲۲۰۷۲۴_۱۶۴۴۲۳-min-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/۲۰۲۲۰۷۲۴_۱۶۴۴۲۳-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/۲۰۲۲۰۸۱۵_۱۸۲۴۵۶-min-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/۲۰۲۲۰۸۱۵_۱۸۲۴۵۶-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/۲۰۲۳۰۹۲۸_۱۱۲۵۵۰-min-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/۲۰۲۳۰۹۲۸_۱۱۲۵۵۰-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/۲۰۲۳۰۹۲۸_۱۱۲۷۳۷-min-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/۲۰۲۳۰۹۲۸_۱۱۲۷۳۷-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_20230603_193658_797-min-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_20230603_193658_797-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_20230603_193659_143-min-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_20230603_193659_143-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG-20231015-WA0011-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG-20231015-WA0011-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/۲۰۲۳۱۱۰۵_۱۷۲۲۱۵-min-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/۲۰۲۳۱۱۰۵_۱۷۲۲۱۵-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/۲۰۲۲۰۹۱۲_۱۵۴۲۲۳-min-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/۲۰۲۲۰۹۱۲_۱۵۴۲۲۳-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/۲۰۲۳۰۹۰۲_۱۱۲۸۲۷-min-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/۲۰۲۳۰۹۰۲_۱۱۲۸۲۷-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/۲۰۲۳۰۹۰۲_۱۱۲۹۵۸-min-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/۲۰۲۳۰۹۰۲_۱۱۲۹۵۸-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/۲۰۲۳۱۱۰۲_۱۶۵۶۴۸-min-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/۲۰۲۳۱۱۰۲_۱۶۵۶۴۸-min-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   }
+  ],
+  "address": "جاجرود بعد از پلیس راه شهرک صنعتی کمرد خیابان صنعت شرقی خیابان کاوه اولین فرعی سمت چپ پلاک ۱۲",
+  "lat": "35.751448378977024",
+  "lng": "51.75153207778878",
+  "map": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3237.977179380738!2d51.75151062011719!3d35.751365661621094!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f91dfbd6287cd89%3A0x248ad0b58e5df337!2z2LTYp9iqINio2YTYp9iz2Kog2Ygg2LPZhtivINio2YTYp9iz2Kog24zZiNiz2YHbjA!5e0!3m2!1sen!2suk!4v1700131565305!5m2!1sen!2suk",
+  "complaint": {
+   "href": "/branch-complaint/",
+   "label": "نمایش فرم ارتباط با آکس چوب"
+  }
+ },
+ {
+  "path": "/branch/علی-نجاری/",
+  "name": "علی نجاری",
+  "code": "112",
+  "logo": {
+   "src": "/wp-content/uploads/2023/11/Untitled-1.jpg",
+   "alt": ""
+  },
+  "masked": {
+   "text": "1660****0912",
+   "href": "/branch/علی-نجاری/?phone_number_id=32113"
+  },
+  "phone": {
+   "text": "09128081660",
+   "href": "tel:+989128081660"
+  },
+  "email": null,
+  "social": [
+   {
+    "href": "https://www.instagram.com/diako_decor/",
+    "kind": "instagram"
+   },
+   {
+    "href": "https://diakodesign.com/",
+    "kind": "web"
+   }
+  ],
+  "qr": true,
+  "about": [
+   "مجموعه طراحان دیاکو با ۱۲ سال تجربه در طراحی، ساخت و اجرای کابینت و کمد دیواری لوکس (کلاسیک، نئو کلاسیک، مدرن و سوپر مدرن) و همچنین طراحی و اجرای دکوراسیون داخلی منزل از فعالیت های گروه طراحان دیاکو می باشد. مجموعه ما برای درک بهتر کارفرما از طراحی پروژه از به روزترین و بهترین نرم افزارهای دوبعدی و سه بعدی طراحی دنیا (3DMAX-AUTOCAD) استفاده می کند. مناسب ترین قیمت ها با در نظر گرفتن اصل کیفیت و سرعت عمل بالا در طراحی، ساخت و نصب سفارشات از دیگر خدمات این مجموعه می باشد."
+  ],
+  "projects": [
+   {
+    "name": "نمونه پروژه کابینت پست مدرن",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_2579-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_2579-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_2580-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_2580-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_2581-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_2581-min-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "نمونه پروژه منزل جناب آقای سهیلی",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_9802-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_9802-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_9817-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_9817-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_9821-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_9821-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_9831-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_9831-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_9847-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_9847-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_9848-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_9848-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_9856-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_9856-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_9866-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_9866-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_9872-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_9872-min-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "نمونه پروژه دکور نمایشگاه",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_7327-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_7327-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_7333-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_7333-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_7335-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_7335-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_7336-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_7336-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_7341-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_7341-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_7346-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_7346-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_7349-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_7349-min-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "نمونه پروژه کابینت نئوکلاسیک",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0107-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0107-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0087-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0087-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0088-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0088-min-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "نمونه پروژه کابینت کلاسیک",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6005-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6005-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_3487-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_3487-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6002-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6002-min-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "نمونه پروژه کابینت نئوکلاسیک",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0264.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0264-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0244.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0244-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0245.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0245-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "نمونه پروژه کابینت نئوکلاسیک",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_1134-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_1134-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_1145-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_1145-min-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "نمونه پروژه کابینت نئوکلاسیک",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_1167-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_1167-min-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_1166-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_1166-min-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه شوروم آکس چوب",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_8192.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_8192-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_8195.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_8195-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_8161-min.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_8161-min-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه شوروم آکس چوب",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_1146.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_1146-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه اجرایی نمایشگاه بین المللی تهران",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/n00.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n00-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n01.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n01-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n02.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n02-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n03.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n03-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n04.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n04-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n05.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n05-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n06.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n06-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n07.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n07-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n08.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n08-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n09.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n09-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n10.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n10-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n11.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n11-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n12.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n12-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n13.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n13-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n14.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n14-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n15.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n15-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n16.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n16-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n17.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n17-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n18.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n18-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n19.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n19-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n20.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n20-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n21.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n21-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n22.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n22-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n23.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n23-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n24.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n24-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/n25.jpg",
+      "thumb": "/wp-content/uploads/2023/11/n25-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه سعادت آباد",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/00-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/00-4-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/01-5.jpg",
+      "thumb": "/wp-content/uploads/2023/11/01-5-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/02-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/02-4-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/03-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/03-4-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/04-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/04-4-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/05-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/05-4-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/06-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/06-4-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/07-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/07-4-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/08-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/08-4-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/09-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/09-4-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/10-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/10-4-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/11-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/11-4-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/12-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/12-4-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/13-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/13-4-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/14-5.jpg",
+      "thumb": "/wp-content/uploads/2023/11/14-5-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/15-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/15-4-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/16-4.jpg",
+      "thumb": "/wp-content/uploads/2023/11/16-4-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه هملیا",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0041.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0041-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0042.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0042-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0044.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0044-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0045.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0045-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0048.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0048-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0049.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0049-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0036.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0036-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0037.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0037-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0040.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0040-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0034.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0034-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0021.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0021-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0022.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0022-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0023.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0023-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0024.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0024-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0025.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0025-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0027.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0027-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0028.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0028-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0029.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0029-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0030.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0030-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0033.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0033-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0019.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0019-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0015.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0015-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0013.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0013-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0011-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0011-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0011.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0011-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0008.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0008-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0003.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0003-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2024/11/classic-white-panelled-cabinet.jpg",
+      "thumb": "/wp-content/uploads/2024/11/classic-white-panelled-cabinet-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه شهرک غرب",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0087.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0087-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0091.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0091-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0092.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0092-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0094.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0094-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0096.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0096-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0097.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0097-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0099.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0099-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0100.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0100-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0101.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0101-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0103.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0103-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0104.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0104-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0106.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0106-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0107.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0107-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0108.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0108-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0109.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0109-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0110.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0110-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0111.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0111-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0113.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0113-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0114.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0114-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0115.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0115-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0117.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0117-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   }
+  ],
+  "address": "خیابان پیروزی-بلوار ابوذر- پل اول به سمت پیروزی- نبش کوچه پنجم شرقی- پلاک ۹۳۳- طراحان دیاکو",
+  "lat": "35.690462289757455",
+  "lng": "51.4915443934753",
+  "map": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12961.883819603285!2d51.4912869!3d35.6900266!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f91fd240fd5e261%3A0xd5869232daa4aaa3!2z2LfYsdin2K3Yp9mGINiv24zYp9qp2YggKNqp2KfYqNuM2YbYqiDYoti02b7Ystiu2KfZhtmHKQ!5e0!3m2!1sen!2s!4v1701175086858!5m2!1sen!2s",
+  "complaint": {
+   "href": "/branch-complaint/",
+   "label": "نمایش فرم ارتباط با آکس چوب"
+  }
+ },
+ {
+  "path": "/branch/علیرضا-حسین-زاده/",
+  "name": "علیرضا حسین زاده",
+  "code": "",
+  "logo": {
+   "src": "/wp-content/uploads/2025/09/WhatsApp-Image-2025-09-22-at-3.11.02-PM.jpeg",
+   "alt": ""
+  },
+  "masked": {
+   "text": "5194****0912",
+   "href": "/branch/علیرضا-حسین-زاده/?phone_number_id=40832"
+  },
+  "phone": {
+   "text": "09125445194",
+   "href": "tel:+989125445194"
+  },
+  "email": {
+   "text": "Alirezahoseinzade1361@gmail.com",
+   "href": "mailto:Alirezahoseinzade1361@gmail.com"
+  },
+  "social": [
+   {
+    "href": "https://www.instagram.com/design__cabin?igsh=MTU5dzF0OW5wYW5pMQ%3D%3D&utm_source=qr",
+    "kind": "instagram"
+   }
+  ],
+  "qr": true,
+  "about": [
+   "مجموعه دیزاین کابین با هدف ارائه‌ی طراحی و اجرای کابینت و کمد دیواری مدرن و باکیفیت، شکل گرفت تا فضایی متفاوت و ماندگار برای شما خلق کند. ما باور داریم هر خانه باید بازتابی از سبک زندگی و سلیقه‌ی شما باشد؛ به همین دلیل تلاش می‌کنیم ترکیبی از زیبایی، کارایی و دوام را در پروژه‌ها ارائه دهیم.با تجربه‌ی ارزشمند در طراحی و اجرای پروژه‌های مسکونی و اداری، خدمات ما شامل: • طراحی اختصاصی کابینت و کمد دیواری • مشاوره رایگان برای انتخاب بهترین طرح و متریال • اجرای دقیق و به‌موقع مطابق برنامههدف دیزاین کابین تنها ساخت یک کابینت یا کمد نیست؛ بلکه خلق فضایی است که علاوه بر زیبایی و آرامش، هویت و سلیقه‌ی شما را در خود جای دهدبا بیش از ۱۸ سال تجربه در زمینه‌ی طراحی و اجرای کابینت و کمد دیواری، من، علیرضا حسین‌زاده، با افتخار به عنوان یکی از مجریان معتبر شرکت آکس چوب فعالیت می‌کنم.شرکت آکس چوب، به عنوان یکی از بزرگ‌ترین تولیدکنندگان در و نمای کابینت، همواره کیفیت و نوآوری را سرلوحه کار خود قرار داده است. من با بهره‌گیری از تخصص و تجربه‌ی خود، در کنار آکس چوب، فضایی منحصر به فرد و دلنشین برای شما خلق می‌کنم"
+  ],
+  "projects": [],
+  "address": "شهرک صنعتی کمرد، خیابان بهار، پلاک 47",
+  "lat": "",
+  "lng": "",
+  "map": "",
+  "complaint": {
+   "href": "/branch-complaint/",
+   "label": "نمایش فرم ارتباط با آکس چوب"
+  }
+ },
+ {
+  "path": "/branch/محسن-دمیرچی/",
+  "name": "محسن دمیرچی",
+  "code": "105",
+  "logo": {
+   "src": "/wp-content/uploads/2023/11/WhatsApp-Image-2023-11-27-at-11.03.56.jpeg",
+   "alt": ""
+  },
+  "masked": {
+   "text": "7920****0912",
+   "href": "/branch/محسن-دمیرچی/?phone_number_id=32000"
+  },
+  "phone": {
+   "text": "09123457920",
+   "href": "tel:+989123457920"
+  },
+  "email": {
+   "text": "dmimohsen@gmail.com",
+   "href": "mailto:dmimohsen@gmail.com"
+  },
+  "social": [
+   {
+    "href": "http://www.instagram.com/Damirchi.design",
+    "kind": "instagram"
+   }
+  ],
+  "qr": true,
+  "about": [
+   "اين مجموعه در سال ٨٠ افتتاح شده و تمام تلاش ما بر اين بوده است كه بهترين كيفيت را در زمان مقرر تحويل خريدار نماييم كه همكارى با شركت آكس چوب ، گواه بر اين ادعا است."
+  ],
+  "projects": [
+   {
+    "name": "پروژه بنفشه",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/04-5.jpg",
+      "thumb": "/wp-content/uploads/2023/11/04-5-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/00-5.jpg",
+      "thumb": "/wp-content/uploads/2023/11/00-5-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/01-6.jpg",
+      "thumb": "/wp-content/uploads/2023/11/01-6-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/02-5.jpg",
+      "thumb": "/wp-content/uploads/2023/11/02-5-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/03-5.jpg",
+      "thumb": "/wp-content/uploads/2023/11/03-5-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه پاسداران",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/01-7.jpg",
+      "thumb": "/wp-content/uploads/2023/11/01-7-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/00-6.jpg",
+      "thumb": "/wp-content/uploads/2023/11/00-6-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "خانه دریا",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/00-7.jpg",
+      "thumb": "/wp-content/uploads/2023/11/00-7-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/01-8.jpg",
+      "thumb": "/wp-content/uploads/2023/11/01-8-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/02-6.jpg",
+      "thumb": "/wp-content/uploads/2023/11/02-6-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/03-6.jpg",
+      "thumb": "/wp-content/uploads/2023/11/03-6-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/04-6.jpg",
+      "thumb": "/wp-content/uploads/2023/11/04-6-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/05-5.jpg",
+      "thumb": "/wp-content/uploads/2023/11/05-5-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/06-5.jpg",
+      "thumb": "/wp-content/uploads/2023/11/06-5-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/07-5.jpg",
+      "thumb": "/wp-content/uploads/2023/11/07-5-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "كمد ديوارى و كلوزت",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/00-8.jpg",
+      "thumb": "/wp-content/uploads/2023/11/00-8-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/01-9.jpg",
+      "thumb": "/wp-content/uploads/2023/11/01-9-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/02-7.jpg",
+      "thumb": "/wp-content/uploads/2023/11/02-7-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/03-7.jpg",
+      "thumb": "/wp-content/uploads/2023/11/03-7-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/04-7.jpg",
+      "thumb": "/wp-content/uploads/2023/11/04-7-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   }
+  ],
+  "address": "تهرانسر بلوار شاهد شرقي بين چهار راه نفت و طالبي، پ ١٧ كابينت دميرچى",
+  "lat": "",
+  "lng": "",
+  "map": "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3240.389744027453!2d51.25724057578827!3d35.69202557258371!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzXCsDQxJzMxLjMiTiA1McKwMTUnMzUuMyJF!5e0!3m2!1sen!2sde!4v1763022788116!5m2!1sen!2sde",
+  "complaint": {
+   "href": "/branch-complaint/",
+   "label": "نمایش فرم ارتباط با آکس چوب"
+  }
+ },
+ {
+  "path": "/branch/محمدعلی-ثقفی/",
+  "name": "علی ثقفی",
+  "code": "103",
+  "logo": {
+   "src": "/wp-content/uploads/2023/11/IMG_5597-copy.jpg",
+   "alt": ""
+  },
+  "masked": {
+   "text": "0810****0912",
+   "href": "/branch/محمدعلی-ثقفی/?phone_number_id=31999"
+  },
+  "phone": {
+   "text": "09122330810",
+   "href": "tel:+989122330810"
+  },
+  "email": {
+   "text": "Mohammadalisaghafi1374@gmeil.com",
+   "href": "mailto:Mohammadalisaghafi1374@gmeil.com"
+  },
+  "social": [
+   {
+    "href": "https://instagram.com/miras_choob?igshid=NzZlODBkYWE4Ng%3D%3D&utm_source=qr",
+    "kind": "instagram"
+   }
+  ],
+  "qr": true,
+  "about": [
+   "میراث چوب : رد هنر و خلاقیت"
+  ],
+  "projects": [
+   {
+    "name": "پروژه نیاوران",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6535.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6535-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6538.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6538-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6541-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6541-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6544.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6544-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6546.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6546-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6547.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6547-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6548.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6548-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6549.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6549-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6551.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6551-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6553.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6553-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6554.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6554-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6557.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6557-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6561.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6561-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6562.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6562-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6569.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6569-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6593.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6593-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6827.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6827-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6828.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6828-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6832.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6832-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6839.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6839-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6845.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6845-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6847.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6847-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6849.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6849-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6851.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6851-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6852.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6852-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6873.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6873-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه کوهک",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6249.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6249-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6254.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6254-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6261.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6261-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6269.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6269-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6271.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6271-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6272.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6272-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6274.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6274-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6288.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6288-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6296.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6296-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6303.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6303-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6305.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6305-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6312.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6312-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6332.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6332-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6338.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6338-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6343.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6343-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6345.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6345-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6356.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6356-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6360.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6360-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6362.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6362-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6364.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6364-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6366.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6366-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6382.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6382-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6389.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6389-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6391.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6391-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6392.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6392-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6397.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6397-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6402.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6402-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6405.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6405-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6406.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6406-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6407.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6407-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6409.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6409-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6411.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6411-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6412.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6412-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6413.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6413-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6419.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6419-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6426.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6426-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "طراحی کافه تهران",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1851-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1851-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1854-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1854-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1855-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1855-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1859-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1859-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1861-2.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1861-2-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1870-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1870-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1875-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1875-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1879-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1879-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1882-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1882-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1886-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1886-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1890-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1890-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1892-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1892-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1896-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1896-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1899-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1899-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1901-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1901-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1905-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1905-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1910-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1910-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1916-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1916-1-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه ی اندرزگو",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5557.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5557-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5563.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5563-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5565.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5565-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5566.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5566-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5567.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5567-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5569.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5569-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5570.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5570-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5572.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5572-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5574.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5574-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5576.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5576-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5577.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5577-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5579.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5579-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5580.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5580-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5583.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5583-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5585.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5585-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5586.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5586-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5588.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5588-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5601.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5601-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5602.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5602-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5603.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5603-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5606.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5606-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه فرمانیه",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1547-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1547-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1560.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1560-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1613.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1613-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1533.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1533-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1557.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1557-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1540.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1540-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1595.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1595-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1605.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1605-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1591.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1591-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1609.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1609-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1559.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1559-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1564.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1564-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1548.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1548-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1551.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1551-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1604.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1604-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1596.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1596-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1576.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1576-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1579.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1579-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1573.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1573-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1615.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1615-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1552.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1552-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1567.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1567-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1570.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1570-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1571.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1571-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1539.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1539-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1614.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1614-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1587.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1587-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1554.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1554-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1619.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1619-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1562.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1562-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1538.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1538-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1532.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1532-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1632.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1632-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1620.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1620-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1629.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1629-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1627.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1627-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1630.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1630-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه حکیمیه",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1790.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1790-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1826.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1826-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1793.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1793-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1794.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1794-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1798.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1798-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1799.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1799-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1801.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1801-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1802.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1802-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1803.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1803-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1804.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1804-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1807.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1807-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1809.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1809-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1810.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1810-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1814.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1814-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1815.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1815-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1818.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1818-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1821.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1821-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1823.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1823-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1831.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1831-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1833.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1833-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1834.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1834-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1835.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1835-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1837.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1837-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1839.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1839-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1840.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1840-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه ی دیباجی",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0046.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0046-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0050.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0050-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0054.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0054-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0057.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0057-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0058.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0058-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0059.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0059-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0060.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0060-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0063.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0063-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0067.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0067-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0069.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0069-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0070.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0070-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0073.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0073-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0074.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0074-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0075.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0075-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0079.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0079-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0084.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0084-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0085.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0085-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0087.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0087-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0090.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0090-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0095.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0095-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC_0100.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC_0100-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه ی بوکان",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6875.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6875-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6878.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6878-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6884.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6884-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6890.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6890-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6899.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6899-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6902.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6902-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6912.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6912-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6916.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6916-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6919.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6919-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6923.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6923-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6926.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6926-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6930.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6930-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6931.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6931-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6932.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6932-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6933.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6933-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6936.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6936-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6938.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6938-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6943.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6943-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6946.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6946-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6950.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6950-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6955.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6955-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6956.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6956-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6963.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6963-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6968.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6968-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6969.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6969-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6982.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6982-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6984.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6984-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_6998.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_6998-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_7000.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_7000-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_7004.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_7004-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه حکیمیه",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0051.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0051-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0076.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0076-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0054.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0054-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0058-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0058-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0060.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0060-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0064.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0064-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0066.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0066-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0067.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0067-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0071.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0071-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0073.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0073-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0074.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0074-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0078.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0078-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0081.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0081-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0082.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0082-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0085-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0085-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0086.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0086-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0087-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0087-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0088.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0088-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه تهرانپارس",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1514.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1514-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1442.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1442-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1452.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1452-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1453.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1453-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1457.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1457-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1459.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1459-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1460.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1460-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1461.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1461-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1463.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1463-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1466.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1466-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1477.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1477-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1479.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1479-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1481.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1481-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1482.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1482-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1484.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1484-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1486.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1486-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1488.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1488-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1491.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1491-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1493.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1493-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1495.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1495-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1496.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1496-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1502.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1502-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1503.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1503-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1504.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1504-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1507.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1507-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1511.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1511-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1513.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1513-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1522.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1522-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه ی ازگل",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2027-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2027-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2034-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2034-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2036-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2036-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2038-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2038-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2040-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2040-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2045-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2045-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2047-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2047-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2051-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2051-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2052-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2052-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2056-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2056-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2058-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2058-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2060-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2060-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2061-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2061-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2062-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2062-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2068-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2068-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2071-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2071-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2074-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2074-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC2076-1.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC2076-1-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه ی صادقیه",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0402.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0402-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0406.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0406-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0410.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0410-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0412.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0412-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0415.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0415-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0416.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0416-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0423.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0423-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0424.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0424-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0425.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0425-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0426.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0426-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0427.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0427-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0428.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0428-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0430.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0430-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0431.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0431-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0433.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0433-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0436.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0436-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0437.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0437-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0439.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0439-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0441.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0441-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0442.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0442-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0443.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0443-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0451.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0451-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0452.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0452-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0453.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0453-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0456.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0456-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0457.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0457-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه ی پاسداران",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5615.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5615-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5620.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5620-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5624.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5624-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5626.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5626-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5629.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5629-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5630.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5630-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5633.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5633-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5640.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5640-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5645.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5645-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5648.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5648-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5652.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5652-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5655.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5655-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5657.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5657-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5659.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5659-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5664.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5664-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5666.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5666-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5676.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5676-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5686.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5686-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5701.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5701-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5703.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5703-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5716.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5716-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5718.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5718-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5719.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5719-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_5726.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_5726-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه پاسداران",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1635.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1635-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1649.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1649-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1643.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1643-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1646.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1646-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1648.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1648-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1652.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1652-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1654.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1654-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1657.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1657-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1662.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1662-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1665.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1665-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1669.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1669-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1672.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1672-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1680.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1680-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1683.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1683-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1686.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1686-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1688.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1688-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1693.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1693-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1694.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1694-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1695.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1695-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1696.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1696-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1704.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1704-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1705.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1705-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1707.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1707-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه ی دولت",
+    "city": "تهران",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0462.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0462-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0463.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0463-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0464.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0464-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0465.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0465-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0467.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0467-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0469.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0469-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0472.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0472-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0476.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0476-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0478.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0478-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0482.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0482-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0484.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0484-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0487.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0487-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0490.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0490-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0492.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0492-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0493.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0493-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0495.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0495-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0496.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0496-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0497.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0497-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0498.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0498-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC0499.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC0499-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه قنات کوثر",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1712.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1712-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1713.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1713-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1715.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1715-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1720.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1720-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1723.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1723-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1733.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1733-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1734.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1734-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1736.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1736-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1741.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1741-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1742.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1742-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1744.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1744-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1752.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1752-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1757.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1757-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1763.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1763-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1765.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1765-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1768.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1768-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1769.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1769-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1771.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1771-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1783.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1783-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1785.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1785-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/DSC1786.jpg",
+      "thumb": "/wp-content/uploads/2023/11/DSC1786-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   }
+  ],
+  "address": "تهران-پاسداران-خ دولت-خ عین آبادی-پ۴-واحد۱",
+  "lat": "35.782382610429856",
+  "lng": "51.4615945815987",
+  "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3236.721311861293!2d51.456714188982396!3d35.782221553665735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e044ff02ee7e1%3A0xb2520139b051d38b!2sTehran%20Province%2C%20Tehran%2C%20District%203%2C%20Eyn%20Abadi%2C%20Iran!5e0!3m2!1sen!2suk!4v1700132744250!5m2!1sen!2suk",
+  "complaint": {
+   "href": "/branch-complaint/",
+   "label": "نمایش فرم ارتباط با آکس چوب"
+  }
+ },
+ {
+  "path": "/branch/مهدی-تقی-خانی/",
+  "name": "مهدی تقی خانی",
+  "code": "113",
+  "logo": {
+   "src": "/wp-content/uploads/2023/11/2023-12-11-13.43.35.png",
+   "alt": ""
+  },
+  "masked": {
+   "text": "4086****0912",
+   "href": "/branch/مهدی-تقی-خانی/?phone_number_id=31978"
+  },
+  "phone": {
+   "text": "09126804086",
+   "href": "tel:+989126804086"
+  },
+  "email": {
+   "text": "taghikhani.65@gmail.com",
+   "href": "mailto:taghikhani.65@gmail.com"
+  },
+  "social": [
+   {
+    "href": "https://instagram.com/arvin.interior.design?utm_source=qr&igshid=OGIxMTE0OTdkZA==",
+    "kind": "instagram"
+   }
+  ],
+  "qr": true,
+  "about": [
+   "گروه طراحی آروین فعالیت خود را از سال 1392 به صورت تخصصی در زمینه طراحی و تولید کابینت و کمد دیواری آغاز کرده است. تفکر ما طراحی آشپزخانه با بهترین متریال ها و برندهای مطرح دنیا به منظور ارائه زیبایی و کیفیتی ماندگار با استفاده از دقیق ترین نرم افزارهای طراحی صنعتی (solid works و 3dmax) می باشد."
+  ],
+  "projects": [
+   {
+    "name": "پروژه اول",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0412-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0412-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0418-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0418-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0423-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0423-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0428-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0428-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0432-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0432-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0437-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0437-1-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه دوم",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0631-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0631-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0638-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0638-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0640-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0640-1-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه سوم",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0691-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0691-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0693-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0693-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0696-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0696-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0697-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0697-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0699-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0699-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0701-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0701-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0705-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0705-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0709-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0709-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0716-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0716-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0724-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0724-1-100x100.jpg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_0725-1-scaled.jpg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_0725-1-100x100.jpg",
+      "alt": ""
+     }
+    ]
+   },
+   {
+    "name": "پروژه چهارم",
+    "city": "",
+    "images": [
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_2061-1-scaled.jpeg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_2061-1-100x100.jpeg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_2064-1-scaled.jpeg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_2064-1-100x100.jpeg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_2068-1-scaled.jpeg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_2068-1-100x100.jpeg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_2142-1-scaled.jpeg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_2142-1-100x100.jpeg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_2162-1-scaled.jpeg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_2162-1-100x100.jpeg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_2174-1-scaled.jpeg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_2174-1-100x100.jpeg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_2176-1-scaled.jpeg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_2176-1-100x100.jpeg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_2177-1-scaled.jpeg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_2177-1-100x100.jpeg",
+      "alt": ""
+     },
+     {
+      "full": "/wp-content/uploads/2023/11/IMG_2232-1-scaled.jpeg",
+      "thumb": "/wp-content/uploads/2023/11/IMG_2232-1-100x100.jpeg",
+      "alt": ""
+     }
+    ]
+   }
+  ],
+  "address": "اشرفی اصفهانی. باغ فیض. خیابان ناطق نوری. روبروی بیمارستان سلامت فردا. پلاک ۳۳. فروشگاه کابینت آروین",
+  "lat": "35.74563816738073",
+  "lng": "51.32637238507672",
+  "map": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3238.2773174234517!2d51.32846450805664!3d35.743988037109375!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8dfd74581465bb%3A0x7d626bd786f65dd2!2sTehran%20Province%2C%20Tehran%2C%20District%205%2C%20Nateq%20Noori%20St%2C%20Iran!5e0!3m2!1sen!2suk!4v1700130203170!5m2!1sen!2suk",
+  "complaint": {
+   "href": "/branch-complaint/",
+   "label": "نمایش فرم ارتباط با آکس چوب"
+  }
+ }
+]

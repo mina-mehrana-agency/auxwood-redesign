@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "astro": "^5.13.0",
+    "qrcode": "1.5.4",
     "three": "0.170.0"
   },
   "devDependencies": {

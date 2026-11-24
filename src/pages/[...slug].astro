@@ -5,9 +5,10 @@ import PostView from '../components/views/PostView.astro';
 import ProductView from '../components/views/ProductView.astro';
 import CabinetView from '../components/views/CabinetView.astro';
 import ArchiveView from '../components/views/ArchiveView.astro';
+import BranchView from '../components/views/BranchView.astro';
 import { liveIndex } from '../lib/seo';
 import {
-  pages, redirects, posts, postCats, products, productCats, cabinets, cabinetCats, projects,
+  pages, redirects, posts, postCats, products, productCats, cabinets, cabinetCats, projects, branches,
   cabinetsIn, productsIn, cardImage, jdate, firstImage, stripTags,
 } from '../lib/site';
 
@@ -16,7 +17,7 @@ export function getStaticPaths() {
   // nothing (404) where it answers 404.
   const live = liveIndex();
   const hasLive = Object.keys(live).length > 0;
-  const OWN = new Set(['/', '/about/', '/contact-us/', '/price-calc/', '/blog/', '/projects/', '/shop/']);
+  const OWN = new Set(['/', '/about/', '/contact-us/', '/price-calc/', '/blog/', '/projects/', '/shop/', '/branch-complaint/']);
   const routes = new Map<string, any>();
   const add = (path: string, props: any) => {
     if (OWN.has(path)) return;
@@ -61,8 +62,11 @@ if (type === 'cabinetCat') {
 if (type === 'productCat') arc = { title: '', after: data.description, variant: 'tall' };
 if (type === 'postCat') arc = { title: '', lead: stripTags(data.description || '') };
 if (type === 'archive') arc = { title: data.h1 || '', variant: /^\/(product-cat|product-category)\//.test(data.path) ? 'tall' : '' };
+// a designer ("مجری") page has its own template
+const branch = type === 'page' ? branches.find((b) => b.path === data.path) : null;
 ---
-{type === 'page' && <PageView page={data} />}
+{type === 'page' && !branch && <PageView page={data} />}
+{branch && <BranchView b={branch} seoTitle={data.seoTitle} description={data.description} />}
 {arc && <ArchiveView {...arc} path={data.path} />}
 {type === 'post' && <PostView post={data} />}
 {type === 'product' && <ProductView product={data} />}
