@@ -123,6 +123,10 @@ function update() {
   const next = '/wp-content/uploads/2025/10/' + shapeImg[val('select-1') || 'cabinet'][val('select-4') || 'lshape'];
   if (!plan.src.endsWith(next)) plan.src = next;
   picked.innerHTML = items().map((i) => `<div><dt>${i.k}</dt><dd>${i.v}</dd></div>`).join('');
+  // Until the first choice the preview stays blurred and the picture cannot be saved.
+  const chosen = !!f.querySelector('input[type=radio]:checked');
+  document.getElementById('pc3d')!.classList.toggle('is-empty', !chosen);
+  (document.getElementById('pcSave') as HTMLButtonElement).disabled = !chosen;
   clearTimeout(timer);
   timer = window.setTimeout(() => kitchen?.update(state()), 120);
 }
