@@ -54,6 +54,7 @@ function items() {
 function state() {
   return {
     type: val('select-1') || 'cabinet', style: val('select-2'), material: val('select-3'), shape: val('select-4'),
+    color: val('select-color'), // a palette id; '' = the style's own colour
     walls: ['number-2', 'number-3', 'number-4', 'number-5'].map((n) => (shown(n) ? num(n) : 0)),
     length: num('number-6'), height: num('number-7'),
     island: shown('radio-5') ? val('radio-5') : 'no', islandLen: num('number-1'),
@@ -142,7 +143,8 @@ f.addEventListener('click', (e) => {
 // The last price shown to the visitor, kept with the choices it was worked out for:
 // it goes into the Bale message only while those choices are still the current ones.
 let priced: { text: string; key: string } | null = null;
-const choicesKey = () => JSON.stringify(items());
+// the colour does not change the price, so it is left out of the key
+const choicesKey = () => JSON.stringify(items().filter((i) => i.k !== 'رنگ'));
 f.addEventListener('submit', (e) => {
   e.preventDefault();
   if (!f.reportValidity()) return;

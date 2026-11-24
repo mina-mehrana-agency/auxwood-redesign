@@ -3,6 +3,7 @@
 // The live price formula is in src/scripts/price-calc.ts; "save picture" and the price request form go to the Bale bot.
 import Base from '../layouts/Base.astro';
 import { pageByPath, CONTACT } from '../lib/site';
+import { PALETTE } from '../lib/palette';
 const page = pageByPath('/price-calc/')!;
 const U = '/wp-content/uploads/2025/10/';
 const groups = [
@@ -42,8 +43,19 @@ const numbers = [
             </div>
           </fieldset></div>
         ))}
+        <div class="pc-step rv" style="--d:.15s"><fieldset>
+          <legend><span class="pc-n">۴</span>رنگ</legend>
+          <div class="seg seg--swatch">
+            {PALETTE.map((c) => (
+              <label title={c.name}>
+                <input type="radio" name="select-color" value={c.id} />
+                <span><i class:list={['sw', { 'sw--wood': c.wood }]} style={`--c:${c.hex}`}></i>{c.name}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset></div>
         <div class="pc-step rv" data-needs="select-1"><fieldset>
-          <legend><span class="pc-n">۴</span>{shapes.label} <i>*</i></legend>
+          <legend><span class="pc-n">۵</span>{shapes.label} <i>*</i></legend>
           <div class="guide" data-show="html-4">
             <p class="pc-sub">راهنمای شکل دیوار</p>
             <div class="guide__row">{guideCabinet.map(([f, l, v]) => <button type="button" class="guide__opt" data-val={v} aria-pressed="false"><img src={U + f} alt="" loading="lazy" /><span>{l}</span></button>)}</div>
@@ -57,7 +69,7 @@ const numbers = [
           </div>
         </fieldset></div>
         <div class="pc-step rv" data-needs="select-1"><fieldset>
-          <legend><span class="pc-n">۵</span>ابعاد</legend>
+          <legend><span class="pc-n">۶</span>ابعاد</legend>
           <div class="nums">
             {numbers.map(([n, l]) => <label class="num" data-show={n}><span>{l} <i>*</i></span><input type="number" name={n} min="0" inputmode="numeric" /></label>)}
           </div>
@@ -150,6 +162,14 @@ const numbers = [
   .seg input:checked + span { background: var(--ink); color: #fff; box-shadow: none; }
   .seg input:focus-visible + span { outline: 2px solid var(--wood); outline-offset: 2px; }
   .seg--s span { height: 38px; padding: 0 16px; }
+  /* colour swatches: a disc and its name; the chosen one gets a ring */
+  .seg--swatch { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 6px; }
+  .seg--swatch span { flex-direction: column; justify-content: flex-start; gap: 7px; height: auto; padding: 10px 4px 9px; border-radius: 16px; background: transparent; box-shadow: none; font-size: 12px; font-weight: 500; line-height: 1.4; text-align: center; color: var(--ink-2); }
+  .seg--swatch label:hover span { background: var(--bg); }
+  .seg--swatch input:checked + span { background: var(--bg); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .sw { width: 34px; height: 34px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), inset 0 -6px 10px rgb(0 0 0 / 0.1), inset 0 5px 8px rgb(255 255 255 / 0.25); transition: transform 0.2s ease; }
+  .sw--wood { background: repeating-linear-gradient(100deg, rgb(0 0 0 / 0.1) 0 2px, transparent 2px 7px), repeating-linear-gradient(95deg, rgb(255 255 255 / 0.08) 0 1px, transparent 1px 11px), var(--c); }
+  .seg--swatch input:checked + span .sw { transform: scale(1.08); }
   .pc-sub { font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
   .guide__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; }
   .guide__opt { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; padding: 10px; border: 0; border-radius: 18px; background: var(--bg); font: inherit; font-size: 12.5px; color: var(--ink-2); cursor: pointer; box-shadow: inset 0 0 0 1px transparent; transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.3s var(--ease); }
@@ -164,7 +184,7 @@ const numbers = [
   .island + .num { margin-top: 10px; max-width: 50%; }
   .pc-sum { position: sticky; top: 96px; }
   .pc-card { padding: 14px; border-radius: 30px; display: grid; gap: 14px; background: var(--surface); box-shadow: var(--shadow-lg); }
-  .pc-3d { position: relative; height: clamp(320px, calc(100vh - 380px), 600px); border-radius: 22px; overflow: hidden; background: radial-gradient(120% 100% at 50% 0%, #a39a8f, #7f776d); }
+  .pc-3d { position: relative; height: clamp(320px, calc(100vh - 380px), 600px); border-radius: 22px; overflow: hidden; background: radial-gradient(120% 100% at 50% 0%, #cfd1cc, #a9aca6); }
   .pc-3d :global(canvas) { display: block; width: 100% !important; height: 100% !important; cursor: grab; touch-action: none; }
   .pc-3d :global(canvas:active) { cursor: grabbing; }
   /* nothing chosen yet: the default kitchen stays blurred behind a short hint */
