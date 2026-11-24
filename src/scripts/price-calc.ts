@@ -279,7 +279,7 @@ const qNote = qForm.elements.namedItem('note') as HTMLTextAreaElement;
 const qDone = document.createElement('div');
 qDone.className = 'pc-dlg__done';
 qDone.setAttribute('role', 'status');
-qDone.innerHTML = '<b>درخواست شما ثبت شد ✓</b>';
+qDone.innerHTML = '<b>درخواست شما با موفقیت ثبت شد ✓</b><span>کارشناسان آکس چوب در اسرع وقت با شما تماس می‌گیرند.</span>';
 // a name: letters (Persian or Latin), spaces and the half-space only, at least 3 letters
 const nameOk = (v: string) => /^[\p{L}\p{M}‌ ]+$/u.test(v) && (v.match(/\p{L}/gu) || []).length >= 3;
 const qBad = (el: HTMLElement | null, msg: string) => {
@@ -342,5 +342,5 @@ qForm.addEventListener('submit', async (e) => {
   }
   qForm.classList.add('is-sent');
   qForm.prepend(qDone);
-  setTimeout(() => qDlg.close(), 2200);
+  setTimeout(() => qDlg.close(), 4500); // long enough to read the message
 });
