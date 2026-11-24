@@ -33,7 +33,7 @@ export function normPhone(raw) {
   if (d.startsWith('0098')) d = '0' + d.slice(4);
   else if (d.startsWith('98') && d.length === 12) d = '0' + d.slice(2);
   else if (d.length === 10 && d.startsWith('9')) d = '0' + d;
-  return /^0\d{10}$/.test(d) ? d : '';
+  return /^09\d{9}$/.test(d) ? d : ''; // Iranian mobile numbers only
 }
 
 const clean = (s, n = 120) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -96,7 +96,7 @@ export function baleDevEndpoint() {
     try { data = JSON.parse(await readBody(req)); } catch (e) { return reply(e.code === 413 ? 413 : 400, { ok: false, message: e.code === 413 ? 'too large' : 'bad json' }); }
     if (data.website) return reply(200, { ok: true }); // honeypot: bots fill the hidden field
     const phone = normPhone(data.phone);
-    if (!phone) return reply(400, { ok: false, message: 'شماره تماس معتبر نیست' });
+    if (!phone) return reply(400, { ok: false, message: 'شماره موبایل معتبر نیست' });
     const ip = req.socket.remoteAddress || '';
     const now = Date.now();
     const recent = (hits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AUX Bale Leads
  * Description: شماره تماس و تصویر طرحی که مشتری در «محاسبه قیمت» ذخیره می‌کند را به بازوی بله می‌فرستد و در پیشخوان نگه می‌دارد.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Mehrana
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -187,7 +187,7 @@ add_action('rest_api_init', function () {
 	));
 });
 
-/** Persian / Arabic digits, +98 / 0098 / 98 prefixes → 0XXXXXXXXXX, or '' if not a valid number. */
+/** Persian / Arabic digits, +98 / 0098 / 98 prefixes → 09XXXXXXXXX; Iranian mobile numbers only, '' otherwise. */
 function auxbl_phone($raw) {
 	$raw = (string) $raw;
 	$raw = str_replace(array('۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'), array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9'), $raw);
@@ -200,7 +200,7 @@ function auxbl_phone($raw) {
 	} elseif (strlen($d) === 10 && $d[0] === '9') {
 		$d = '0' . $d;
 	}
-	return preg_match('/^0\d{10}$/', $d) ? $d : '';
+	return preg_match('/^09\d{9}$/', $d) ? $d : '';
 }
 
 function auxbl_lead(WP_REST_Request $req) {
@@ -213,7 +213,7 @@ function auxbl_lead(WP_REST_Request $req) {
 	}
 	$phone = auxbl_phone($p['phone'] ?? '');
 	if (!$phone) {
-		return new WP_Error('auxbl_phone', 'شماره تماس معتبر نیست', array('status' => 400));
+		return new WP_Error('auxbl_phone', 'شماره موبایل معتبر نیست', array('status' => 400));
 	}
 
 	// at most 6 leads per IP every 10 minutes
