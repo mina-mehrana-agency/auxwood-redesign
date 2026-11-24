@@ -109,4 +109,17 @@ export const CONTACT = {
   phone: chrome.footer.phone,
   phoneHref: chrome.footer.phoneHref,
   email: 'info@auxwood.com',
+  bale: 'https://ble.ir/auxwood', // Bale channel «کانال آکس چوب» (@auxwood)
+};
+
+// Head office: the pin of the Google place «Aux Choob» (the embed's centre sits ~400 m off it)
+// and the map the live contact page embeds.
+const OFFICE_AT = '35.728676,51.5609807';
+export const OFFICE = {
+  map: 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12955.405157557616!2d51.565097845507815!3d35.72987568672471!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e1d9c89ee2259%3A0xffa511dd3253b3e9!2sAux%20Choob!5e0!3m2!1sen!2sus!4v1657959217568!5m2!1sen!2sus',
+  routes: [
+    { label: 'بلد', href: `https://balad.ir/location?latitude=35.728676&longitude=51.5609807&zoom=16.5` },
+    { label: 'نشان', href: `https://neshan.org/maps/@${OFFICE_AT},16.0z,0.0p` },
+    { label: 'گوگل مپ', href: `https://www.google.com/maps/dir/?api=1&destination=${OFFICE_AT}` },
+  ],
 };

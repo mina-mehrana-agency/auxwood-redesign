@@ -1,0 +1,32 @@
+---
+// The head office map with the three routing buttons sitting on it (contact page and footer).
+import { OFFICE } from '../lib/site';
+interface Props { dark?: boolean; height?: number; class?: string }
+const { dark = false, height = 280, class: cls } = Astro.props;
+---
+<div class:list={['omap', { 'omap--dark': dark }, cls]} style={`--h:${height}px`}>
+  <iframe src={OFFICE.map} loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="نقشه آکس چوب"></iframe>
+  <div class="omap__routes">
+    <span class="omap__k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>مسیریابی</span>
+    {OFFICE.routes.map((r) => <a href={r.href} target="_blank" rel="noopener">{r.label}</a>)}
+  </div>
+</div>
+
+<style>
+  .omap { position: relative; height: var(--h, 280px); overflow: hidden; border-radius: 26px; background: #dcd8d0; box-shadow: var(--shadow); isolation: isolate; }
+  .omap iframe { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(0.4) contrast(1.05); }
+  .omap__routes { position: absolute; z-index: 1; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: max-content; max-width: calc(100% - 24px); padding: 6px; border-radius: 999px; background: rgb(255 255 255 / 0.82); box-shadow: 0 10px 30px -10px rgb(16 17 20 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.6); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); }
+  .omap__k { display: inline-flex; align-items: center; gap: 4px; padding: 0 8px 0 4px; font-size: 13px; color: var(--muted); }
+  .omap__k svg { width: 16px; height: 16px; fill: none; stroke: var(--wood); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .omap__routes a { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 500; transition: background 0.2s ease, transform 0.2s ease; }
+  .omap__routes a:hover { background: var(--wood); transform: translateY(-1px); }
+
+  /* footer: a dark map, smoky glass bar */
+  .omap--dark { background: #202125; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+  .omap--dark iframe { filter: invert(0.9) hue-rotate(180deg) saturate(0.55) contrast(0.92); }
+  .omap--dark .omap__routes { background: rgb(20 21 24 / 0.62); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 10px 30px -10px rgb(0 0 0 / 0.6); }
+  .omap--dark .omap__k { color: rgb(255 255 255 / 0.7); }
+  .omap--dark .omap__k svg { stroke: var(--wood-2); }
+  .omap--dark .omap__routes a { background: rgb(255 255 255 / 0.12); color: #fff; }
+  .omap--dark .omap__routes a:hover { background: #fff; color: var(--ink); }
+</style>
