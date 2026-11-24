@@ -3,9 +3,15 @@
 // with progress bars, auto-advance, hold to pause and swipe down to close.
 // For now three placeholder clips repeat to fill the row (Mina will send AUX's own videos).
 // The placeholder files (public/stories/reel-*) are third-party reels: git-ignored, never deploy them.
-const fa = (n: number) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
 const clips = [1, 2, 3].map((n) => ({ video: `/stories/reel-${n}.mp4`, poster: `/stories/reel-${n}.webp` }));
-const stories = Array.from({ length: 9 }, (_, i) => ({ label: `ویدیو ${fa(i + 1)}`, ...clips[i % clips.length] }));
+// captions drawn from each clip (choosing a cabinet colour on samples / pull-down upper shelves /
+// cooking in a white kitchen with an island), three wordings each since the clips repeat for now
+const labels = [
+  'رنگ کابینتت رو پیدا کن', 'قفسه‌ی بالابر هوشمند', 'آشپزی با حال خوب',
+  'تست رنگ روی طرح', 'کابینتی که پایین میاد', 'آشپزخونه‌ی سفید و جزیره',
+  'چوبی یا روشن؟', 'دسترسی آسون به بالا', 'ریتم یه آشپزخونه‌ی شاد',
+];
+const stories = labels.map((label, i) => ({ label, ...clips[i % clips.length] }));
 ---
 <section class="stories" aria-label="ویدیوهای کوتاه آکس چوب">
   <div class="wrap">

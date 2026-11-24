@@ -411,27 +411,33 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   }
 
   /* Help */
-  /* Charcoal half (Mina 2026-11-24): a #2a2a2a panel from just outside the content edge to the middle of the gap
+  /* Charcoal half (Mina 2026-11-24): a #2a2a2a panel that runs from the page edge to the middle of the gap
      between photos and text, never under the text. Crisp rounded inner corners, a fine grain, a faint green glow
      and a hairline highlight. */
   .duo { position: relative; isolation: isolate; }
-  /* the panel stops short of the page edge (40px outside the content), all corners rounded */
-  .duo { --edge: max(12px, (100% - 1240px) / 2 - 40px); }
-  .duo::before { content: ''; position: absolute; z-index: -1; top: 40px; bottom: 40px; width: calc(50% - 4px - var(--edge)); border-radius: 44px; pointer-events: none;
+  .duo::before { content: ''; position: absolute; z-index: -1; top: 40px; bottom: 40px; width: calc(50% - 4px); pointer-events: none;
     background:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
       radial-gradient(60% 55% at var(--glow, 20% 85%), rgb(195 223 164 / 0.11), transparent 70%),
       linear-gradient(160deg, #303031, #2a2a2a 45%, #242425);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 40px 80px -50px rgb(0 0 0 / 0.55); }
-  .duo--right::before { right: var(--edge); --glow: 12% 88%; }
-  .duo--left::before { left: var(--edge); --glow: 88% 12%; }
+  .duo--right::before { right: 0; border-radius: 48px 0 0 48px; --glow: 12% 88%; }
+  .duo--left::before { left: 0; border-radius: 0 48px 48px 0; --glow: 88% 12%; }
   /* the small photo floats on the charcoal instead of sitting in a light frame */
   .duo .help__b { border-color: #2a2a2a; box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.6); }
+  /* breathing room between the panel's outer edge and the photos */
+  @media (min-width: 901px) {
+    .help.duo .help__media { margin-right: clamp(24px, 3.6vw, 56px); }
+    .pillars.duo .pillars__media { margin-left: clamp(24px, 3.6vw, 56px); }
+    .team.duo .team__people { margin-left: clamp(24px, 3.6vw, 56px); }
+    /* the team's photo column is the wider one (1.1fr), so its panel runs a little past the middle */
+    .team.duo::before { width: calc(50% + 24px); }
+  }
   @media (max-width: 900px) {
     /* one column: the panel sits only behind the photos */
-    .duo::before { width: calc(100% - 24px); border-radius: 32px; }
-    .duo--right::before { right: 12px; }
-    .duo--left::before { left: 12px; }
+    .duo::before { width: calc(100% - 20px); }
+    .duo--right::before { border-radius: 36px 0 0 36px; }
+    .duo--left::before { border-radius: 0 36px 36px 0; }
     .help.duo::before { top: 72px; bottom: auto; height: 428px; }
     .pillars.duo::before { top: auto; bottom: 72px; height: 468px; }
     .team.duo::before { top: auto; bottom: 68px; height: calc((100vw - 52px) / 2 * 4 / 3 + 56px + 56px); }
