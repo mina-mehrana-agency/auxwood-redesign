@@ -1,7 +1,7 @@
 === AUX Bale Leads ===
 Requires at least: 5.8
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 
 وقتی مشتری در صفحهٔ «محاسبه قیمت» تصویر طرح سه‌بعدی‌اش را ذخیره می‌کند، شماره تماس و تصویر و انتخاب‌هایش به بازوی بله فرستاده می‌شود.
 
@@ -14,7 +14,7 @@ Stable tag: 1.0.1
 
 == کار افزونه ==
 * مسیر REST:  POST /wp-json/aux-bale/v1/lead
-  بدنه (JSON): phone, items: [{k, v}], page, image (data:image/jpeg;base64,...), website (فیلد مخفی ضد ربات، باید خالی باشد)
+  بدنه (JSON): phone, price (مبلغی که مشتری با «محاسبه قیمت» دید؛ خالی = محاسبه نکرده), items: [{k, v}], page, image (data:image/jpeg;base64,...), website (فیلد مخفی ضد ربات، باید خالی باشد)
 * فقط شماره موبایل ایران پذیرفته می‌شود (ارقام فارسی/عربی و پیش‌شماره ۹۸+ هم قبول است) و به شکل 09xxxxxxxxx ذخیره می‌شود.
 * حداکثر ۶ درخواست از هر IP در ۱۰ دقیقه.
 * تصویر (حداکثر ۵ مگابایت، فقط JPEG/PNG واقعی) در wp-content/uploads/aux-leads/ ذخیره می‌شود.

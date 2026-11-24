@@ -139,12 +139,18 @@ f.addEventListener('click', (e) => {
   const r = f.querySelector(`[name="select-4"][value="${b.dataset.val}"]`) as HTMLInputElement | null;
   if (r && !r.checked) r.click();
 });
+// The last price shown to the visitor, kept with the choices it was worked out for:
+// it goes into the Bale message only while those choices are still the current ones.
+let priced: { text: string; key: string } | null = null;
+const choicesKey = () => JSON.stringify(items());
 f.addEventListener('submit', (e) => {
   e.preventDefault();
   if (!f.reportValidity()) return;
   const box = document.getElementById('pcResult')!;
-  box.querySelector('b')!.textContent = calcPrice();
+  const text = calcPrice();
+  box.querySelector('b')!.textContent = text;
   box.hidden = false;
+  priced = { text, key: choicesKey() };
 });
 
 // 3D view; canvas labels need the site font first.
@@ -251,7 +257,10 @@ form.addEventListener('submit', async (e) => {
     await fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ phone, website: (form.elements.namedItem('website') as HTMLInputElement).value, items: items(), page: location.href, image }),
+      body: JSON.stringify({
+        phone, website: (form.elements.namedItem('website') as HTMLInputElement).value, items: items(), page: location.href, image,
+        price: priced && priced.key === choicesKey() ? priced.text : '', // '' = the visitor did not press «محاسبه قیمت» for these choices
+      }),
     });
   } catch { /* the visitor still gets the picture */ }
   download(image);

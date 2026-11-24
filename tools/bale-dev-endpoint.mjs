@@ -38,9 +38,16 @@ export function normPhone(raw) {
 
 const clean = (s, n = 120) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 
-export function caption({ phone, items, page }) {
+// The price the visitor saw after «محاسبه قیمت» (digits and separators only), or '' if not calculated.
+export function cleanPrice(p) {
+  const s = String(p ?? '').trim();
+  return /^[0-9۰-۹،,٬ ]{1,24}$/.test(s) && /[0-9۰-۹]/.test(s) ? s : '';
+}
+
+export function caption({ phone, items, page, price }) {
   const when = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tehran' }).format(new Date());
-  const lines = ['📩 درخواست جدید از محاسبه قیمت', `📞 ${phone}`, ''];
+  const amount = cleanPrice(price);
+  const lines = ['📩 درخواست جدید از محاسبه قیمت', `📞 ${phone}`, `💰 مبلغ حدودی: ${amount ? amount + ' تومان' : 'محاسبه نشده'}`, ''];
   for (const it of (Array.isArray(items) ? items : []).slice(0, 20)) {
     const k = clean(it?.k, 60), v = clean(it?.v, 80);
     if (k && v) lines.push(`${k}: ${v}`);
@@ -110,7 +117,7 @@ export function baleDevEndpoint() {
       const isJpeg = buf[0] === 0xff && buf[1] === 0xd8, isPng = buf[0] === 0x89 && buf[1] === 0x50;
       if ((isJpeg || isPng) && buf.length <= 5 * 1024 * 1024) jpeg = buf;
     }
-    const text = caption({ phone, items: data.items, page: data.page });
+    const text = caption({ phone, items: data.items, page: data.page, price: data.price });
 
     // keep a local copy of every lead
     const day = new Date().toISOString().slice(0, 10);

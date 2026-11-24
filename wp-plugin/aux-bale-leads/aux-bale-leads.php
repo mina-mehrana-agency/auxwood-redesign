@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AUX Bale Leads
  * Description: شماره تماس و تصویر طرحی که مشتری در «محاسبه قیمت» ذخیره می‌کند را به بازوی بله می‌فرستد و در پیشخوان نگه می‌دارد.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: Mehrana
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -235,6 +235,13 @@ function auxbl_lead(WP_REST_Request $req) {
 	}
 	$page = esc_url_raw($p['page'] ?? '');
 
+	// the price the visitor saw after «محاسبه قیمت» (digits and separators only); '' = not calculated
+	$price = trim((string) ($p['price'] ?? ''));
+	if (!preg_match('/^[0-9۰-۹،,٬ ]{1,48}$/u', $price) || !preg_match('/[0-9۰-۹]/u', $price)) {
+		$price = '';
+	}
+	$price_line = '💰 مبلغ حدودی: ' . ($price !== '' ? $price . ' تومان' : 'محاسبه نشده');
+
 	// picture: base64 JPEG/PNG, real image, at most 5 MB
 	$file = '';
 	$url  = '';
@@ -256,7 +263,7 @@ function auxbl_lead(WP_REST_Request $req) {
 	}
 
 	$when    = wp_date('Y/m/d H:i');
-	$caption = "📩 درخواست جدید از محاسبه قیمت\n📞 " . $phone . "\n\n" . implode("\n", $lines) . "\n\n🕒 " . $when . ($page ? "\n" . $page : '');
+	$caption = "📩 درخواست جدید از محاسبه قیمت\n📞 " . $phone . "\n" . $price_line . "\n\n" . implode("\n", $lines) . "\n\n🕒 " . $when . ($page ? "\n" . $page : '');
 	if (mb_strlen($caption) > 1000) {
 		$caption = mb_substr($caption, 0, 999) . '…';
 	}
@@ -265,7 +272,7 @@ function auxbl_lead(WP_REST_Request $req) {
 		'post_type'    => 'aux_lead',
 		'post_status'  => 'private',
 		'post_title'   => $phone,
-		'post_content' => implode("\n", $lines) . ($page ? "\n" . $page : ''),
+		'post_content' => $price_line . "\n" . implode("\n", $lines) . ($page ? "\n" . $page : ''),
 	));
 	if ($post_id && !is_wp_error($post_id)) {
 		update_post_meta($post_id, '_auxbl_phone', $phone);
