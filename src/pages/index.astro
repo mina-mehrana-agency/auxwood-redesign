@@ -4,15 +4,15 @@ import Base from '../layouts/Base.astro';
 import { home, posts, jdate, fa } from '../lib/site';
 
 const U = '/wp-content/uploads/';
-// Captions of the AUX493 home walk (same lines and timing as the approved demo), as share of the scroll.
-const walkBeats: [string, string, string][] = [
-  ['آکس چوب تولیدکننده انواع کابینت منحنی، مدرن و کلاسیک', '0', '0.08'],
-  ['کابینت تمام‌قد', '0.127', '0.202'],
-  ['کافی‌بار', '0.293', '0.368'],
-  ['بوفه', '0.458', '0.533'],
-  ['آشپزخانه', '0.624', '0.699'],
-  ['اتاق خواب', '0.789', '0.864'],
-  ['کمد دیواری', '0.941', '1.200'],
+// Steps of the AUX493 home walk (the rooms of the approved demo) and where each starts, as share of the scroll.
+const walkSteps: [string, number][] = [
+  ['میز ناهارخوری', 0],
+  ['کابینت تمام‌قد', 0.127],
+  ['کافی‌بار', 0.293],
+  ['بوفه', 0.458],
+  ['آشپزخانه', 0.624],
+  ['اتاق خواب', 0.789],
+  ['کمد دیواری', 0.941],
 ];
 const heroCards = [
   { src: U + '2026/10/IMG_7692.webp', alt: 'کابینت مدرن سفید با جزیره شیاردار', href: '/projects/پروژه-aux507/', label: 'پروژه AUX507' },
@@ -256,12 +256,18 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   <section class="walk" id="walk" aria-label="گشتی در خانهٔ پروژهٔ AUX493 آکس چوب">
     <div class="walk__stage" data-dark>
       <img class="walk__poster" src="/walk/poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" />
-      <video class="walk__film" id="walkFilm" muted playsinline preload="none" tabindex="-1" data-src="/walk/film-start.mp4" data-lite="/walk/film-lite.mp4" data-full="/walk/film.mp4" aria-label="حرکت دوربین از میز ناهارخوری تا کافی‌بار، بوفه، آشپزخانه، اتاق خواب و کمد دیواری"></video>
+      <video class="walk__film" id="walkFilm" muted playsinline preload="none" tabindex="-1" data-src="/walk/film-start.mp4?v=2" data-lite="/walk/film-lite.mp4?v=2" data-full="/walk/film.mp4?v=2" aria-label="حرکت دوربین از میز ناهارخوری تا کافی‌بار، بوفه، آشپزخانه، اتاق خواب و کمد دیواری"></video>
       <div class="walk__shade" aria-hidden="true"></div>
-      <a class="walk__code chip glass" href="/projects/پروژه-aux493/" dir="ltr">AUX493 : کد پروژه</a>
-      {walkBeats.map(([text, start, end]) => <p class="walk__beat" data-start={start} data-end={end}>{text}</p>)}
+      <nav class="walk__rail" aria-label="مراحل گشت در خانه">
+        <button class="walk__arrow" type="button" data-walk-skip="prev" aria-label="رفتن به بخش قبل" title="بخش قبل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6" /></svg></button>
+        <ol class="walk__steps" id="walkSteps">
+          {walkSteps.map(([name, at], i) => (
+            <li class:list={{ 'is-on': i === 0 }}><button type="button" data-at={at} aria-current={i === 0 ? 'step' : undefined}><b>{fa(i + 1)}</b><span>{name}</span></button></li>
+          ))}
+        </ol>
+        <button class="walk__arrow" type="button" data-walk-skip="next" aria-label="رد شدن از این بخش و رفتن به بخش بعد" title="بخش بعد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6" /></svg></button>
+      </nav>
       <div class="walk__hint" id="walkHint" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M14 19l8 8 8-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
-      <div class="walk__progress" id="walkProgress"></div>
     </div>
   </section>
 
@@ -483,16 +489,32 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .walk__film { visibility: hidden; }
   .walk__film.is-ready { visibility: visible; }
   .walk__shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(0deg, rgb(10 10 12 / 0.45), transparent 38%), linear-gradient(180deg, rgb(10 10 12 / 0.4), transparent 24%); }
-  .walk__code { position: absolute; z-index: 3; top: 100px; left: clamp(16px, 4vw, 48px); padding: 9px 18px; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 999px; background: rgb(27 28 30 / 0.5); color: #fff; font-size: 14px; white-space: nowrap; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background 0.2s ease; }
-  .walk__code:hover { background: rgb(27 28 30 / 0.72); }
-  .walk__beat { position: absolute; z-index: 2; right: clamp(16px, 5vw, 72px); bottom: clamp(40px, 9vh, 88px); max-width: min(620px, calc(100% - 32px)); margin: 0; opacity: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 700; line-height: 1.45; text-wrap: balance; text-shadow: 0 2px 20px rgb(0 0 0 / 0.7); will-change: transform, opacity; }
-  .walk__beat[data-start='0'] { opacity: 1; font-size: clamp(24px, 3.4vw, 46px); }
-  .walk__beat::before { content: ''; position: absolute; inset: -46px -72px; z-index: -1; background: radial-gradient(closest-side, rgb(15 15 17 / 0.6), rgb(15 15 17 / 0.34) 58%, rgb(15 15 17 / 0)); }
   .walk__hint { position: absolute; z-index: 2; bottom: 22px; left: 50%; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; background: rgb(20 20 22 / 0.5); animation: walk-nudge 1.5s ease-in-out infinite; }
   .walk__hint svg { display: block; width: 100%; height: 100%; }
   @keyframes walk-nudge { 50% { transform: translateY(7px); } }
-  .walk__progress { position: absolute; z-index: 3; inset: auto 0 0; height: 3px; background: linear-gradient(270deg, var(--wood-2), #c3dfa4); transform-origin: right; transform: scaleX(0); }
-  @media (max-width: 900px) { .walk__code { top: 84px; padding: 7px 14px; font-size: 12.5px; } }
+  /* the steps: a slim numbered rail on the right, with skip arrows above and below */
+  .walk__rail { position: absolute; z-index: 3; right: clamp(12px, 2.4vw, 34px); top: 50%; transform: translateY(-44%); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 8px; border-radius: 28px; background: rgb(18 19 22 / 0.42); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 18px 40px -20px rgb(0 0 0 / 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .walk__arrow { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.14); color: #fff; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+  .walk__arrow:hover, .walk__arrow:focus-visible { background: #c3dfa4; color: var(--ink); outline: none; }
+  .walk__arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .walk__steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(6px, 2.1vh, 16px); --fill: 0; }
+  .walk__steps::before, .walk__steps::after { content: ''; position: absolute; right: 16px; top: 13px; width: 2px; border-radius: 2px; }
+  .walk__steps::before { bottom: 13px; background: rgb(255 255 255 / 0.22); }
+  .walk__steps::after { height: calc((100% - 26px) * var(--fill)); background: #c3dfa4; }
+  .walk__steps button { display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; text-align: start; }
+  .walk__steps b { position: relative; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; margin-inline: 4px; border-radius: 50%; background: rgb(28 29 33 / 0.92); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.45); font-size: 12px; font-weight: 700; transition: background 0.3s ease, color 0.3s ease, transform 0.3s var(--ease), box-shadow 0.3s ease; }
+  .walk__steps span { padding-inline-end: 8px; font-size: 13px; white-space: nowrap; opacity: 0.62; text-shadow: 0 1px 8px rgb(0 0 0 / 0.6); transition: opacity 0.3s ease; }
+  .walk__steps li.is-done b { background: #547231; box-shadow: none; }
+  .walk__steps li.is-on b { background: #c3dfa4; color: var(--ink); box-shadow: 0 0 0 5px rgb(195 223 164 / 0.28); transform: scale(1.12); }
+  .walk__steps li.is-on span { opacity: 1; font-weight: 700; font-size: 14px; }
+  .walk__steps button:hover span, .walk__steps button:focus-visible span { opacity: 1; }
+  .walk__steps button:focus-visible { outline: none; }
+  .walk__steps button:focus-visible b { box-shadow: 0 0 0 3px #c3dfa4; }
+  @media (max-width: 700px) {
+    .walk__rail { padding: 6px; gap: 6px; }
+    .walk__steps li:not(.is-on) span { display: none; }
+    .walk__arrow { width: 30px; height: 30px; }
+  }
   @media (prefers-reduced-motion: reduce) { .walk__hint { animation: none; } }
 
   /* Team */

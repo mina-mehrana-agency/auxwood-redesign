@@ -86,7 +86,12 @@ const ic = {
   .ct-en { font-size: 13px; font-weight: 500; letter-spacing: 0.3em; color: var(--wood); direction: ltr; text-align: right; }
   .ct-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: start; }
   .ct-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 30px; }
-  .ct-card { display: flex; flex-direction: column; gap: 2px; padding: 20px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); transform-style: preserve-3d; }
+  /* the card title sits beside its icon; the values follow underneath */
+  .ct-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: start; column-gap: 12px; row-gap: 2px; padding: 20px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); transform-style: preserve-3d; }
+  .ct-card > * { grid-column: 1 / -1; }
+  .ct-card > .ct-ic { grid-column: 1; margin-bottom: 0; }
+  .ct-card > .ct-k { grid-column: 2; }
+  .ct-card > .ct-k + * { margin-top: 12px; }
   .ct-card--wide { grid-column: span 1; }
   .ct-ic { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 10px; border-radius: 14px; background: var(--wood-soft); color: var(--wood); }
   .ct-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

@@ -1,30 +1,26 @@
 // Home walk through project AUX493: one camera move played by the scrollbar (from the approved demo).
-// Nothing downloads until the section is near. A very light film streams first; once it is all here
-// and the visitor has reached the section, 720p (and 1080p on large, fast machines) swap in quietly.
+// Nothing downloads until the section is near. Large screens stream the 720p film and switch to 1080p
+// as soon as the 720p film is all here and the visitor has reached the walk; phones go 540p → 720p.
+// A numbered rail on the right shows the rooms as steps; its arrows skip to the section before / after.
 
 const section = document.getElementById('walk');
 const liteVideo = document.getElementById('walkFilm');
 
 if (section && liteVideo) {
   const stage = section.querySelector('.walk__stage');
-  const bar = document.getElementById('walkProgress');
   const hint = document.getElementById('walkHint');
-  const beats = [...section.querySelectorAll('.walk__beat')].map((element) => ({
-    element,
-    start: Number(element.dataset.start),
-    end: Number(element.dataset.end),
-  }));
+  const rail = document.getElementById('walkSteps');
+  const steps = [...rail.querySelectorAll('li')].map((li) => ({ li, btn: li.querySelector('button'), at: Number(li.querySelector('button').dataset.at) }));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const largeScreen = matchMedia('(min-width: 861px)').matches;
 
-  const SLOW_SEEK_MS = 60; // a machine seeking slower than this stays on 720p
-  const SEEK_SAMPLES = 12;
+  const SLOW_SEEK_MS = 80; // a machine seeking slower than this stays on 720p
+  const SEEK_SAMPLES = 6;
   const SMOOTHING = 0.12; // share of the remaining distance covered per frame
   const SEEK_STEP = 1 / 30;
   const BUFFER_MARGIN = 0.6;
   const STALL_MS = 1500;
-  const FADE = 0.012; // share of the film each caption takes to fade
-  const TRAVEL = 40;
+  const ARRIVE = 0.045; // a room is in view this far after its step starts
 
   const state = {
     video: liteVideo, started: false, inMemory: false, duration: 0, target: 0, position: 0, raf: 0,
@@ -32,21 +28,24 @@ if (section && liteVideo) {
   };
   const once = (target, event) => new Promise((resolve) => target.addEventListener(event, resolve, { once: true }));
   const clamp = (v) => Math.min(1, Math.max(0, v));
+  const span = () => section.offsetHeight - innerHeight;
+  const top = () => section.getBoundingClientRect().top + scrollY;
+  const scrollProgress = () => clamp(-section.getBoundingClientRect().top / span());
 
-  const scrollProgress = () => {
-    const b = section.getBoundingClientRect();
-    return clamp(-b.top / (b.height - innerHeight));
-  };
-
-  const poseCaptions = (p) => {
-    beats.forEach(({ element, start, end }) => {
-      const fadeIn = start <= 0 ? 1 : clamp((p - start) / FADE);
-      const fadeOut = clamp((end - p) / FADE);
-      element.style.opacity = Math.min(fadeIn, fadeOut).toFixed(3);
-      element.style.transform = `translateY(${((1 - fadeIn) * TRAVEL - (1 - fadeOut) * TRAVEL).toFixed(1)}px)`;
-    });
-    hint.style.opacity = Math.max(0, 1 - p * 80).toFixed(3);
-    bar.style.transform = `scaleX(${p.toFixed(4)})`;
+  let current = 0;
+  const poseRail = (p) => {
+    rail.style.setProperty('--fill', p.toFixed(4));
+    let i = 0;
+    steps.forEach((s, k) => { if (p + 0.02 >= s.at) i = k; });
+    if (i !== current || !steps[i].li.classList.contains('is-on')) {
+      current = i;
+      steps.forEach((s, k) => {
+        s.li.classList.toggle('is-on', k === i);
+        s.li.classList.toggle('is-done', k < i);
+        if (k === i) s.btn.setAttribute('aria-current', 'step'); else s.btn.removeAttribute('aria-current');
+      });
+    }
+    if (hint) hint.style.opacity = Math.max(0, 1 - p * 80).toFixed(3);
   };
 
   // The card opens to the full screen as it arrives and closes again as it leaves.
@@ -84,7 +83,6 @@ if (section && liteVideo) {
     const { video } = state;
     const gap = Math.abs(video.currentTime - state.position);
     if (!video.seeking && gap >= SEEK_STEP) { state.seekStarted = now; video.currentTime = state.position; }
-    poseCaptions(state.position / state.duration);
     const done = state.position === state.target && !video.seeking && gap < SEEK_STEP;
     state.raf = done ? 0 : requestAnimationFrame(tick);
   };
@@ -94,7 +92,8 @@ if (section && liteVideo) {
     if (!near) return;
     poseFrame();
     const p = scrollProgress();
-    if (!state.duration) { poseCaptions(p); return; }
+    poseRail(p);
+    if (!state.duration) return;
     state.target = p * state.duration;
     if (!state.raf) state.raf = requestAnimationFrame(tick);
   };
@@ -156,10 +155,8 @@ if (section && liteVideo) {
     if (connection?.saveData || /2g/.test(connection?.effectiveType ?? '')) return;
     while (!state.duration || bufferedEnd() < state.duration - 0.1) await once(liteVideo, 'progress');
     await entered; // better films only for visitors who actually reach the walk
-    if (!(await swapTo(liteVideo.dataset.lite)) || !largeScreen) return;
-    const t0 = performance.now();
-    while (state.seekCount < SEEK_SAMPLES && performance.now() - t0 < 20000) await new Promise((r) => setTimeout(r, 500));
-    if (!seeksAreSlow()) await swapTo(liteVideo.dataset.full);
+    if (seeksAreSlow()) return;
+    await swapTo(largeScreen ? liteVideo.dataset.full : liteVideo.dataset.lite);
   };
 
   const start = () => {
@@ -168,12 +165,29 @@ if (section && liteVideo) {
     measureSeeks(liteVideo);
     liteVideo.addEventListener('loadeddata', ready, { once: true });
     liteVideo.preload = 'auto';
-    liteVideo.src = liteVideo.dataset.src;
+    // large screens start on 720p (sharp from the first frame), phones on the light 540p film
+    liteVideo.src = largeScreen ? liteVideo.dataset.lite : liteVideo.dataset.src;
     liteVideo.load();
     wakeVideo();
     addEventListener('touchstart', wakeVideo, { once: true, passive: true });
     upgradeFilm().catch((error) => console.error(error));
   };
+
+  // A step jumps to its room; the arrows skip the whole walk to the section before or after it.
+  steps.forEach((s, k) => s.btn.addEventListener('click', () => {
+    const p = k === 0 ? 0 : s.at + ARRIVE;
+    scrollTo({ top: top() + span() * p + 1, behavior: reducedMotion ? 'auto' : 'smooth' });
+  }));
+  const neighbour = (dir) => {
+    let el = dir === 'prev' ? section.previousElementSibling : section.nextElementSibling;
+    while (el && (el.offsetHeight === 0 || el.tagName === 'SCRIPT')) el = dir === 'prev' ? el.previousElementSibling : el.nextElementSibling;
+    return el;
+  };
+  section.querySelectorAll('[data-walk-skip]').forEach((b) => b.addEventListener('click', () => {
+    const el = neighbour(b.dataset.walkSkip);
+    if (!el) return;
+    scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - 90), behavior: 'instant' });
+  }));
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((entries) => {
