@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ConsultDialog from '../components/ConsultDialog.astro';
 import { liveHead, liveBodyLd } from '../lib/seo';
 const { title = 'آکس چوب', description = '', current = Astro.url.pathname } = Astro.props as { title?: string; description?: string; current?: string };
 // The live page's own SEO tags, verbatim; the fallback only runs for a URL the crawl never saw.
@@ -33,6 +34,7 @@ const seoBody = liveBodyLd(Astro.url.pathname);
     <slot />
   </main>
   <Footer />
+  <ConsultDialog />
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="نمایش تصویر">
     <button class="icon-btn glass glass--dark lb__close" type="button" aria-label="بستن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
     <button class="icon-btn glass glass--dark lb__btn lb__prev" type="button" aria-label="قبلی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>

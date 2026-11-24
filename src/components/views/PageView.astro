@@ -2,9 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../PageHero.astro';
 import Cta from '../Cta.astro';
-import Sidebar from '../Sidebar.astro';
 import { withAnchors, faqify, stripTags, enhance, type Page } from '../../lib/site';
-import { livePage } from '../../lib/seo';
 const { page, crumbs = [] } = Astro.props as { page: Page; crumbs?: { label: string; href?: string }[] };
 
 // Lift the opening picture and paragraph into the hero (same words, shown once, same alt).
@@ -25,9 +23,9 @@ if (p1 && stripTags(p1[2]).length > 60 && !/<a /.test(p1[2])) { lead = stripTags
 const stem = (u: string) => u.split('/').pop()!.replace(/(-\d+x\d+)?\.\w+$/, '');
 if (!heroImage && page.ogImage && !/logo/i.test(page.ogImage) && !body.includes(stem(page.ogImage))) heroImage = page.ogImage;
 const { html, toc } = withAnchors(faqify(body));
-const sidebar = !!livePage(page.path)?.sb;
 const showToc = toc.length >= 3;
-const side = showToc || sidebar;
+// the designers box («لیست کامل کابینت سازان آکس») shows on /projects/ only (Mina 2026-11-24)
+const side = showToc;
 ---
 <Base title={page.seoTitle || page.h1} description={page.description} current={page.path}>
   <PageHero title={page.h1 || ''} lead={lead} image={heroImage} imageAlt={heroAlt} crumbs={crumbs} path={page.path} />
@@ -47,7 +45,6 @@ const side = showToc || sidebar;
                 </div>
               </div>
             )}
-            {sidebar && <Sidebar />}
           </aside>
         )}
       </div>

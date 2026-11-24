@@ -5,10 +5,10 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../PageHero.astro';
 import Cta from '../Cta.astro';
-import Sidebar from '../Sidebar.astro';
 import { posts, products, cabinets, projects, postCats, productCats, cabinetCats, cardImage, jdate, withAnchors, faqify, enhance, stripTags } from '../../lib/site';
 import { livePage, liveCrumbs } from '../../lib/seo';
-import recentComments from '../../../data/comments.json';
+import BlogSidebar from '../BlogSidebar.astro';
+import { sideLinks } from '../../lib/blogside';
 const { path, title = '', after = '', lead = '', image = '', seoTitle, description, variant = '' } = Astro.props as {
   path: string; title?: string; after?: string; lead?: string; image?: string; seoTitle?: string; description?: string; variant?: string;
 };
@@ -80,15 +80,12 @@ for (const h of headings) {
   if (curItem) { subs.set(curItem, [...(subs.get(curItem) || []), h]); continue; }
   before.push(h);
 }
-const sidebar = !!lp.sb;
+const sidebar = !!lp.sb; // (the designers box («لیست کامل کابینت سازان آکس») shows on /projects/ only (Mina 2026-11-24))
 
-// Sidebar widgets as on the live page: each title sits over its own box.
-const kindOf = (t: string) => (t === 'جستجو' ? 'search' : t === 'آخرین مقالات' ? 'latest' : t.startsWith('دسته') ? 'cats' : t === 'آخرین نظرات' ? 'comments' : '');
-const kinds = new Set(side.map((h) => kindOf(h.slice(3))));
-const latest = [...posts].sort((a, b) => +new Date(b.date) - +new Date(a.date)).slice(0, 5);
-if (kinds.has('latest')) latest.forEach((p) => used.add(p.path));
-if (kinds.has('cats')) postCats.forEach((c) => used.add(c.path));
-if (kinds.has('comments')) recentComments.forEach((c) => used.add(c.href.split('#')[0]));
+// The blog sidebar (search, latest articles, categories, latest comments) on the blog, news and every
+// article category (Mina 2026-11-24), and wherever the live page has those widgets.
+const blogSide = /^\/(blog|category)\//.test(path) || side.length > 0;
+if (blogSide) sideLinks.forEach((l) => used.add(l));
 // a stray author link (the page's own author, e.g. «auxwood») is not shown
 const leftovers = links.filter((l) => !used.has(l) && !afterLinks.has(l) && !crumbLinks.has(l) && !(sidebar && l === '/branch/') && l !== '/checkout/' && l !== path && !l.startsWith('/author/'));
 const catName = (l: string) => [...postCats, ...productCats, ...cabinetCats].find((c) => c.path === l)?.name;
@@ -100,8 +97,13 @@ const checkout = links.includes('/checkout/');
   <section class="section" style="padding-top:40px">
     <div class="wrap">
       {before.map((h) => { const T = `h${h[1]}` as any; const t = h.slice(3); return t === h1 ? <T class="vh">{t}</T> : <T class="title title--s arc__head">{t}</T>; })}
-      <div class:list={['arc', { 'arc--side': side.length || sidebar || leftovers.length }]}>
+      <div class:list={['arc', { 'arc--side': blogSide || leftovers.length }]}>
         <div>
+          <div class="srch" id="srch" hidden>
+            <p class="srch__t" id="srchTitle"></p>
+            <div class="grid grid--3 arc__grid srch__grid" id="srchGrid"></div>
+          </div>
+          <div data-list>
           <div class:list={['grid', variant === 'tall' ? 'grid--4' : 'grid--3', 'arc__grid']}>
             {items.map((it) => {
               const T = levelOf(it.title) as any;
@@ -128,29 +130,12 @@ const checkout = links.includes('/checkout/');
               ))}
             </nav>
           )}
+          </div>
         </div>
-        {(side.length > 0 || sidebar || leftovers.length > 0) && (
+        {(blogSide || leftovers.length > 0) && (
           <aside class="arc__side">
-            {side.map((h) => {
-              const T = `h${h[1]}` as any; const t = h.slice(3); const kind = kindOf(t);
-              return (
-                <section class="wdg">
-                  <T class="wdg__t">{t}</T>
-                  {kind === 'search' && (
-                    <form class="wsearch" action="/" method="get" role="search" data-wsearch>
-                      <input name="s" type="search" placeholder="جستجو…" autocomplete="off" aria-label="جستجو" aria-autocomplete="list" />
-                      <button type="submit" aria-label="جستجو"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg></button>
-                      <div class="wsearch__res" role="listbox" hidden></div>
-                    </form>
-                  )}
-                  {kind === 'latest' && <ul class="wlist">{latest.map((p) => <li><a href={p.path}>{p.title}</a></li>)}</ul>}
-                  {kind === 'cats' && <ul class="wlist wlist--cats">{postCats.map((c) => <li><a href={c.path}>{c.name}</a></li>)}</ul>}
-                  {kind === 'comments' && <ul class="wlist wlist--notes">{recentComments.map((c) => <li><span>{c.name}</span> در <a href={c.href}>{c.title}</a></li>)}</ul>}
-                </section>
-              );
-            })}
+            {blogSide && <BlogSidebar heads={side} />}
             {leftoverItems.length > 0 && <ul class="arc__links">{leftoverItems.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>}
-            {sidebar && <Sidebar />}
           </aside>
         )}
       </div>
@@ -174,32 +159,10 @@ const checkout = links.includes('/checkout/');
   .arc__grid :global(.card__title) { font-size: 15px; }
   .arc__grid :global(.card__title a:hover), .arc__grid :global(.card__meta a:hover) { color: var(--wood); }
   .arc__side { display: grid; gap: 14px; }
-  .wdg { padding: 16px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
-  .wdg__t { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
-  .wdg__t::before { content: ''; width: 4px; height: 16px; border-radius: 4px; background: var(--wood); }
-  .wlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 13.5px; line-height: 1.8; }
-  .wlist a { display: block; padding: 6px 8px; border-radius: 10px; transition: background 0.2s ease, color 0.2s ease; }
-  .wlist a:hover { background: var(--wood-soft); color: var(--wood); }
-  .wlist--cats { display: flex; flex-wrap: wrap; gap: 6px; }
-  .wlist--cats a { padding: 5px 12px; border-radius: 999px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; }
-  .wlist--notes li { padding: 6px 8px; color: var(--muted); font-size: 13px; }
-  .wlist--notes li + li { border-top: 1px solid var(--line); }
-  .wlist--notes span { color: var(--ink); font-weight: 500; }
-  .wlist--notes a { display: inline; padding: 0; color: var(--wood); }
-  .wlist--notes a:hover { background: none; text-decoration: underline; }
-  .wsearch { position: relative; display: flex; align-items: center; }
-  .wsearch input { width: 100%; height: 46px; padding: 0 16px 0 46px; border: 0; border-radius: 14px; background: var(--bg); font: inherit; font-size: 14px; outline: none; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.2s ease; }
-  .wsearch input:focus { box-shadow: inset 0 0 0 1.5px var(--wood); }
-  .wsearch input::-webkit-search-cancel-button { display: none; }
-  .wsearch button { position: absolute; left: 5px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; cursor: pointer; }
-  .wsearch button:hover { background: var(--wood); }
-  .wsearch svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-  .wsearch__res { position: absolute; z-index: 5; top: calc(100% + 6px); right: 0; left: 0; max-height: 340px; overflow: auto; padding: 6px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-lg), 0 0 0 1px var(--line); }
-  .wsearch__res :global(a) { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 12px; font-size: 13px; line-height: 1.6; }
-  .wsearch__res :global(a:hover), .wsearch__res :global(a.is-active) { background: var(--wood-soft); }
-  .wsearch__res :global(img) { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; flex: none; background: var(--sand); }
-  .wsearch__res :global(small) { display: block; color: var(--muted); font-size: 11.5px; }
-  .wsearch__res :global(p) { margin: 0; padding: 10px; color: var(--muted); font-size: 13px; }
+  .srch__t { margin: 0 0 22px; font-size: clamp(18px, 1.8vw, 24px); font-weight: 700; color: var(--ink); }
+  .srch__t :global(small) { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+  .srch__grid :global(.card__chip) { position: static; align-self: start; padding: 3px 10px; border-radius: 999px; background: var(--wood-soft); color: var(--wood); font-size: 11.5px; font-weight: 500; }
+  .srch__grid :global(.card__body) { gap: 8px; }
   .arc__links { list-style: none; margin: 0; padding: 14px; display: grid; gap: 4px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); font-size: 13.5px; }
   .arc__links a { display: block; padding: 6px 8px; border-radius: 10px; }
   .arc__links a:hover { background: var(--wood-soft); color: var(--wood); }
@@ -210,48 +173,3 @@ const checkout = links.includes('/checkout/');
   @media (max-width: 1000px) { .arc--side { grid-template-columns: 1fr; } }
 </style>
 
-<script>
-  // Sidebar search box: results show under the box while typing (posts first); Enter opens the chosen one.
-  const norm = (s: string) => s.replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\s]+/g, ' ').trim().toLowerCase();
-  type Row = { t: string; u: string; i: string; k: string; n?: string };
-  let index: Row[] | null = null;
-  const load = async () => {
-    if (!index) { try { index = (await (await fetch('/search.json')).json()) as Row[]; index.forEach((r) => (r.n = norm(r.t))); } catch { index = []; } }
-    return index;
-  };
-  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-  document.querySelectorAll<HTMLFormElement>('[data-wsearch]').forEach((form) => {
-    const input = form.querySelector('input')!;
-    const box = form.querySelector<HTMLElement>('.wsearch__res')!;
-    let active = -1;
-    const links = () => [...box.querySelectorAll<HTMLAnchorElement>('a')];
-    const mark = () => links().forEach((a, i) => a.classList.toggle('is-active', i === active));
-    const render = async () => {
-      const words = norm(input.value).split(' ').filter(Boolean);
-      if (!words.length) { box.hidden = true; return; }
-      const rows = await load();
-      const hits = rows.filter((r) => words.every((w) => r.n!.includes(w)))
-        .sort((a, b) => Number(b.k === 'مقاله') - Number(a.k === 'مقاله')).slice(0, 8);
-      active = -1;
-      box.innerHTML = hits.length
-        ? hits.map((r) => `<a href="${esc(r.u)}" role="option">${r.i ? `<img src="${esc(r.i)}" alt="" loading="lazy">` : '<img alt="">'}<span>${esc(r.t)}<small>${esc(r.k)}</small></span></a>`).join('')
-        : '<p>نتیجه‌ای پیدا نشد</p>';
-      box.hidden = false;
-    };
-    input.addEventListener('input', render);
-    input.addEventListener('focus', () => { if (input.value.trim()) render(); });
-    input.addEventListener('keydown', (e) => {
-      const n = links().length;
-      if (e.key === 'ArrowDown' && n) { e.preventDefault(); active = (active + 1) % n; mark(); }
-      else if (e.key === 'ArrowUp' && n) { e.preventDefault(); active = (active - 1 + n) % n; mark(); }
-      else if (e.key === 'Escape') box.hidden = true;
-    });
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      await render();
-      const pick = links()[Math.max(0, active)];
-      if (pick) location.href = pick.href;
-    });
-    document.addEventListener('click', (e) => { if (!form.contains(e.target as Node)) box.hidden = true; });
-  });
-</script>

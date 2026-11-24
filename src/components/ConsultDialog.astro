@@ -1,0 +1,153 @@
+---
+// «درخواست مشاوره»: one dialog on every page; any [data-consult] button opens it.
+// Name + mobile (+ topic, note) go to the Bale bot through the AUX Bale Leads plugin (kind "consult").
+const topics = ['کابینت آشپزخانه', 'کمد دیواری', 'محصولات منبت و ممبران', 'سایر'];
+---
+<dialog class="cdlg" id="consultDlg" aria-labelledby="consultTitle">
+  <form class="cdlg__box" id="consultForm" novalidate>
+    <p class="cdlg__title" id="consultTitle">درخواست مشاوره</p>
+    <p class="cdlg__text">نام و شماره موبایل خود را بنویسید تا کارشناسان آکس چوب برای مشاوره با شما تماس بگیرند.</p>
+    <label class="cdlg__field"><span>نام و نام خانوادگی</span><input type="text" name="name" autocomplete="name" maxlength="60" required /></label>
+    <label class="cdlg__field"><span>شماره موبایل</span><input class="cdlg__tel" type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" dir="ltr" placeholder="09xx xxx xxxx" required /></label>
+    <fieldset class="cdlg__topics">
+      <legend>موضوع مشاوره</legend>
+      <div>{topics.map((t) => <label><input type="radio" name="topic" value={t} /><span>{t}</span></label>)}</div>
+    </fieldset>
+    <label class="cdlg__field"><span>توضیحات (اختیاری)</span><textarea name="note" rows="3" maxlength="300"></textarea></label>
+    <label class="cdlg__hp" aria-hidden="true">website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    <p class="cdlg__err" id="consultErr" role="alert" hidden></p>
+    <div class="cdlg__actions">
+      <button class="btn" type="submit" id="consultGo">ارسال درخواست</button>
+      <button class="btn btn--ghost" type="button" id="consultCancel">انصراف</button>
+    </div>
+  </form>
+</dialog>
+
+<style>
+  .cdlg { width: min(460px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 28px; background: var(--surface); color: var(--ink); box-shadow: 0 40px 100px -30px rgb(16 17 20 / 0.55); }
+  .cdlg::backdrop { background: rgb(16 17 20 / 0.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .cdlg__box { display: grid; gap: 10px; padding: 20px 20px 22px; }
+  .cdlg__title { font-size: 19px; font-weight: 700; }
+  .cdlg__text { font-size: 14px; line-height: 1.9; color: var(--ink-2); }
+  .cdlg__field { display: grid; gap: 6px; font-size: 13.5px; color: var(--ink-2); }
+  .cdlg__field input, .cdlg__field textarea { width: 100%; padding: 0 16px; border: 0; border-radius: 16px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); font: inherit; font-size: 15px; color: var(--ink); outline: none; transition: box-shadow 0.2s ease; }
+  .cdlg__field input { height: 50px; }
+  .cdlg__field textarea { padding: 12px 16px; resize: vertical; }
+  .cdlg__field input:focus, .cdlg__field textarea:focus { box-shadow: inset 0 0 0 1.5px var(--wood); }
+  .cdlg__tel { font-size: 17px !important; letter-spacing: 0.05em; text-align: center; }
+  .cdlg__tel.is-ok { box-shadow: inset 0 0 0 1.5px #2e8b57 !important; }
+  .cdlg__field.is-bad input, .cdlg__field.is-bad textarea { box-shadow: inset 0 0 0 1.5px #c0392b; }
+  .cdlg__topics { margin: 0; padding: 0; border: 0; display: grid; gap: 6px; }
+  .cdlg__topics legend { padding: 0; margin-bottom: 6px; font-size: 13.5px; color: var(--ink-2); }
+  .cdlg__topics div { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cdlg__topics label { position: relative; cursor: pointer; }
+  .cdlg__topics input { position: absolute; opacity: 0; pointer-events: none; }
+  .cdlg__topics span { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); font-size: 13.5px; transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease; }
+  .cdlg__topics input:checked + span { background: var(--ink); color: #fff; box-shadow: none; }
+  .cdlg__topics input:focus-visible + span { outline: 2px solid var(--wood); outline-offset: 2px; }
+  .cdlg__hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cdlg__err { font-size: 13px; color: #c0392b; }
+  .cdlg__actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 4px; }
+  .cdlg__box.is-sent > :not(.cdlg__done) { display: none; }
+  .cdlg :global(.cdlg__done) { display: grid; gap: 6px; padding: 28px 10px; text-align: center; font-size: 14.5px; color: var(--ink-2); }
+  .cdlg :global(.cdlg__done b) { font-size: 18px; color: var(--wood); }
+</style>
+
+<script>
+  const ENDPOINT = '/wp-json/aux-bale/v1/lead';
+  const dlg = document.getElementById('consultDlg') as HTMLDialogElement | null;
+  if (dlg) {
+    const form = document.getElementById('consultForm') as HTMLFormElement;
+    const err = document.getElementById('consultErr')!;
+    const go = document.getElementById('consultGo') as HTMLButtonElement;
+    const name = form.elements.namedItem('name') as HTMLInputElement;
+    const phone = form.elements.namedItem('phone') as HTMLInputElement;
+    const note = form.elements.namedItem('note') as HTMLTextAreaElement;
+    const done = document.createElement('div');
+    done.className = 'cdlg__done';
+    done.setAttribute('role', 'status');
+    done.innerHTML = '<b>درخواست شما با موفقیت ثبت شد ✓</b><span>کارشناسان آکس چوب در اسرع وقت با شما تماس می‌گیرند.</span>';
+
+    const latin = (s: string) => s.replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+    // Iranian mobile only: 09 and 9 more digits (+98 / 0098 are turned into 0)
+    const mobileDigits = (raw: string) => {
+      let d = latin(raw).replace(/\D/g, '');
+      if (d.startsWith('0098')) d = '0' + d.slice(4);
+      else if (d.startsWith('98') && d.length > 2) d = '0' + d.slice(2);
+      else if (d.startsWith('9')) d = '0' + d;
+      if (d && d[0] !== '0') d = '';
+      if (d.length > 1 && d[1] !== '9') d = '0';
+      return d.slice(0, 11);
+    };
+    const isMobile = (d: string) => /^09\d{9}$/.test(d);
+    const nameOk = (v: string) => /^[\p{L}\p{M}‌ ]+$/u.test(v) && (v.match(/\p{L}/gu) || []).length >= 3;
+    const bad = (el: HTMLElement | null, msg: string) => {
+      err.textContent = msg; err.hidden = !msg;
+      form.querySelectorAll('.is-bad').forEach((x) => x.classList.remove('is-bad'));
+      if (msg && el) { el.closest('label')?.classList.add('is-bad'); el.focus(); }
+    };
+
+    name.addEventListener('input', () => {
+      const v = name.value.replace(/[0-9۰-۹٠-٩]/g, '');
+      if (v !== name.value) { name.value = v; bad(name, 'در نام عدد نمی‌شود نوشت'); } else if (!err.hidden) bad(null, '');
+    });
+    phone.addEventListener('beforeinput', (e) => {
+      const data = (e as InputEvent).data;
+      if (data && /[^\d۰-۹٠-٩+\s()-]/.test(data)) e.preventDefault(); // letters are never typed in
+    });
+    phone.addEventListener('input', () => {
+      const d = mobileDigits(phone.value);
+      if (phone.value !== d) phone.value = d;
+      phone.classList.toggle('is-ok', isMobile(d));
+      if (!err.hidden) bad(null, '');
+    });
+
+    const open = () => {
+      if (form.classList.contains('is-sent')) { form.classList.remove('is-sent'); done.remove(); note.value = ''; form.querySelectorAll<HTMLInputElement>('[name=topic]').forEach((r) => (r.checked = false)); }
+      bad(null, ''); go.disabled = false; go.textContent = 'ارسال درخواست';
+      dlg.showModal();
+      setTimeout(() => name.focus(), 60);
+    };
+    document.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('[data-consult]');
+      if (b) { e.preventDefault(); open(); }
+    });
+    document.getElementById('consultCancel')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const n = name.value.trim().replace(/\s+/g, ' ');
+      const p = mobileDigits(phone.value);
+      if (!n) return bad(name, 'نام و نام خانوادگی را بنویسید');
+      if (!nameOk(n)) return bad(name, 'نام را فقط با حروف بنویسید (بدون عدد و علامت)');
+      if (!isMobile(p)) return bad(phone, 'شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود');
+      bad(null, '');
+      go.disabled = true; go.textContent = 'در حال ارسال…';
+      const topic = (form.querySelector('[name=topic]:checked') as HTMLInputElement | null)?.value || '';
+      let ok = false, status = 0;
+      try {
+        const r = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            kind: 'consult', name: n, phone: p, note: note.value.trim(), page: location.href,
+            items: topic ? [{ k: 'موضوع مشاوره', v: topic }] : [],
+            website: (form.elements.namedItem('website') as HTMLInputElement).value,
+          }),
+        });
+        status = r.status;
+        const j = await r.json().catch(() => ({}));
+        ok = r.ok && j.ok !== false;
+      } catch { /* shown below */ }
+      if (!ok) {
+        bad(null, status === 429 ? 'تعداد درخواست‌ها زیاد بود، چند دقیقه بعد دوباره امتحان کنید' : 'ارسال نشد، لطفاً دوباره امتحان کنید یا با ما تماس بگیرید');
+        go.disabled = false; go.textContent = 'ارسال درخواست';
+        return;
+      }
+      form.classList.add('is-sent');
+      form.prepend(done);
+      setTimeout(() => dlg.close(), 4500); // long enough to read the message
+    });
+  }
+</script>

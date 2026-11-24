@@ -253,20 +253,20 @@ const splitLabel = (t: string) => { const i = t.lastIndexOf(' '); return i > 0 ?
   .tl__track { position: relative; display: grid; gap: 14px; }
   .tl__rail, .tl__fill { position: absolute; inset-inline-start: 11px; top: 30px; width: 2px; border-radius: 2px; }
   .tl__rail { bottom: 6px; background: var(--line); }
-  .tl__fill { height: 0; background: linear-gradient(var(--wood), #c79a6e); transition: height 0.6s var(--ease); }
+  .tl__fill { height: 0; background: linear-gradient(var(--wood), #9cc270); transition: height 0.6s var(--ease); }
   .tl__year { position: relative; display: grid; gap: 2px; }
   .tl__y { position: relative; z-index: 1; justify-self: start; padding: 2px 8px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
   .tl__m { position: relative; display: flex; align-items: center; gap: 8px; height: 17px; padding: 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; text-align: start; }
   .tl__m i { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 24px; height: 17px; }
-  .tl__m i::before { content: ''; width: var(--s, 8px); height: var(--s, 8px); border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px #c9c2b6; transition: transform 0.35s var(--ease), background 0.3s ease, box-shadow 0.3s ease; }
+  .tl__m i::before { content: ''; width: var(--s, 8px); height: var(--s, 8px); border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px #c8d4bb; transition: transform 0.35s var(--ease), background 0.3s ease, box-shadow 0.3s ease; }
   .tl__m span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity 0.25s ease, transform 0.35s var(--ease); }
   .tl__m:hover span, .tl__m:focus-visible span { opacity: 1; transform: none; }
   .tl__m:hover i::before { box-shadow: inset 0 0 0 2px var(--wood); transform: scale(1.25); }
   .tl__m.is-on { color: var(--ink); }
-  .tl__m.is-on i::before { background: var(--wood); box-shadow: 0 0 0 4px rgb(138 90 54 / 0.18); transform: scale(1.35); }
+  .tl__m.is-on i::before { background: var(--wood); box-shadow: 0 0 0 4px rgb(84 114 49 / 0.18); transform: scale(1.35); }
   .tl__m.is-on span { opacity: 1; transform: none; font-weight: 700; }
   .tl__m:focus-visible { outline: none; }
-  .tl__m:focus-visible i::before { box-shadow: 0 0 0 3px rgb(138 90 54 / 0.35); }
+  .tl__m:focus-visible i::before { box-shadow: 0 0 0 3px rgb(84 114 49 / 0.35); }
 
   /* ---------- month ---------- */
   .pjx-list { display: grid; gap: 54px; }

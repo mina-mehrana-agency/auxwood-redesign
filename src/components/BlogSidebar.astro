@@ -1,0 +1,135 @@
+---
+// Blog sidebar on every blog / news / article-category page and every article (Mina 2026-11-24):
+// search box, latest articles, categories (one per row, with how many articles each holds), latest comments.
+// A widget title is a heading only where the live page has that heading (same level); elsewhere it is plain text,
+// so the page outline stays as on auxwood.com.
+import { WIDGETS, widgetKind, latestPosts, sideCats, recentComments } from '../lib/blogside';
+const { heads = [] } = Astro.props as { heads?: string[] };
+const fa = (n: number) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+const titleOf = (kind: string, fallback: string) => {
+  const h = heads.find((x) => widgetKind(x.slice(3)) === kind);
+  return h ? { T: `h${h[1]}` as any, text: h.slice(3) } : { T: 'p' as any, text: fallback };
+};
+---
+<div class="bsd">
+  {WIDGETS.map(({ kind, title }) => {
+    const { T, text } = titleOf(kind, title);
+    return (
+      <section class="wdg">
+        <T class="wdg__t">{text}</T>
+        {kind === 'search' && (
+          <form class="wsearch" action="/blog/" method="get" role="search" data-wsearch>
+            <input name="s" type="search" placeholder="جستجو…" autocomplete="off" aria-label="جستجو" aria-autocomplete="list" />
+            <button type="submit" aria-label="جستجو"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg></button>
+            <div class="wsearch__res" role="listbox" hidden></div>
+          </form>
+        )}
+        {kind === 'latest' && <ul class="wlist">{latestPosts.map((p) => <li><a href={p.path}>{p.title}</a></li>)}</ul>}
+        {kind === 'cats' && (
+          <ul class="wlist wlist--cats">
+            {sideCats.map((c) => <li><a href={c.path}><span>{c.name}</span><b aria-label={`${fa(c.count)} مطلب`}>{fa(c.count)}</b></a></li>)}
+          </ul>
+        )}
+        {kind === 'comments' && <ul class="wlist wlist--notes">{recentComments.map((c) => <li><span>{c.name}</span> در <a href={c.href}>{c.title}</a></li>)}</ul>}
+      </section>
+    );
+  })}
+</div>
+
+<style>
+  .bsd { display: grid; gap: 14px; }
+  .wdg { padding: 16px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
+  .wdg__t { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .wdg__t::before { content: ''; width: 4px; height: 16px; border-radius: 4px; background: var(--wood); }
+  .wlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 13.5px; line-height: 1.8; }
+  .wlist a { display: block; padding: 6px 8px; border-radius: 10px; transition: background 0.2s ease, color 0.2s ease; }
+  .wlist a:hover { background: var(--wood-soft); color: var(--wood); }
+  .wlist--cats li + li { border-top: 1px solid var(--line); }
+  .wlist--cats a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px; }
+  .wlist--cats b { min-width: 30px; height: 24px; padding: 0 8px; display: grid; place-items: center; border-radius: 999px; background: var(--wood-soft); color: var(--wood); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .wlist--cats a:hover b { background: var(--wood); color: #fff; }
+  .wlist--notes li { padding: 6px 8px; color: var(--muted); font-size: 13px; }
+  .wlist--notes li + li { border-top: 1px solid var(--line); }
+  .wlist--notes span { color: var(--ink); font-weight: 500; }
+  .wlist--notes a { display: inline; padding: 0; color: var(--wood); }
+  .wlist--notes a:hover { background: none; text-decoration: underline; }
+  .wsearch { position: relative; display: flex; align-items: center; }
+  .wsearch input { width: 100%; height: 46px; padding: 0 16px 0 46px; border: 0; border-radius: 14px; background: var(--bg); font: inherit; font-size: 14px; outline: none; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.2s ease; }
+  .wsearch input:focus { box-shadow: inset 0 0 0 1.5px var(--wood); }
+  .wsearch input::-webkit-search-cancel-button { display: none; }
+  .wsearch button { position: absolute; left: 5px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; cursor: pointer; }
+  .wsearch button:hover { background: var(--wood); }
+  .wsearch svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .wsearch__res { position: absolute; z-index: 5; top: calc(100% + 6px); right: 0; left: 0; max-height: 340px; overflow: auto; padding: 6px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-lg), 0 0 0 1px var(--line); }
+  .wsearch__res :global(a) { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 12px; font-size: 13px; line-height: 1.6; }
+  .wsearch__res :global(a:hover), .wsearch__res :global(a.is-active) { background: var(--wood-soft); }
+  .wsearch__res :global(img) { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; flex: none; background: var(--sand); }
+  .wsearch__res :global(small) { display: block; color: var(--muted); font-size: 11.5px; }
+  .wsearch__res :global(p) { margin: 0; padding: 10px; color: var(--muted); font-size: 13px; }
+</style>
+
+<script>
+  // Search box: results show under the box while typing (articles first). Enter opens the whole list on
+  // /blog/?s=… (an item picked with the arrow keys opens directly).
+  const norm = (s: string) => s.replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[‌\s]+/g, ' ').trim().toLowerCase();
+  type Row = { t: string; u: string; i: string; k: string; n?: string };
+  let index: Row[] | null = null;
+  const load = async () => {
+    if (!index) { try { index = (await (await fetch('/search.json')).json()) as Row[]; index.forEach((r) => (r.n = norm(r.t))); } catch { index = []; } }
+    return index;
+  };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const match = (rows: Row[], q: string) => {
+    const words = norm(q).split(' ').filter(Boolean);
+    return rows.filter((r) => words.every((w) => r.n!.includes(w))).sort((a, b) => Number(b.k === 'مقاله') - Number(a.k === 'مقاله'));
+  };
+  document.querySelectorAll<HTMLFormElement>('[data-wsearch]').forEach((form) => {
+    const input = form.querySelector('input')!;
+    const box = form.querySelector<HTMLElement>('.wsearch__res')!;
+    let active = -1;
+    const links = () => [...box.querySelectorAll<HTMLAnchorElement>('a')];
+    const mark = () => links().forEach((a, i) => a.classList.toggle('is-active', i === active));
+    const render = async () => {
+      if (!input.value.trim()) { box.hidden = true; return; }
+      const hits = match(await load(), input.value).slice(0, 8);
+      active = -1;
+      box.innerHTML = hits.length
+        ? hits.map((r) => `<a href="${esc(r.u)}" role="option">${r.i ? `<img src="${esc(r.i)}" alt="" loading="lazy">` : '<img alt="">'}<span>${esc(r.t)}<small>${esc(r.k)}</small></span></a>`).join('')
+        : '<p>نتیجه‌ای پیدا نشد</p>';
+      box.hidden = false;
+    };
+    input.addEventListener('input', render);
+    input.addEventListener('focus', () => { if (input.value.trim()) render(); });
+    input.addEventListener('keydown', (e) => {
+      const n = links().length;
+      if (e.key === 'ArrowDown' && n) { e.preventDefault(); active = (active + 1) % n; mark(); }
+      else if (e.key === 'ArrowUp' && n) { e.preventDefault(); active = (active - 1 + n) % n; mark(); }
+      else if (e.key === 'Escape') box.hidden = true;
+    });
+    form.addEventListener('submit', (e) => {
+      if (!input.value.trim()) { e.preventDefault(); return; }
+      const pick = active >= 0 ? links()[active] : null;
+      if (pick) { e.preventDefault(); location.href = pick.href; }
+    });
+    document.addEventListener('click', (e) => { if (!form.contains(e.target as Node)) box.hidden = true; });
+  });
+
+  // Results page: /blog/?s=… lists every match in place of the normal list.
+  const q = (new URLSearchParams(location.search).get('s') || '').trim();
+  const view = document.getElementById('srch');
+  if (q && view) {
+    const fa = (n: number) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+    document.querySelectorAll<HTMLInputElement>('[data-wsearch] input').forEach((i) => (i.value = q));
+    document.querySelectorAll<HTMLElement>('[data-list]').forEach((el) => (el.hidden = true));
+    view.hidden = false;
+    document.title = `نتایج جستجو برای «${q}» | آکس چوب`;
+    const title = document.getElementById('srchTitle')!;
+    const grid = document.getElementById('srchGrid')!;
+    title.textContent = `نتایج جستجو برای «${q}»`;
+    load().then((rows) => {
+      const hits = match(rows, q);
+      title.insertAdjacentHTML('beforeend', `<small>${hits.length ? `${fa(hits.length)} نتیجه` : 'نتیجه‌ای پیدا نشد؛ عبارت دیگری را جستجو کنید.'}</small>`);
+      grid.innerHTML = hits.map((r) => `<article class="card"><a class="card__media" href="${esc(r.u)}" tabindex="-1">${r.i ? `<img src="${esc(r.i)}" alt="" loading="lazy">` : ''}</a><div class="card__body"><span class="card__chip">${esc(r.k)}</span><p class="card__title"><a href="${esc(r.u)}">${esc(r.t)}</a></p></div></article>`).join('');
+    });
+  }
+</script>

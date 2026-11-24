@@ -63,14 +63,21 @@ export function cleanPrice(p) {
   return /^[0-9۰-۹،,٬ ]{1,24}$/.test(s) && /[0-9۰-۹]/.test(s) ? s : '';
 }
 
-// kind 'quote' = the price request form («فرم درخواست قیمت»: name + note too); otherwise "save picture".
+// kind 'quote' = the price request form («فرم درخواست قیمت»: name + note too), 'consult' = the consultation
+// form on every page («درخواست مشاوره»: name + note, no price); otherwise "save picture".
 export function caption({ phone, items, page, price, kind, name, note }) {
   const when = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tehran' }).format(new Date());
   const amount = cleanPrice(price);
   // the title says which one it is: the price request form, or a downloaded design picture
-  const lines = [kind === 'quote' ? '📋 فرم درخواست قیمت — مشتری فرم را پر کرده است' : '⬇️ دانلود تصویر طرح — مشتری تصویر را ذخیره کرده است'];
+  const titles = {
+    quote: '📋 فرم درخواست قیمت — مشتری فرم را پر کرده است',
+    consult: '💬 درخواست مشاوره — مشتری فرم مشاوره را پر کرده است',
+    save: '⬇️ دانلود تصویر طرح — مشتری تصویر را ذخیره کرده است',
+  };
+  const lines = [titles[kind] || titles.save];
   if (name) lines.push(`👤 ${name}`);
-  lines.push(`📞 ${phone}`, `💰 مبلغ حدودی: ${amount ? amount + ' تومان' : 'محاسبه نشده'}`);
+  lines.push(`📞 ${phone}`);
+  if (kind !== 'consult') lines.push(`💰 مبلغ حدودی: ${amount ? amount + ' تومان' : 'محاسبه نشده'}`);
   if (note) lines.push(`📝 ${note}`);
   lines.push('');
   for (const it of (Array.isArray(items) ? items : []).slice(0, 20)) {
@@ -160,10 +167,11 @@ export function baleDevEndpoint() {
     if (route === COMPLAINT) return complaint(data, reply, limited);
     const phone = normPhone(data.phone);
     if (!phone) return reply(400, { ok: false, message: 'شماره موبایل معتبر نیست' });
-    const kind = data.kind === 'quote' ? 'quote' : 'save';
-    const name = kind === 'quote' ? clean(data.name, 60) : '';
-    const note = kind === 'quote' ? clean(data.note, 300) : '';
-    if (kind === 'quote' && !validName(name)) return reply(400, { ok: false, message: 'نام معتبر نیست', fields: ['name'] });
+    const kind = data.kind === 'quote' || data.kind === 'consult' ? data.kind : 'save';
+    const named = kind !== 'save';
+    const name = named ? clean(data.name, 60) : '';
+    const note = named ? clean(data.note, 300) : '';
+    if (named && !validName(name)) return reply(400, { ok: false, message: 'نام معتبر نیست', fields: ['name'] });
     if (limited()) return reply(429, { ok: false, message: 'too many requests' });
 
     let jpeg = null;

@@ -4,7 +4,6 @@
 import QRCode from 'qrcode';
 import Base from '../../layouts/Base.astro';
 import Cta from '../Cta.astro';
-import Sidebar from '../Sidebar.astro';
 import { fa } from '../../lib/site';
 import { liveCrumbs, livePage } from '../../lib/seo';
 type Branch = {
@@ -32,7 +31,8 @@ const routes = geo ? [
   { label: 'گوگل مپ', href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(b.address)}` },
 ] : [];
 const thumb = (s: string) => s.replace(/-100x100(\.\w+)$/, '-150x150$1');
-const sidebar = !!livePage(b.path)?.sb;
+// the designers box («لیست کامل کابینت سازان آکس») shows on /projects/ only (Mina 2026-11-24)
+const sidebar = false;
 const icon = {
   phone: '<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
@@ -117,7 +117,6 @@ const icon = {
             {b.complaint && <a class="btn btn--wood" href={b.complaint.href}>{b.complaint.label}</a>}
           </div>
         </div>
-        {sidebar && <aside class="side"><Sidebar /></aside>}
       </div>
     </div>
   </section>
@@ -126,8 +125,8 @@ const icon = {
 
 <style>
   .bp { padding: 112px 0 0; }
-  .bp-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 28px; align-items: center; padding: 22px 24px; border-radius: 32px; background: linear-gradient(135deg, #fff, #f7f2ea); box-shadow: var(--shadow-lg); overflow: hidden; isolation: isolate; }
-  .bp-card::after { content: ''; position: absolute; inset: auto -80px -120px auto; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(closest-side, rgb(185 138 94 / 0.18), transparent); z-index: -1; }
+  .bp-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 28px; align-items: center; padding: 22px 24px; border-radius: 32px; background: linear-gradient(135deg, #fff, #f2f7ec); box-shadow: var(--shadow-lg); overflow: hidden; isolation: isolate; }
+  .bp-card::after { content: ''; position: absolute; inset: auto -80px -120px auto; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(closest-side, rgb(156 194 112 / 0.18), transparent); z-index: -1; }
   .bp-id { display: flex; align-items: center; gap: 20px; min-width: 0; }
   .bp-logo { flex: none; width: 112px; height: 112px; border-radius: 28px; object-fit: cover; background: var(--sand); box-shadow: 0 0 0 4px #fff, var(--shadow); }
   .bp h1 { font-size: clamp(24px, 2.6vw, 34px); }

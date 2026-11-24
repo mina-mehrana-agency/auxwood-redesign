@@ -2,9 +2,9 @@
 // Blog post: content as the live page renders it, the live entry-title H2, author box and sidebar.
 import Base from '../../layouts/Base.astro';
 import Cta from '../Cta.astro';
-import Sidebar from '../Sidebar.astro';
+import BlogSidebar from '../BlogSidebar.astro';
 import { withAnchors, faqify, enhance, jdate, postCats, type Post } from '../../lib/site';
-import { livePage, liveCrumbs } from '../../lib/seo';
+import { liveCrumbs } from '../../lib/seo';
 const { post } = Astro.props as { post: Post & { entryTitle?: string; authorBox?: { heading: string; name: string; href: string; bio: string } } };
 const { html, toc } = withAnchors(faqify(enhance(post.html)));
 // categories with their parents first, as the live post meta lists them (e.g. بلاگ, then its sub-category)
@@ -14,8 +14,9 @@ const withParents = (id: number): typeof postCats => {
 };
 const cats = [...new Map(post.categories.flatMap(withParents).map((c) => [c.id, c])).values()];
 const crumbs = liveCrumbs(post.path) || [{ label: 'آکس چوب', href: '/' }, { label: 'بلاگ', href: '/blog/' }, { label: post.title, href: post.path }];
-const sidebar = !!livePage(post.path)?.sb;
-const side = toc.length >= 3 || sidebar;
+// the designers box («لیست کامل کابینت سازان آکس») shows on /projects/ only; every article has the blog
+// sidebar (Mina 2026-11-24), its widget titles as plain text since the live articles have no such headings
+const side = true;
 const au = post.authorBox;
 ---
 <Base title={post.title} description={post.excerpt} current={post.path}>
@@ -52,15 +53,15 @@ const au = post.authorBox;
             )}
           </div>
           {side && (
-            <aside class="side">
+            <aside class="post-side">
+              <BlogSidebar />
               {toc.length >= 3 && (
-                <div class="toc">
+                <div class="toc post-side__toc">
                   <b>عناوین مهم صفحه</b>
                   <ol>{toc.map((t) => <li style={t.level === 3 ? 'padding-inline-start:12px' : ''}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
                   <div class="cta-mini"><a class="btn btn--s" href="/contact-us/">تماس با ما</a></div>
                 </div>
               )}
-              {sidebar && <Sidebar />}
             </aside>
           )}
         </div>
@@ -72,6 +73,11 @@ const au = post.authorBox;
 
 <style>
   .post-hero { padding: 120px 0 0; }
+  /* the aside runs the whole article: the sidebar first, then the page headings stay in view while reading */
+  .article:has(.post-side) { align-items: stretch; }
+  .post-side { display: flex; flex-direction: column; gap: 14px; }
+  .post-side__toc { position: sticky; top: 96px; }
+  @media (max-width: 1000px) { .article:has(.post-side) { align-items: start; } }
   .post-hero h1 { max-width: 900px; font-size: clamp(26px, 3.2vw, 42px); line-height: 1.45; }
   .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; color: var(--muted); font-size: 14px; }
   .post-meta .chip { background: var(--wood-soft); color: var(--wood); }
