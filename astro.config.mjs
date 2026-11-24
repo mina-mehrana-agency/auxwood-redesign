@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { baleDevEndpoint } from './tools/bale-dev-endpoint.mjs';
 
 // Local preview only: pictures keep their live paths (/wp-content/uploads/...).
 // The first request fetches the file from auxwood.com and keeps a copy in .cache/,
@@ -50,5 +51,5 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   devToolbar: { enabled: false },
-  vite: { plugins: [remoteMedia()] },
+  vite: { plugins: [remoteMedia(), baleDevEndpoint()] },
 });

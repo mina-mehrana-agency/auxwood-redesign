@@ -9,7 +9,8 @@
     "fetch-data": "node tools/fetch-data.mjs"
   },
   "dependencies": {
-    "astro": "^5.13.0"
+    "astro": "^5.13.0",
+    "three": "0.170.0"
   },
   "devDependencies": {
     "cheerio": "1.0.0"

@@ -70,10 +70,20 @@ const numbers = [
       </form>
 
       <aside class="pc-sum">
-        <div class="pc-card glass" data-lg>
-          <div class="pc-preview" data-tilt="10"><img id="pcShape" src={U + 'l-j2.png'} alt="" data-depth="30" /></div>
+        <div class="pc-card">
+          <div class="pc-3d" id="pc3d">
+            <span class="pc-3d__hint chip glass" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <button class="icon-btn glass pc-3d__reset" type="button" id="pcReset" aria-label="نمای اول"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8v8l9 5 9-5V8l-9-5Zm0 0v18M3 8l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+            <div class="pc-mini glass"><img id="pcShape" src={U + 'l-j2.png'} alt="" /></div>
+          </div>
           <dl class="pc-picked" id="picked"></dl>
-          <button class="btn btn--wood" type="submit" form="pc" style="width:100%">محاسبه قیمت</button>
+          <div class="pc-actions">
+            <button class="btn btn--wood" type="submit" form="pc">محاسبه قیمت</button>
+            <button class="btn btn--ghost" type="button" id="pcSave">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              ذخیره تصویر
+            </button>
+          </div>
           <div class="pc-result" id="pcResult" hidden>
             <p>مبلغ <span class="approx">حدودی</span> کابینت/کمد شما <b>—</b> تومان می باشد</p>
           </div>
@@ -83,61 +93,29 @@ const numbers = [
     </div>
   </section>
 
-  <script slot="scripts" is:inline>
-    (function () {
-      const f = document.getElementById('pc');
-      const val = (n) => (f.querySelector(`[name="${n}"]:checked`) || {}).value || '';
-      // Same rules as the live form (show / hide, all / any).
-      const rules = {
-        'html-4': () => val('select-1') === 'cabinet',
-        'html-3': () => val('select-1') === 'closet',
-        'number-2': () => val('select-1') === 'cabinet',
-        'number-3': () => !(val('select-1') === 'closet' || val('select-4') === 'linear'),
-        'number-4': () => !(val('select-1') === 'closet' || val('select-4') === 'lshape' || val('select-4') === 'linear'),
-        'number-5': () => val('select-4') === 'full' && val('select-1') === 'cabinet',
-        'number-6': () => val('select-1') === 'closet',
-        'number-7': () => val('select-1') === 'closet',
-        'radio-5': () => !(val('select-4') === 'full' || val('select-1') === 'closet'),
-        'number-1': () => val('radio-5') === 'yes' && val('select-1') !== 'closet' && val('select-4') !== 'full',
-      };
-      const shapeImg = { cabinet: { lshape: 'l-j2.png', linear: 'line-j.png', ushape: 'u-j.png', full: 'closed.png' }, closet: { lshape: 'closet-L.png', linear: 'closet-line.png', ushape: 'closet-u.png', full: 'closet-u.png' } };
-      const picked = document.getElementById('picked');
-      const img = document.getElementById('pcShape');
-      const update = () => {
-        const has = !!val('select-1');
-        f.querySelectorAll('[data-needs]').forEach((el) => el.classList.toggle('is-off', !has));
-        f.querySelectorAll('[data-show]').forEach((el) => {
-          const on = has && rules[el.dataset.show]();
-          el.hidden = !on;
-          el.querySelectorAll('input[type=number]').forEach((i) => (i.required = on));
-        });
-        f.querySelectorAll('.guide__opt').forEach((b) => { const on = b.dataset.val === val('select-4'); b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
-        const t = val('select-1') || 'cabinet', s = val('select-4') || 'lshape';
-        const next = '/wp-content/uploads/2025/10/' + shapeImg[t][s];
-        if (!img.src.endsWith(next)) img.src = next;
-        picked.innerHTML = [...f.querySelectorAll('fieldset legend')].slice(0, 4).map((lg) => {
-          const fs = lg.parentElement; const c = fs.querySelector('input[type=radio]:checked');
-          return c ? `<div><dt>${lg.textContent.replace(/[*۱-۹]/g, '').trim()}</dt><dd>${c.nextElementSibling.textContent}</dd></div>` : '';
-        }).join('');
-      };
-      f.addEventListener('change', update);
-      // Clicking a guide picture selects the same wall shape as its chip.
-      f.addEventListener('click', (e) => {
-        const b = e.target.closest('.guide__opt');
-        if (!b) return;
-        const r = f.querySelector(`[name="select-4"][value="${b.dataset.val}"]`);
-        if (r && !r.checked) r.click();
-      });
-      f.addEventListener('submit', () => { if (f.reportValidity()) document.getElementById('pcResult').hidden = false; });
-      update();
-    })();
+  <dialog class="pc-dlg" id="saveDlg" aria-labelledby="saveTitle">
+    <form class="pc-dlg__box" id="saveForm" novalidate>
+      <img class="pc-dlg__thumb" id="saveThumb" alt="" />
+      <p class="pc-dlg__title" id="saveTitle">ذخیره تصویر طرح</p>
+      <p class="pc-dlg__text">برای ذخیره تصویر، شماره تماس خود را وارد کنید.</p>
+      <label class="pc-dlg__field"><span class="vh">شماره تماس</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" required /></label>
+      <input class="vh" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <p class="pc-dlg__err" id="saveErr" role="alert" hidden></p>
+      <div class="pc-dlg__actions">
+        <button class="btn btn--wood" type="submit" id="saveGo">ذخیره تصویر</button>
+        <button class="btn btn--ghost" type="button" id="saveCancel">انصراف</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    import '../scripts/price-calc.ts';
   </script>
 </Base>
 
 <style>
   .pc-hero { padding: 130px 0 0; }
   .pc-hero h1 { font-size: clamp(32px, 4vw, 54px); font-weight: 900; }
-  .pc-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 40px; align-items: start; }
+  .pc-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 32px; align-items: start; }
   .pc-form { display: grid; gap: 14px; }
   .pc-step { margin: 0; padding: 22px 24px 24px; border: 0; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); transition: opacity 0.3s ease; }
   .pc-step.is-off { opacity: 0.45; pointer-events: none; }
@@ -165,9 +143,30 @@ const numbers = [
   .island { margin-top: 14px; }
   .island + .num { margin-top: 10px; max-width: 50%; }
   .pc-sum { position: sticky; top: 96px; }
-  .pc-card { padding: 20px; border-radius: 30px; display: grid; gap: 14px; }
-  .pc-preview { display: grid; place-items: center; height: 220px; border-radius: 22px; background: radial-gradient(100% 100% at 50% 20%, #fff, var(--wood-soft)); transform-style: preserve-3d; }
-  .pc-preview img { max-height: 160px; width: auto; filter: drop-shadow(0 20px 20px rgb(16 17 20 / 0.15)); transition: transform 0.6s var(--ease); }
+  .pc-card { padding: 14px; border-radius: 30px; display: grid; gap: 14px; background: var(--surface); box-shadow: var(--shadow-lg); }
+  .pc-3d { position: relative; height: clamp(320px, calc(100vh - 380px), 600px); border-radius: 22px; overflow: hidden; background: radial-gradient(120% 100% at 50% 0%, #f7f3ee, #e6ded3); }
+  .pc-3d :global(canvas) { display: block; width: 100% !important; height: 100% !important; cursor: grab; touch-action: none; }
+  .pc-3d :global(canvas:active) { cursor: grabbing; }
+  .pc-3d::before { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.5) 50%, transparent 70%) -100% 0 / 200% 100%; animation: shimmer 1.4s linear infinite; pointer-events: none; }
+  .pc-3d.is-ready::before, .pc-3d.is-failed::before { display: none; }
+  @keyframes shimmer { to { background-position: 100% 0; } }
+  .pc-3d__hint { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; padding: 0; justify-content: center; color: var(--ink-2); pointer-events: none; }
+  .pc-3d__reset { position: absolute; top: 12px; left: 12px; width: 36px; height: 36px; }
+  .pc-3d__reset svg { width: 17px; height: 17px; }
+  .pc-mini { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 116px; height: 88px; padding: 8px; border-radius: 16px; pointer-events: none; }
+  .pc-mini img { max-width: 100%; max-height: 72px; width: auto; object-fit: contain; }
+  .pc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pc-actions .btn svg { width: 15px; height: 15px; }
+  .pc-dlg { width: min(440px, calc(100% - 32px)); padding: 0; border: 0; border-radius: 28px; background: var(--surface); color: var(--ink); box-shadow: 0 40px 100px -30px rgb(16 17 20 / 0.55); }
+  .pc-dlg::backdrop { background: rgb(16 17 20 / 0.42); backdrop-filter: blur(6px); }
+  .pc-dlg__box { display: grid; gap: 10px; padding: 16px 18px 20px; }
+  .pc-dlg__thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; background: var(--sand); }
+  .pc-dlg__title { margin-top: 6px; font-size: 18px; font-weight: 700; }
+  .pc-dlg__text { font-size: 14px; color: var(--ink-2); }
+  .pc-dlg__field input { width: 100%; height: 52px; padding: 0 16px; border: 0; border-radius: 16px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); font: inherit; font-size: 18px; letter-spacing: 0.04em; text-align: center; direction: ltr; outline: none; }
+  .pc-dlg__field input:focus { box-shadow: inset 0 0 0 1.5px var(--wood); }
+  .pc-dlg__err { font-size: 13px; color: #c0392b; }
+  .pc-dlg__actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 4px; }
   .pc-picked { margin: 0; display: grid; gap: 4px; font-size: 14px; }
   .pc-picked :global(div) { display: flex; justify-content: space-between; padding: 6px 4px; border-bottom: 1px dashed var(--line); }
   .pc-picked :global(dt) { color: var(--muted); }
@@ -175,5 +174,5 @@ const numbers = [
   .pc-result { padding: 16px; border-radius: 18px; background: var(--ink); color: #fff; text-align: center; line-height: 2; }
   .pc-result b { font-size: 20px; margin: 0 4px; }
   .pc-note { font-size: 12.5px; color: var(--muted); text-align: center; }
-  @media (max-width: 900px) { .pc-grid { grid-template-columns: 1fr; } .pc-sum { position: static; } .nums { grid-template-columns: 1fr; } .island + .num { max-width: none; } }
+  @media (max-width: 900px) { .pc-grid { grid-template-columns: 1fr; } .pc-sum { position: static; order: -1; } .pc-3d { height: 52vh; } .nums { grid-template-columns: 1fr; } .island + .num { max-width: none; } }
 </style>

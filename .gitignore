@@ -4,3 +4,6 @@ dist/
 .cache/
 data/*.log
 data/smoke*.txt
+.leads/
+.env
+.env.local
