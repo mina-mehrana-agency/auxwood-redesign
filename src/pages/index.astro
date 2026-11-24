@@ -283,7 +283,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
         <p class="title rv" style="--d:.05s">با تیم ما آشنا شوید</p>
         <p class="lead rv" style="--d:.1s;margin-top:16px;text-align:justify">شرکت آکس چوب تولید کننده متنوع ترین محصولات کابینت کلاسیک در ایران توسط ابوذر زارع سهیلی درسال ۱۳۸۹ تاسیس گردید.</p>
         <p class="lead rv" style="--d:.12s;margin-top:10px;text-align:justify">عملکرد اصلی این شرکت تولید درب های کابینت کلاسیک با روکش PVC می باشد که این نیاز همواره با توجه به نیاز های مشتریان و پیشرفت این صنعت در دنیا متغییر می باشد.</p>
-        <a class="btn btn--ghost rv" style="--d:.14s;margin-top:22px" href="/contact-us/">با ما تماس بگیرید</a>
+        <a class="btn rv" style="--d:.14s;margin-top:22px;align-self:start" href="/contact-us/">با ما تماس بگیرید</a>
       </div>
       <div class="team__people">
         {team.map((m, i) => (
@@ -410,25 +410,27 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   }
 
   /* Help */
-  /* Charcoal half (Mina 2026-11-24): a #2a2a2a panel that bleeds from the page edge to the middle of the gap
+  /* Charcoal half (Mina 2026-11-24): a #2a2a2a panel from just outside the content edge to the middle of the gap
      between photos and text, never under the text. Crisp rounded inner corners, a fine grain, a faint green glow
      and a hairline highlight. */
   .duo { position: relative; isolation: isolate; }
-  .duo::before { content: ''; position: absolute; z-index: -1; top: 40px; bottom: 40px; width: calc(50% - 4px); pointer-events: none;
+  /* the panel stops short of the page edge (40px outside the content), all corners rounded */
+  .duo { --edge: max(12px, (100% - 1240px) / 2 - 40px); }
+  .duo::before { content: ''; position: absolute; z-index: -1; top: 40px; bottom: 40px; width: calc(50% - 4px - var(--edge)); border-radius: 44px; pointer-events: none;
     background:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
       radial-gradient(60% 55% at var(--glow, 20% 85%), rgb(195 223 164 / 0.11), transparent 70%),
       linear-gradient(160deg, #303031, #2a2a2a 45%, #242425);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 40px 80px -50px rgb(0 0 0 / 0.55); }
-  .duo--right::before { right: 0; border-radius: 48px 0 0 48px; --glow: 12% 88%; }
-  .duo--left::before { left: 0; border-radius: 0 48px 48px 0; --glow: 88% 12%; }
+  .duo--right::before { right: var(--edge); --glow: 12% 88%; }
+  .duo--left::before { left: var(--edge); --glow: 88% 12%; }
   /* the small photo floats on the charcoal instead of sitting in a light frame */
   .duo .help__b { border-color: #2a2a2a; box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.6); }
   @media (max-width: 900px) {
     /* one column: the panel sits only behind the photos */
-    .duo::before { width: calc(100% - 20px); }
-    .duo--right::before { border-radius: 36px 0 0 36px; }
-    .duo--left::before { border-radius: 0 36px 36px 0; }
+    .duo::before { width: calc(100% - 24px); border-radius: 32px; }
+    .duo--right::before { right: 12px; }
+    .duo--left::before { left: 12px; }
     .help.duo::before { top: 72px; bottom: auto; height: 428px; }
     .pillars.duo::before { top: auto; bottom: 72px; height: 468px; }
     .team.duo::before { top: auto; bottom: 68px; height: calc((100vw - 52px) / 2 * 4 / 3 + 56px + 56px); }
@@ -554,7 +556,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .person__card { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 12px 16px; border-radius: 18px; }
   .person__card h4 { font-size: 15px; }
   .person__card p { font-size: 12.5px; color: var(--ink-2); }
-  @media (max-width: 900px) { .team__grid { grid-template-columns: 1fr; gap: 36px; } }
+  @media (max-width: 900px) { .team__grid { grid-template-columns: 1fr; gap: 64px; } }
 
   /* Quotes */
   .quote { margin: 0; padding: 32px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); color: var(--wood); }
