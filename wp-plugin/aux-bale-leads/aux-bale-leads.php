@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AUX Bale Leads
  * Description: شماره تماس و تصویر طرحی که مشتری در «محاسبه قیمت» ذخیره می‌کند، فرم درخواست قیمت و فرم شکایت از مجریان را به بازوی بله می‌فرستد و در پیشخوان نگه می‌دارد.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: Mehrana
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -168,7 +168,7 @@ add_action('manage_aux_lead_posts_custom_column', function ($col, $id) {
 	if ($col === 'auxbl_kind') {
 		$designer = get_post_meta($id, '_auxbl_designer', true);
 		$kind = get_post_meta($id, '_auxbl_kind', true);
-		echo $kind === 'complaint' ? esc_html('شکایت از مجری: ' . $designer) : ($kind === 'quote' ? 'فرم درخواست قیمت' : 'ذخیره تصویر طرح');
+		echo $kind === 'complaint' ? esc_html('شکایت از مجری: ' . $designer) : ($kind === 'quote' ? 'فرم درخواست قیمت' : 'دانلود تصویر طرح');
 	}
 	if ($col === 'auxbl_image') {
 		$url = get_post_meta($id, '_auxbl_image', true);
@@ -399,7 +399,8 @@ function auxbl_lead(WP_REST_Request $req) {
 	}
 
 	$when    = wp_date('Y/m/d H:i');
-	$head    = ($kind === 'quote' ? '📋 فرم درخواست قیمت' : '📩 درخواست جدید از محاسبه قیمت') . ($name !== '' ? "\n👤 " . $name : '');
+	// the title says which one it is: the price request form, or a downloaded design picture
+	$head    = ($kind === 'quote' ? '📋 فرم درخواست قیمت — مشتری فرم را پر کرده است' : '⬇️ دانلود تصویر طرح — مشتری تصویر را ذخیره کرده است') . ($name !== '' ? "\n👤 " . $name : '');
 	$caption = $head . "\n📞 " . $phone . "\n" . $price_line . ($note !== '' ? "\n📝 " . $note : '') . "\n\n" . implode("\n", $lines) . "\n\n🕒 " . $when . ($page ? "\n" . $page : '');
 	if (mb_strlen($caption) > 1000) {
 		$caption = mb_substr($caption, 0, 999) . '…';

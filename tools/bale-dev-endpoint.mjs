@@ -67,7 +67,8 @@ export function cleanPrice(p) {
 export function caption({ phone, items, page, price, kind, name, note }) {
   const when = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tehran' }).format(new Date());
   const amount = cleanPrice(price);
-  const lines = [kind === 'quote' ? '📋 فرم درخواست قیمت' : '📩 درخواست جدید از محاسبه قیمت'];
+  // the title says which one it is: the price request form, or a downloaded design picture
+  const lines = [kind === 'quote' ? '📋 فرم درخواست قیمت — مشتری فرم را پر کرده است' : '⬇️ دانلود تصویر طرح — مشتری تصویر را ذخیره کرده است'];
   if (name) lines.push(`👤 ${name}`);
   lines.push(`📞 ${phone}`, `💰 مبلغ حدودی: ${amount ? amount + ' تومان' : 'محاسبه نشده'}`);
   if (note) lines.push(`📝 ${note}`);
