@@ -2,16 +2,24 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-const { title = 'آکس چوب', description = '', current = Astro.url.pathname, robots } = Astro.props as { title?: string; description?: string; current?: string; robots?: string };
+import { liveHead, liveBodyLd } from '../lib/seo';
+const { title = 'آکس چوب', description = '', current = Astro.url.pathname } = Astro.props as { title?: string; description?: string; current?: string };
+// The live page's own SEO tags, verbatim; the fallback only runs for a URL the crawl never saw.
+const seoHead = liveHead(Astro.url.pathname);
+const seoBody = liveBodyLd(Astro.url.pathname);
 ---
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>{title}</title>
-  {description && <meta name="description" content={description} />}
-  <meta name="robots" content="noindex, nofollow" />
+  {seoHead ? <Fragment set:html={seoHead} /> : (
+    <>
+      <title>{title}</title>
+      {description && <meta name="description" content={description} />}
+      <meta name="robots" content="noindex, nofollow" />
+    </>
+  )}
   <meta name="theme-color" content="#f3f1ed" />
   <link rel="icon" href="/brand/logo-sq.jpg" />
   <link rel="preload" href="/fonts/iransans.woff2" as="font" type="font/woff2" crossorigin />
@@ -34,5 +42,6 @@ const { title = 'آکس چوب', description = '', current = Astro.url.pathname,
   <script src="/js/glass.js" type="module"></script>
   <script src="/js/site.js" type="module"></script>
   <slot name="scripts" />
+  {seoBody && <Fragment set:html={seoBody} />}
 </body>
 </html>

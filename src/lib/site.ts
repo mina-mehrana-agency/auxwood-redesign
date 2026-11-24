@@ -77,6 +77,12 @@ export function enhance(html: string) {
   const isLabel = (b: string) => { const m = b.match(/^<(h[2-6]|p)(?: class="vh")?>([\s\S]*)<\/(?:h[2-6]|p)>$/); return !!m && stripTags(m[2]).length > 0 && stripTags(m[2]).length <= 70; };
   const isPdf = (b: string) => /^<p><a href="[^"]+\.pdf">[^<]+<\/a><\/p>$/i.test(b);
   for (let i = 0; i < blocks.length; ) {
+    // the live "قیمت انواع کابینت" box (picture, title, text, link) keeps its box shape
+    if (isFig(blocks[i]) && blocks[i + 1] === '<p>قیمت انواع کابینت</p>' && /^<p><a href="[^"]+">[^<]+<\/a><\/p>$/.test(blocks[i + 3] || '')) {
+      out.push(`<div class="promo">${blocks[i]}<div><p class="promo__t" role="heading" aria-level="2">قیمت انواع کابینت</p>${blocks[i + 2]}${blocks[i + 3].replace('<a ', '<a class="promo__btn" ')}</div></div>`);
+      i += 4;
+      continue;
+    }
     let j = i; const pairs: string[] = [];
     while (j + 1 < blocks.length && isFig(blocks[j]) && isLabel(blocks[j + 1])) { pairs.push(`<div class="tilegrid__item">${blocks[j]}${blocks[j + 1]}</div>`); j += 2; }
     if (pairs.length >= 3) { out.push(`<div class="tilegrid">${pairs.join('')}</div>`); i = j; continue; }

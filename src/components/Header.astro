@@ -28,7 +28,7 @@ const productsImage = pageByPath('/products/monabat/')?.images?.[0]?.src || '';
 <header class="nav" id="nav" data-current={current}>
   <div class="nav__bar glass" data-lg>
     <a class="nav__brand" href="/" aria-label="آکس چوب، صفحه اصلی">
-      <img src={chrome.logo} alt="آکس چوب" width="200" height="87" />
+      <img src={chrome.logo} alt="Logo" width="200" height="87" />
     </a>
     <ul class="nav__links">
       <span class="nav__pill" aria-hidden="true"></span>
@@ -60,13 +60,13 @@ const productsImage = pageByPath('/products/monabat/')?.images?.[0]?.src || '';
       <div class="mega" style={`--cols:${m.children!.filter((c) => c.children?.length).length + (m.children!.some((c) => !c.children?.length) ? 1 : 0)}`}>
         {m.children!.some((c) => !c.children?.length) && (
           <div class="mega__group">
-            <h3>{m.label}</h3>
+            <p class="mega__title">{m.label}</p>
             <ul>{m.children!.filter((c) => !c.children?.length).map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>
           </div>
         )}
         {m.children!.filter((c) => c.children?.length).map((g) => (
           <div class="mega__group" style={g.children!.length > 12 ? '--subcols:2' : ''}>
-            {g.href !== '#' ? <a class="mega__head" href={g.href}>{g.label}</a> : <h3>{g.label}</h3>}
+            {g.href !== '#' ? <a class="mega__head" href={g.href}>{g.label}</a> : <p class="mega__title">{g.label}</p>}
             <ul>{g.children!.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>
           </div>
         ))}

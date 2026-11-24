@@ -1,0 +1,159 @@
+---
+// Every listing page (blog, categories, product categories, cabinet categories, authors, their page 2..N):
+// the same items in the same order, the same heading level for item titles, the same author links,
+// the same pagination links and the same extra headings / links as the live page.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Cta from '../Cta.astro';
+import Sidebar from '../Sidebar.astro';
+import { posts, products, cabinets, projects, postCats, productCats, cabinetCats, cardImage, jdate, withAnchors, faqify, enhance, stripTags } from '../../lib/site';
+import { livePage, liveCrumbs } from '../../lib/seo';
+const { path, title = '', after = '', lead = '', image = '', seoTitle, description, variant = '' } = Astro.props as {
+  path: string; title?: string; after?: string; lead?: string; image?: string; seoTitle?: string; description?: string; variant?: string;
+};
+const lp = livePage(path) || ({} as any);
+const headings: string[] = lp.h || lp.headings || [];
+const links: string[] = [...(lp.links || lp.l || [])];
+const h1 = title || (headings.find((h) => h.startsWith('H1 ')) || '').slice(3);
+
+type Item = { href: string; img: string; alt: string; img2?: string; alt2?: string; title: string; date?: string; text?: string; author?: { name: string; href: string } };
+const byPath = new Map<string, Item>();
+posts.forEach((p) => byPath.set(p.path, { href: p.path, img: p.card, alt: p.imageAlt, title: p.title, date: jdate(p.date), text: p.excerpt }));
+products.forEach((p) => byPath.set(p.path, { href: p.path, img: p.images[0]?.thumb || '', alt: p.images[0]?.alt || p.name, img2: p.images[1]?.thumb, alt2: p.images[1]?.alt || p.name, title: p.name }));
+cabinets.forEach((c) => byPath.set(c.path, { href: c.path, img: cardImage(c), alt: (c as any).imageAlt || c.title, title: c.title }));
+projects.forEach((p) => byPath.set(p.path, { href: p.path, img: p.image, alt: p.images[0]?.alt || '', title: p.title }));
+
+// Items in live order; an /author/ link that follows an item belongs to that item's card.
+const items: Item[] = [];
+const used = new Set<string>();
+const authorName = (href: string) => posts.find((p) => (p as any).authorBox?.href === href)?.authorBox?.name || href.split('/').filter(Boolean).pop() || '';
+for (const l of links) {
+  const it = byPath.get(l);
+  if (it && !used.has(l)) { used.add(l); items.push({ ...it }); continue; }
+  if (l.startsWith('/author/') && items.length && !items[items.length - 1].author) {
+    items[items.length - 1].author = { href: l, name: authorName(l) };
+    used.add(l);
+  }
+}
+const titles = new Set(items.map((i) => i.title));
+// cards follow the order of their titles on the live page (links can appear earlier, e.g. in a sidebar)
+const firstAt = (t: string) => { const i = headings.findIndex((h) => h.slice(3) === t); return i < 0 ? 1e6 : i; };
+items.sort((a, b) => firstAt(a.title) - firstAt(b.title));
+const levelOf = (t: string) => { const h = headings.find((x) => x.slice(3) === t); return h ? `h${h[1]}` : 'p'; };
+
+// Pagination as on the live page.
+const base = path.replace(/page\/\d+\/$/, '');
+const cur = path === base ? 1 : +(path.match(/page\/(\d+)\/$/)?.[1] || 1);
+const pageLinks = links.filter((l) => l !== path && (l === base || /page\/\d+\/$/.test(l)) && l.startsWith(base));
+const pager = [...new Set(pageLinks)].map((l) => ({ href: l, n: l === base ? 1 : +l.match(/page\/(\d+)\/$/)![1] }));
+pager.push({ href: '', n: cur });
+pager.sort((a, b) => a.n - b.n);
+const fa = (n: number) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+
+// The description (cabinet / product category text) and the headings it already holds.
+const afterHtml = after ? withAnchors(faqify(enhance(after))).html : '';
+const afterHeads = new Set((afterHtml.match(/<h[1-6][^>]*>[\s\S]*?<\/h[1-6]>/g) || []).map((h) => stripTags(h)));
+const afterLinks = new Set([...afterHtml.matchAll(/href="([^"]+)"/g)].map((m) => m[1]));
+const crumbs = liveCrumbs(path) || [];
+const crumbLinks = new Set(crumbs.map((c) => c.href));
+pageLinks.forEach((l) => used.add(l));
+
+// Other live headings (page title copies, sidebar widget titles): before the list or beside it, in order.
+const before: string[] = [], side: string[] = [];
+// A heading right after an item title is that card's excerpt heading (e.g. the post's first H2);
+// sidebar widget titles go beside the list.
+// Whatever follows the widgets (some live pages repeat the whole list there) is kept, hidden, in the same order.
+const WIDGETS = new Set(['جستجو', 'آخرین مقالات', 'دسته بندی ها', 'دسته‌بندی‌ها', 'دسته‌ها', 'آخرین نظرات']);
+const subs = new Map<string, string[]>();
+const tail: string[] = [];
+let curItem: string | null = null, lastWasTitle = false, phase: 'list' | 'widgets' | 'tail' = 'list';
+for (const h of headings) {
+  const t = h.slice(3);
+  if (h.startsWith('H1 ')) continue;
+  if (phase === 'tail') { tail.push(h); continue; }
+  if (WIDGETS.has(t)) { side.push(h); phase = 'widgets'; continue; }
+  if (phase === 'widgets') { tail.push(h); phase = 'tail'; continue; }
+  if (titles.has(t) && !(curItem === t && lastWasTitle) && !(subs.get(t)?.length && curItem === t)) { curItem = t; lastWasTitle = true; continue; }
+  lastWasTitle = false;
+  if (afterHeads.has(t)) continue;
+  if (curItem) { subs.set(curItem, [...(subs.get(curItem) || []), h]); continue; }
+  before.push(h);
+}
+const sidebar = !!lp.sb;
+const leftovers = links.filter((l) => !used.has(l) && !afterLinks.has(l) && !crumbLinks.has(l) && !(sidebar && l === '/branch/') && l !== '/checkout/' && l !== path);
+const catName = (l: string) => [...postCats, ...productCats, ...cabinetCats].find((c) => c.path === l)?.name;
+const leftoverItems = leftovers.map((l) => ({ href: l, label: byPath.get(l)?.title || catName(l) || decodeURIComponent(l.split('/').filter(Boolean).pop() || l) }));
+const checkout = links.includes('/checkout/');
+---
+<Base title={seoTitle || h1} description={description} current={path}>
+  {h1 ? <PageHero title={h1} lead={lead} image={image} path={path} simple={!image} /> : <div style="height:110px"></div>}
+  <section class="section" style="padding-top:40px">
+    <div class="wrap">
+      {before.map((h) => { const T = `h${h[1]}` as any; const t = h.slice(3); return t === h1 ? <T class="vh">{t}</T> : <T class="title title--s arc__head">{t}</T>; })}
+      <div class:list={['arc', { 'arc--side': side.length || sidebar || leftovers.length }]}>
+        <div>
+          <div class:list={['grid', variant === 'tall' ? 'grid--4' : 'grid--3', 'arc__grid']}>
+            {items.map((it) => {
+              const T = levelOf(it.title) as any;
+              return (
+                <article class:list={['card', { 'card--tall': variant === 'tall' }]}>
+                  <a class="card__media" href={it.href} tabindex="-1">{it.img && <img src={it.img} alt={it.alt} loading="lazy" />}{it.img2 && <img class="card__img2" src={it.img2} alt={it.alt2 || ''} loading="lazy" />}</a>
+                  <div class="card__body">
+                    {(it.date || it.author) && <span class="card__meta">{it.date}{it.author && <> · <a href={it.author.href}>{it.author.name}</a></>}</span>}
+                    <T class="card__title"><a href={it.href}>{it.title}</a></T>
+                    {(subs.get(it.title) || []).map((h) => { const S = `h${h[1]}` as any; return <S class="card__sub">{h.slice(3)}</S>; })}
+                    {it.text && <p class="card__text">{it.text}</p>}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          {pager.length > 1 && (
+            <nav class="pager" aria-label="صفحه‌بندی">
+              {pager.map((p, i) => (
+                <>
+                  {i > 0 && p.n - pager[i - 1].n > 1 && <span class="pager__gap">…</span>}
+                  {p.href ? <a href={p.href}>{fa(p.n)}</a> : <span aria-current="page">{fa(p.n)}</span>}
+                </>
+              ))}
+            </nav>
+          )}
+        </div>
+        {(side.length > 0 || sidebar || leftovers.length > 0) && (
+          <aside class="arc__side">
+            {side.map((h) => { const T = `h${h[1]}` as any; return <T class="arc__sh">{h.slice(3)}</T>; })}
+            {leftoverItems.length > 0 && <ul class="arc__links">{leftoverItems.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>}
+            {sidebar && <Sidebar />}
+          </aside>
+        )}
+      </div>
+      {tail.length > 0 && <div class="vh">{tail.map((h) => { const T = `h${h[1]}` as any; return <T>{h.slice(3)}</T>; })}</div>}
+    </div>
+  </section>
+  {afterHtml && (
+    <section class="section--tight">
+      <div class="wrap"><div class="article article--wide"><div class="prose rv" set:html={afterHtml} /></div></div>
+    </section>
+  )}
+  {checkout && <div class="vh"><a href="/checkout/">تسویه حساب</a></div>}
+  <Cta />
+</Base>
+
+<style>
+  .arc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
+  .arc--side { grid-template-columns: minmax(0, 1fr) 260px; }
+  .arc__head { margin-bottom: 22px; }
+  .arc__grid :global(.card__sub) { font-size: 12.5px; font-weight: 500; color: var(--wood); }
+  .arc__grid :global(.card__title) { font-size: 15px; }
+  .arc__grid :global(.card__title a:hover), .arc__grid :global(.card__meta a:hover) { color: var(--wood); }
+  .arc__side { position: sticky; top: 96px; display: grid; gap: 10px; }
+  .arc__sh { font-size: 13px; font-weight: 500; color: var(--wood); margin-top: 6px; }
+  .arc__links { list-style: none; margin: 0; padding: 14px; display: grid; gap: 4px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); font-size: 13.5px; }
+  .arc__links a { display: block; padding: 6px 8px; border-radius: 10px; }
+  .arc__links a:hover { background: var(--wood-soft); color: var(--wood); }
+  .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-top: 36px; }
+  .pager a, .pager span[aria-current] { display: grid; place-items: center; min-width: 42px; height: 42px; padding: 0 12px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); font-weight: 500; }
+  .pager span[aria-current] { background: var(--ink); color: #fff; box-shadow: none; }
+  .pager__gap { color: var(--muted); }
+  @media (max-width: 1000px) { .arc--side { grid-template-columns: 1fr; } .arc__side { position: static; } }
+</style>

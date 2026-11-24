@@ -1,0 +1,24 @@
+---
+// The live sidebar's designers box (same names, pictures, alts and the link to /branch/).
+import fs from 'node:fs';
+let data: { items: { src: string; alt: string; name: string }[]; link: { href: string; label: string } } | null = null;
+try { data = JSON.parse(fs.readFileSync(new URL('../../data/sidebar.json', import.meta.url), 'utf8')); } catch { data = null; }
+---
+{data && (
+  <div class="sbx">
+    <ul>
+      {data.items.map((i) => (
+        <li>{i.src ? <img src={i.src} alt={i.alt} width="44" height="44" loading="lazy" /> : <span class="sbx__ph"></span>}<span>{i.name}</span></li>
+      ))}
+    </ul>
+    <a class="btn btn--s" href={data.link.href}>{data.link.label}</a>
+  </div>
+)}
+
+<style>
+  .sbx { margin-top: 14px; padding: 16px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
+  .sbx ul { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+  .sbx li { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 500; }
+  .sbx img, .sbx__ph { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; background: var(--sand); flex: none; }
+  .sbx .btn { width: 100%; color: #fff; }
+</style>

@@ -13,7 +13,7 @@ const iconOf = (u: string) => Object.keys(icons).find((k) => u.includes(k)) || '
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__brand">
-        <img src={chrome.logo} alt="آکس چوب" width="200" height="87" loading="lazy" />
+        <img src="/wp-content/uploads/2022/07/aux-white-115x30-2-3.png" alt="aux-white-115x30-2" width="115" height="30" loading="lazy" />
         <p>{f.address}</p>
         <a class="footer__phone" href={f.phoneHref}>{f.phone}</a>
         <div class="footer__social">
@@ -22,7 +22,7 @@ const iconOf = (u: string) => Object.keys(icons).find((k) => u.includes(k)) || '
       </div>
       {f.columns.map((c) => (
         <div>
-          <h2>{c.title}</h2>
+          <p class="footer__title">{c.title}</p>
           <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
         </div>
       ))}

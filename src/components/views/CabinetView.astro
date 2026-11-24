@@ -1,25 +1,39 @@
 ---
+// Cabinet model (/prd/) and project gallery pages. Breadcrumbs, headings and the "محصولات مرتبط" items
+// follow the live page; a project keeps its "projects Description" H5 and hidden author link.
 import Base from '../../layouts/Base.astro';
-import Card from '../Card.astro';
 import Cta from '../Cta.astro';
-import { cabinets, cabinetCats, cardImage, jdate, type Cabinet } from '../../lib/site';
+import Promo from '../Promo.astro';
+import { products, cabinets, cabinetCats, cardImage, jdate, type Cabinet } from '../../lib/site';
+import { liveCrumbs, liveSections, livePage } from '../../lib/seo';
 const { item, kind = 'cabinet' } = Astro.props as { item: Cabinet | { title: string; path: string; date: string; images: { src: string; alt: string; thumb?: string }[]; categories?: number[] }; kind?: 'cabinet' | 'project' };
 const cat = kind === 'cabinet' ? cabinetCats.find((c) => (item.categories || []).includes(c.id)) : undefined;
-const related = kind === 'cabinet' && cat ? cabinets.filter((c) => c.path !== item.path && c.categories.includes(cat.id)).slice(0, 4) : [];
 const imgs = item.images;
 const cover = imgs[0]?.src || '';
+const crumbs = liveCrumbs(item.path) || [{ label: 'آکس چوب', href: '/' }, ...(cat ? [{ label: cat.name, href: cat.path }] : []), { label: item.title, href: item.path }];
+const byTitle = (t: string) => {
+  const x = products.find((q) => q.name === t);
+  if (x) return { href: x.path, img: x.images[0]?.thumb || '', alt: x.images[0]?.alt || x.name, img2: x.images[1]?.thumb, alt2: x.images[1]?.alt || x.name, title: x.name, contain: true };
+  const c = cabinets.find((q) => q.title === t);
+  if (c) return { href: c.path, img: cardImage(c), alt: (c as any).imageAlt ?? c.images[0]?.alt ?? c.title, img2: undefined as string | undefined, alt2: undefined as string | undefined, title: c.title, contain: false };
+  return null;
+};
+const lists = liveSections(item.path, ['محصولات مرتبط', 'محصولات مشابه']).map((s) => ({ ...s, tiles: s.items.map((i) => ({ level: i.level, tile: byTitle(i.text) })).filter((i) => i.tile) }));
+const liveH = livePage(item.path)?.h || [];
+const desc = liveH.find((h) => /^H\d projects Description$/.test(h));
+const authorLink = (livePage(item.path)?.l || []).find((l) => l.startsWith('/author/'));
+// project categories the live page links to (e.g. /portfolio_cat/3d/)
+const pcats = (livePage(item.path)?.l || []).filter((l) => l.startsWith('/portfolio_cat/')).map((l) => ({ href: l, label: livePage(l)?.h1 || decodeURIComponent(l.split('/').filter(Boolean).pop() || '') }));
 ---
 <Base title={item.title} description={(item as Cabinet).description} current={item.path}>
   <section class="gx" data-lb>
     <div class="wrap">
-      <ol class="crumbs rv">
-        <li><a href="/">آکس چوب</a></li>
-        {kind === 'project' ? <li><a href="/projects/">پروژه ها</a></li> : cat && <li><a href={cat.path}>{cat.name}</a></li>}
-      </ol>
+      <ol class="crumbs rv">{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</li>)}</ol>
       <div class="gx__head rv">
         <h1>{item.title}</h1>
-        <p class="muted">{jdate(item.date)} · {imgs.length.toLocaleString('fa-IR')} تصویر</p>
+        <p class="muted">{jdate(item.date)} · {imgs.length.toLocaleString('fa-IR')} تصویر{pcats.map((c) => <> · <a href={c.href}>{c.label}</a></>)}</p>
       </div>
+      {authorLink && <div class="vh"><a href={authorLink} rel="author">سیما گودرزی</a></div>}
     </div>
     {cover && (
       <div class="gx__cover rv" style="--d:.08s">
@@ -28,22 +42,37 @@ const cover = imgs[0]?.src || '';
     )}
     <div class="wrap">
       <div class="gx__masonry">
-        {imgs.slice(1).map((im, i) => <figure class="rv" style={`--d:${(i % 3) * 0.06}s`}><img src={im.thumb && kind === 'project' ? im.src : im.src} alt={im.alt || item.title} loading="lazy" decoding="async" /></figure>)}
+        {imgs.slice(1).map((im, i) => <figure class="rv" style={`--d:${(i % 3) * 0.06}s`}><img src={im.src} alt={im.alt || item.title} loading="lazy" decoding="async" /></figure>)}
       </div>
+      {desc && (() => { const T = `h${desc[1]}` as any; return <T class="gx__desc">{desc.slice(3)}</T>; })()}
+      {kind === 'project' && <Promo />}
     </div>
   </section>
-  {related.length > 0 && cat && (
+  {lists.map((s) => (
     <section class="section--tight">
       <div class="wrap">
-        <div class="head head--row"><p class="title title--s">{cat.name}</p><a class="link-arrow" href={cat.path}>همه<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-        <div class="grid grid--4">{related.map((r) => <Card href={r.path} img={cardImage(r)} title={r.title} variant="tall" tag="p" />)}</div>
+        <div class="head">{(() => { const T = `h${s.level}` as any; return <T class="title title--s">{s.title}</T>; })()}</div>
+        <div class="grid grid--4">
+          {s.tiles.map(({ level, tile }) => {
+            const T = `h${level}` as any;
+            return (
+              <a class="card card--tall" href={tile!.href}>
+                <div class:list={['card__media', { 'gx__tile': tile!.contain }]}>{tile!.img && <img src={tile!.img} alt={tile!.alt} loading="lazy" />}{tile!.img2 && <img class="card__img2" src={tile!.img2} alt={tile!.alt2 || ''} loading="lazy" />}</div>
+                <div class="card__body"><T class="card__title">{tile!.title}</T></div>
+              </a>
+            );
+          })}
+        </div>
       </div>
     </section>
-  )}
+  ))}
   <Cta />
 </Base>
 
 <style>
+  .gx__desc { margin-top: 18px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .gx__tile { background: radial-gradient(100% 100% at 50% 20%, #fff, var(--sand)); }
+  .gx__tile img { object-fit: contain !important; padding: 12px; }
   .gx { padding: 112px 0 24px; }
   .gx__head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
   .gx__head h1 { font-size: clamp(26px, 3vw, 40px); }

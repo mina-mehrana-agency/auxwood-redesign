@@ -1,0 +1,15 @@
+---
+// The notice every live product page shows: same sentence, same codes.
+const codes = [477, 480, 490, 495, 496, 497, 500, 502, 503, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 527, 528, 529, 530, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 546, 600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616, 617, 618, 700, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714, 715, 716, 717, 719];
+---
+<div class="notice">
+  <p class="notice__h"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M1 21h22L12 2 1 21zM12 16v-4m0 8h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg><span>این کد ها شامل 5 درصد افزایش قیمت می باشد</span></p>
+  <ul class="notice__codes" dir="ltr">{codes.map((c) => <li>{c}</li>)}</ul>
+</div>
+
+<style>
+  .notice { margin-top: 28px; padding: 18px; border-radius: 22px; background: #fbf3e6; box-shadow: inset 0 0 0 1px rgb(138 90 54 / 0.2); }
+  .notice__h { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--wood); }
+  .notice__codes { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; }
+  .notice__codes li { padding: 4px 0; border-radius: 8px; background: #fff; text-align: center; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+</style>

@@ -7,3 +7,5 @@ data/smoke*.txt
 .leads/
 .env
 .env.local
+data/seo-report.*
+data/*.log

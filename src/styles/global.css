@@ -149,7 +149,7 @@ p { margin: 0; }
 .panel--small a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 14px; border-radius: 14px; font-size: 14px; transition: background 0.2s ease; }
 .panel--small a:hover { background: rgb(22 23 26 / 0.06); }
 .mega { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)) 260px; gap: 28px; }
-.mega__group h3 { margin: 0 0 8px; font-size: 12px; font-weight: 500; color: var(--wood); }
+.mega__group .mega__title { margin: 0 0 8px; font-size: 12px; font-weight: 500; color: var(--wood); }
 .mega__group ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--subcols, 1), minmax(0, 1fr)); column-gap: 8px; }
 .mega__group a { display: block; margin: 0 -10px; padding: 5px 10px; border-radius: 10px; font-size: 14px; transition: background 0.2s ease, color 0.2s ease; }
 .mega__group a:hover { background: rgb(22 23 26 / 0.06); color: var(--wood); }
@@ -233,6 +233,8 @@ p { margin: 0; }
 .card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--sand); }
 .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .card:hover .card__media img { transform: scale(1.045); }
+.card__media .card__img2 { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s ease, transform 0.9s var(--ease); }
+.card:hover .card__media .card__img2 { opacity: 1; }
 .card__body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 22px; flex: 1; }
 .card__title { font-size: 16px; font-weight: 700; line-height: 1.7; }
 .card__meta { font-size: 12.5px; color: var(--muted); }
@@ -256,6 +258,7 @@ p { margin: 0; }
 .prose h2:first-child, .prose h3:first-child, .prose h4:first-child { margin-top: 0; }
 .prose a { color: var(--wood); text-decoration: underline; text-decoration-color: rgb(138 90 54 / 0.35); text-underline-offset: 5px; transition: text-decoration-color 0.2s ease; }
 .prose a:hover { text-decoration-color: currentColor; }
+.prose a.imglink { display: block; text-decoration: none; }
 .prose strong { color: var(--ink); font-weight: 700; }
 .prose ul, .prose ol { padding-inline-start: 22px; }
 .prose li + li { margin-top: 8px; }
@@ -290,7 +293,8 @@ p { margin: 0; }
 /* article layout with side contents */
 .article { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 64px; align-items: start; }
 .article--wide { grid-template-columns: minmax(0, 1fr); max-width: 860px; margin-inline: auto; }
-.toc { position: sticky; top: 96px; padding: 18px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); font-size: 13.5px; }
+.side { position: sticky; top: 96px; align-self: start; }
+.toc { padding: 18px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); font-size: 13.5px; }
 .toc b { display: block; margin-bottom: 8px; font-size: 13px; color: var(--wood); font-weight: 500; }
 .toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; max-height: 56vh; overflow: auto; }
 .toc a { display: block; padding: 6px 10px; border-radius: 10px; color: var(--ink-2); line-height: 1.7; transition: background 0.2s ease, color 0.2s ease; }
@@ -299,7 +303,7 @@ p { margin: 0; }
 .toc a.btn { display: inline-flex; padding: 0 18px; color: #fff; background: var(--ink); }
 .toc a.btn:hover { background: var(--ink); color: #fff; }
 .toc a.btn--ghost, .toc a.btn--ghost:hover { background: transparent; color: var(--ink); }
-@media (max-width: 1000px) { .article { grid-template-columns: 1fr; } .toc { display: none; } }
+@media (max-width: 1000px) { .article { grid-template-columns: 1fr; } .toc { display: none; } .side { position: static; } }
 
 /* FAQ accordion (questions keep their heading level) */
 .faq { display: grid; gap: 10px; }
@@ -328,10 +332,10 @@ p { margin: 0; }
 .footer { margin-top: 96px; padding: 72px 0 28px; background: var(--night); color: rgb(255 255 255 / 0.72); border-radius: 40px 40px 0 0; }
 .footer a:hover { color: #fff; }
 .footer__top { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 40px; }
-.footer__brand img { height: 34px; width: auto; margin-bottom: 18px; }
+.footer__brand img { height: 30px; width: auto; margin-bottom: 18px; }
 .footer__brand p { font-size: 14px; line-height: 2; }
 .footer__phone { display: inline-flex; margin-top: 16px; font-size: 22px; font-weight: 700; color: #fff; }
-.footer h2 { margin-bottom: 14px; font-size: 14px; font-weight: 500; color: #fff; }
+.footer .footer__title { margin-bottom: 14px; font-size: 14px; font-weight: 500; color: #fff; }
 .footer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
 .footer__social { display: flex; gap: 8px; margin-top: 18px; }
 .footer__social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: rgb(255 255 255 / 0.08); transition: background 0.25s ease; }
@@ -366,3 +370,13 @@ html:not(.js) .rv { opacity: 1; transform: none; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .rv { opacity: 1; transform: none; }
 }
+
+/* the live "قیمت انواع کابینت" box */
+.promo { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; align-items: center; margin-block: 36px; padding: 14px; border-radius: 28px; background: var(--night); color: rgb(255 255 255 / 0.78); }
+.promo figure.solo { margin: 0 !important; }
+.promo figure.solo img, .promo img { width: 100%; max-height: none; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; box-shadow: none; }
+.promo > div { display: grid; gap: 8px; padding: 10px 8px; }
+.promo p { margin: 0 !important; text-align: start !important; font-size: 15px; line-height: 2; }
+.promo .promo__t { color: #fff; font-size: 20px; font-weight: 700; }
+.prose .promo a.promo__btn, .promo a.promo__btn { display: inline-flex; align-items: center; height: 42px; padding: 0 20px; border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 500; }
+@media (max-width: 700px) { .promo { grid-template-columns: 1fr; } }

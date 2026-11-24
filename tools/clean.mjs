@@ -75,14 +75,15 @@ export function cleanHtml(html, { dropFirstH1 = false } = {}) {
   const $ = cheerio.load(`<div id="__root">${html}</div>`, null, false);
   const root = $('#__root');
   root.find(DROP).remove();
-  root.find('.vcard,.updated,.screen-reader-text,.d-none')
+  root.find('.screen-reader-text,.d-none')
     .filter((_, e) => !/^h[1-6]$/i.test(e.tagName) && !/\bd-(sm|md|lg|xl)-(block|flex|inline|grid)/.test($(e).attr('class') || ''))
     .remove();
-  // Hidden on the live page: headings stay in the outline but stay hidden, the rest goes.
+  // Hidden on the live page (entry title, author vcard, date): kept in the HTML, as search engines read it,
+  // and kept hidden.
   root.find('[style]').each((_, e) => {
-    if (!/display\s*:\s*none/i.test($(e).attr('style') || '')) return;
-    if (/^h[1-6]$/i.test(e.tagName)) $(e).attr('data-vh', '1'); else $(e).remove();
+    if (/display\s*:\s*none/i.test($(e).attr('style') || '')) $(e).attr('data-vh', '1');
   });
+  root.find('.vcard,.updated').attr('data-vh', '1');
   root.find('img').each((_, el) => {
     const s = imgSrc($, el);
     const alt = $(el).attr('alt') || '';
@@ -129,7 +130,10 @@ export function cleanHtml(html, { dropFirstH1 = false } = {}) {
   };
   const imgBlock = (i) => {
     const w = parseInt($(i).attr('width')) || 0, h = parseInt($(i).attr('height')) || 0;
-    return `<img src="${escAttr($(i).attr('data-clean-src'))}" alt="${escAttr($(i).attr('data-clean-alt'))}"${w && h ? ` width="${w}" height="${h}"` : ''} loading="lazy" decoding="async">`;
+    const tag = `<img src="${escAttr($(i).attr('data-clean-src'))}" alt="${escAttr($(i).attr('data-clean-alt'))}"${w && h ? ` width="${w}" height="${h}"` : ''} loading="lazy" decoding="async">`;
+    // a picture inside a link keeps that link (an image-only link is a real link on the live page)
+    const href = localUrl($(i).closest('a[href]').attr('href') || '');
+    return href && !href.startsWith('#') && !href.startsWith('javascript') ? `<a class="imglink" href="${escAttr(href)}">${tag}</a>` : tag;
   };
 
   let h1Dropped = false;
@@ -139,12 +143,25 @@ export function cleanHtml(html, { dropFirstH1 = false } = {}) {
       if (c.type !== 'tag') return;
       const t = c.tagName.toLowerCase();
       if (t === 'img') { flush(); if ($(c).attr('data-clean-src')) out.push(imgBlock(c)); return; }
+      if ($(c).attr('data-vh') && !/^h[1-6]$/.test(t)) {
+        flush();
+        out.push('<div class="vh">');
+        const inner = $(c).clone().removeAttr('data-vh');
+        if ($(c).find('p,div,h1,h2,h3,h4,h5,h6,ul,ol,table').length) walk(inner);
+        else inline += inlineHtml($('<x></x>').append(inner));
+        flush();
+        out.push('</div>');
+        return;
+      }
       if (INLINE_KEEP.has(t) || t === 'span' || t === 'font' || t === 'small' || t === 'mark' || t === 'abbr' || t === 'code') {
         // an inline wrapper that holds block content (Porto does this) is walked as a block
         if ($(c).find('p,div,h1,h2,h3,h4,h5,h6,ul,ol,table,img').length) {
           if (t === 'a' && !$(c).find('p,div,h1,h2,h3,h4,h5,h6,ul,ol,table').length) {
             // linked image(s)
-            flush(); imgsIn(c).forEach((i) => out.push(imgBlock(i)));
+            flush();
+            const lhref = localUrl($(c).attr('href') || '');
+            // the picture keeps its link (an image-only link is a real link on the live page)
+            imgsIn(c).forEach((i) => out.push(imgBlock(i)));
             const txt = inlineHtml(c).trim();
             if (txt) { inline += `<a href="${escAttr(localUrl($(c).attr('href') || ''))}">${txt}</a>`; }
             return;
@@ -156,8 +173,7 @@ export function cleanHtml(html, { dropFirstH1 = false } = {}) {
       }
       if (/^h[1-6]$/.test(t)) {
         flush();
-        const txt = $(c).text().replace(/\s+/g, ' ').trim();
-        if (!txt) return;
+        // empty headings stay too: they are part of the live outline
         if (t === 'h1' && dropFirstH1 && !h1Dropped) { h1Dropped = true; return; }
         out.push(`<${t}${$(c).attr('data-vh') ? ' class="vh"' : ''}>${inlineHtml(c).replace(/\s+/g, ' ').trim()}</${t}>`);
         imgsIn(c).forEach((i) => out.push(imgBlock(i)));
@@ -175,7 +191,12 @@ export function cleanHtml(html, { dropFirstH1 = false } = {}) {
         const items = $(c).children('li').map((_, li) => {
           const nested = $(li).children('ul,ol');
           const clone = $(li).clone(); clone.children('ul,ol').remove();
-          let s = inlineHtml(clone).trim();
+          // a heading inside a list item keeps its level
+          let s = clone.find('h1,h2,h3,h4,h5,h6').length
+            ? clone.contents().map((___, k) => (k.type === 'tag' && /^h[1-6]$/i.test(k.tagName)
+              ? `<${k.tagName.toLowerCase()}>${inlineHtml(k).replace(/\s+/g, ' ').trim()}</${k.tagName.toLowerCase()}>`
+              : inlineHtml($('<x></x>').append($(k).clone())))).get().join('').trim()
+            : inlineHtml(clone).trim();
           if (nested.length) s += nested.map((__, n) => `<${n.tagName}>` + $(n).children('li').map((___, l) => `<li>${inlineHtml(l).trim()}</li>`).get().join('') + `</${n.tagName}>`).get().join('');
           imgsIn(li).forEach((i) => out.push(imgBlock(i)));
           return s ? `<li>${s}</li>` : '';
@@ -228,8 +249,8 @@ export function cleanHtml(html, { dropFirstH1 = false } = {}) {
     run = [];
   };
   for (const b of blocks) {
-    if (b.startsWith('<img')) {
-      const key = b.match(/src="([^"]+)"/)[1].replace(/-\d+x\d+(\.\w+)$/, '$1');
+    if (b.startsWith('<img') || b.startsWith('<a class="imglink"')) {
+      const key = b.match(/src="([^"]+)"/)[1].replace(/-\d+x\d+(\.\w+)$/, '$1') + (b.match(/^<a class="imglink" href="([^"]+)"/)?.[1] || '');
       if (seenImg.has(key)) continue;
       seenImg.add(key);
       run.push(b);

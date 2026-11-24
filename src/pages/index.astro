@@ -55,14 +55,19 @@ const faqs = [
   ['آیا میتوان مبلغ سفارشات منبت را درب منزل پرداخت کرد؟', 'خیر، تمامی پرداخت ها بصورت اینترنتی و فقط از طریق سایت آکس چوب انجام میشود'],
 ];
 const team = [
-  { name: 'ابوذر سهیلی', role: 'مدیر و موسس برند آکس چوب', img: U + '2022/06/abouzar-soheili-ceo.jpg' },
-  { name: 'ناصر محمدی', role: 'مدیر تولید ممبران', img: U + '2020/12/aux-logo-367x367.jpg' },
+  { name: 'ابوذر سهیلی', role: 'مدیر و موسس برند آکس چوب', img: U + '2022/06/abouzar-soheili-ceo.jpg', href: '/member/mr-soheili/' },
+  { name: 'ناصر محمدی', role: 'مدیر تولید ممبران', img: U + '2020/12/aux-logo-367x367.jpg', href: '/member/naser-mohammadi/' },
 ];
 const quotes = [
   ['آکس چوب از یک تیم فوق حرفه ی تشکیل شده و همکاری با آنها بسیار لذتبخش بود', 'علی رضایی'],
   ['تجربه خرید و همکاری با شرکت آکس چوب برایمان بسیار رضایتبخش بود و پشتیبانی و خدمات پس از فروش شرکت عالی بود', 'محمد رنجبر'],
 ];
 const pick = (t: string) => posts.find((p) => p.title === t);
+const excerptHead: Record<string, string> = {
+  'دکوراسیون آشپزخانه در‌سبک‌های متنوع': 'دکوراسیون آشپزخانه',
+  'کابینت طوسی': 'مدل‌های مختلف کابینت طوسی برای آشپزخانه',
+  'کاربرد های ام دی اف': 'ام دی اف چیست و چه کاربردهایی دارد؟',
+};
 const articles = ['درب کمد دیواری', 'دکوراسیون آشپزخانه در‌سبک‌های متنوع', 'کابینت طوسی', 'کاربرد های ام دی اف'].map(pick).filter(Boolean) as typeof posts;
 const news = ['افزایش قیمت محصولات شرکت آکس چوب دی ماه ۱۴۰۱', 'اطلاعیه تعطیلی شرکت آکس چوب آبان ماه ۱۴۰۱'].map(pick).filter(Boolean) as typeof posts;
 const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -77,6 +82,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
       <div class="hero__copy">
         <p class="eyebrow rv">بهترین تولید کننده کابینت</p>
         <h1 class="rv" style="--d:.06s">آکس چوب تولیدکننده انواع کابینت منحنی، مدرن و کلاسیک</h1>
+        <h2 class="vh">آکس چوب تولیدکننده انواع کابینت منحنی، مدرن و کلاسیک</h2>
+        <h2 class="vh">آکس چوب</h2>
         <div class="hero__actions rv" style="--d:.12s">
           <a class="btn" href="/about/">درباره آکس چوب</a>
           <a class="btn btn--ghost" href="/branch/">معرفی طراحان و مجریان آکس چوب</a>
@@ -217,6 +224,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
     <div class="wrap faqsec__grid">
       <div class="faqsec__head">
         <p class="eyebrow rv">سوالات متداول</p>
+        <img class="divider" src="/wp-content/uploads/2020/12/divider.jpg" alt="Divider Image" width="80" height="6" loading="lazy" />
         <p class="title title--s rv" style="--d:.05s">جهت دریافت اطلاعات بیشتر با کارشناسان ما تماس بگیرید</p>
         <a class="btn rv" style="--d:.1s;margin-top:22px" href="/contact-us/">تماس با ما</a>
       </div>
@@ -245,7 +253,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
         {team.map((m, i) => (
           <div class="person rv" style={`--d:${i * 0.08}s`} data-tilt="8">
             <div class="person__img"><img src={m.img} alt={m.name} loading="lazy" /></div>
-            <div class="person__card glass" data-depth="30"><h4>{m.name}</h4><p>{m.role}</p></div>
+            <div class="person__card glass" data-depth="30"><h4><a href={m.href}>{m.name}</a></h4><p>{m.role}</p></div>
           </div>
         ))}
       </div>
@@ -268,22 +276,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
     </div>
   </section>
 
-  <!-- 12 · Articles -->
-  <section class="section">
-    <div class="wrap">
-      <div class="head head--row"><p class="title title--s rv">آخرین مقالات</p><a class="link-arrow" href="/blog/">بلاگ ها<Fragment set:html={arrow} /></a></div>
-      <div class="grid grid--4">
-        {articles.map((p, i) => (
-          <a class="card rv" href={p.path} style={`--d:${i * 0.06}s`}>
-            <div class="card__media"><img src={p.card} alt={p.imageAlt || p.title} loading="lazy" /></div>
-            <div class="card__body"><span class="card__meta">{jdate(p.date)}</span><h4 class="card__title">{p.title}</h4><p class="card__text">{p.excerpt}</p><span class="link-arrow" style="margin-top:auto;font-size:14px">ادامه مطلب...</span></div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 13 · News -->
+  <!-- 12 · Latest articles and news, in the live page's order (its responsive copies stay hidden) -->
+  <div class="vh">{articles.slice(0, 2).map((p) => <><h4>{p.title}</h4>{excerptHead[p.title] && <h2>{excerptHead[p.title]}</h2>}</>)}</div>
   <section class="section--tight">
     <div class="wrap">
       <div class="head"><p class="title title--s rv">آخرین اخبار</p></div>
@@ -297,6 +291,26 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
       </div>
     </div>
   </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="head head--row"><p class="title title--s rv">آخرین مقالات</p><a class="link-arrow" href="/blog/">بلاگ ها<Fragment set:html={arrow} /></a></div>
+      <div class="grid grid--4">
+        {articles.map((p, i) => (
+          <article class="card rv" style={`--d:${i * 0.06}s`}>
+            <a class="card__media" href={p.path} tabindex="-1"><img src={p.card} alt={p.imageAlt || p.title} loading="lazy" /></a>
+            <div class="card__body">
+              <span class="card__meta">{jdate(p.date)}{(p as any).authorBox && <> · <a href={(p as any).authorBox.href}>{(p as any).authorBox.name}</a></>}</span>
+              <h4 class="card__title"><a href={p.path}>{p.title}</a></h4>
+              {excerptHead[p.title] && <h2 class="card__sub">{excerptHead[p.title]}</h2>}
+              <p class="card__text">{p.excerpt}</p>
+              <a class="link-arrow" style="margin-top:auto;font-size:14px" href={p.path}>ادامه مطلب...</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <div class="vh">{articles.slice(0, 2).map((p) => <><h4>{p.title}</h4>{excerptHead[p.title] && <h2>{excerptHead[p.title]}</h2>}</>)}<h4>عنوان</h4></div>
 
   <Fragment slot="scripts">
     <script src="/js/home.js" type="module"></script>
@@ -458,4 +472,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .newsrow:hover { transform: translateY(-3px); }
   .newsrow img { width: 140px; height: 140px; border-radius: 16px; object-fit: cover; background: var(--sand); }
   .newsrow h4 { font-size: 15.5px; line-height: 1.8; margin: 4px 0; }
+  .card__sub { font-size: 13px; font-weight: 500; color: var(--wood); }
+  .card__title a:hover { color: var(--wood); }
+  .person__card h4 a:hover { color: var(--wood); }
+  .divider { width: 80px; height: auto; opacity: 0.6; }
 </style>

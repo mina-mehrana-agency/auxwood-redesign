@@ -1,25 +1,32 @@
 ---
+// Blog post: content as the live page renders it, the live entry-title H2, author box and sidebar.
 import Base from '../../layouts/Base.astro';
-import Card from '../Card.astro';
 import Cta from '../Cta.astro';
-import { withAnchors, faqify, enhance, jdate, posts, postCats, type Post } from '../../lib/site';
-const { post } = Astro.props as { post: Post };
+import Sidebar from '../Sidebar.astro';
+import { withAnchors, faqify, enhance, jdate, postCats, type Post } from '../../lib/site';
+import { livePage, liveCrumbs } from '../../lib/seo';
+const { post } = Astro.props as { post: Post & { entryTitle?: string; authorBox?: { heading: string; name: string; href: string; bio: string } } };
 const { html, toc } = withAnchors(faqify(enhance(post.html)));
-const cats = post.categories.map((id) => postCats.find((c) => c.id === id)).filter(Boolean) as typeof postCats;
-const related = posts.filter((p) => p.id !== post.id && p.categories.some((c) => post.categories.includes(c))).slice(0, 3);
-const isNews = cats.some((c) => c.slug === 'news');
+// categories with their parents first, as the live post meta lists them (e.g. بلاگ, then its sub-category)
+const withParents = (id: number): typeof postCats => {
+  const c = postCats.find((x) => x.id === id);
+  return c ? [...(c.parent ? withParents(c.parent) : []), c] : [];
+};
+const cats = [...new Map(post.categories.flatMap(withParents).map((c) => [c.id, c])).values()];
+const crumbs = liveCrumbs(post.path) || [{ label: 'آکس چوب', href: '/' }, { label: 'بلاگ', href: '/blog/' }, { label: post.title, href: post.path }];
+const sidebar = !!livePage(post.path)?.sb;
+const side = toc.length >= 3 || sidebar;
+const au = post.authorBox;
 ---
 <Base title={post.title} description={post.excerpt} current={post.path}>
   <article>
     <header class="post-hero">
       <div class="wrap">
         <ol class="crumbs rv">
-          <li><a href="/">آکس چوب</a></li>
-          <li><a href={isNews ? '/blog/' : '/blog/'}>بلاگ</a></li>
-          {cats[0] && <li><a href={cats[0].path}>{cats[0].name}</a></li>}
+          {crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</li>)}
         </ol>
         <h1 class="rv">{post.title}</h1>
-        <p class="post-meta rv"><span>{jdate(post.date)}</span>{cats.map((c) => <a class="chip" href={c.path}>{c.name}</a>)}</p>
+        <p class="post-meta rv"><a href={post.path}>{jdate(post.date)}</a>{cats.map((c) => <a class="chip" href={c.path}>{c.name}</a>)}</p>
         {post.image && (
           <div class="post-cover rv" style="--d:.1s">
             <div class="tilt" data-tilt="4"><img src={post.image} alt={post.imageAlt || post.title} fetchpriority="high" /></div>
@@ -29,29 +36,37 @@ const isNews = cats.some((c) => c.slug === 'news');
     </header>
     <section class="section" style="padding-top:56px">
       <div class="wrap">
-        <div class:list={['article', { 'article--wide': toc.length < 3 }]}>
-          <div class="prose" set:html={html} />
-          {toc.length >= 3 && (
-            <aside class="toc">
-              <b>عناوین مهم صفحه</b>
-              <ol>{toc.map((t) => <li style={t.level === 3 ? 'padding-inline-start:12px' : ''}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
-              <div class="cta-mini"><a class="btn btn--s" href="/contact-us/">تماس با ما</a></div>
+        <div class:list={['article', { 'article--wide': !side }]}>
+          <div>
+            {post.entryTitle && <h2 class="vh">{post.entryTitle}</h2>}
+            <div class="prose" set:html={html} />
+            {au && (
+              <div class="author rv">
+                <span class="author__av" aria-hidden="true">{au.name.slice(0, 1)}</span>
+                <div>
+                  <h3>{au.heading}</h3>
+                  <p class="author__name"><a href={au.href} rel="author">{au.name}</a></p>
+                  <p class="author__bio">{au.bio}</p>
+                </div>
+              </div>
+            )}
+          </div>
+          {side && (
+            <aside class="side">
+              {toc.length >= 3 && (
+                <div class="toc">
+                  <b>عناوین مهم صفحه</b>
+                  <ol>{toc.map((t) => <li style={t.level === 3 ? 'padding-inline-start:12px' : ''}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
+                  <div class="cta-mini"><a class="btn btn--s" href="/contact-us/">تماس با ما</a></div>
+                </div>
+              )}
+              {sidebar && <Sidebar />}
             </aside>
           )}
         </div>
       </div>
     </section>
   </article>
-  {related.length > 0 && (
-    <section class="section--tight">
-      <div class="wrap">
-        <div class="head"><p class="eyebrow">آخرین مقالات</p></div>
-        <div class="grid grid--3">
-          {related.map((p) => <Card href={p.path} img={p.card} title={p.title} meta={jdate(p.date)} text={p.excerpt} tag="p" />)}
-        </div>
-      </div>
-    </section>
-  )}
   <Cta />
 </Base>
 
@@ -63,4 +78,10 @@ const isNews = cats.some((c) => c.slug === 'news');
   .post-cover { margin-top: 36px; perspective: 1600px; }
   .post-cover .tilt { border-radius: 32px; overflow: hidden; box-shadow: var(--shadow-lg); background: var(--sand); }
   .post-cover img { width: 100%; max-height: 620px; object-fit: cover; }
+  .author { display: grid; grid-template-columns: 56px 1fr; gap: 16px; margin-top: 48px; padding: 22px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); }
+  .author__av { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: var(--wood-soft); color: var(--wood); font-size: 22px; font-weight: 900; }
+  .author h3 { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .author__name { font-weight: 700; margin-top: 2px; }
+  .author__name a:hover { color: var(--wood); }
+  .author__bio { margin-top: 8px; font-size: 14px; line-height: 2; color: var(--ink-2); text-align: justify; }
 </style>

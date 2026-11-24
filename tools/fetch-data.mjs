@@ -273,4 +273,50 @@ if (want('posts')) await posts();
 if (want('products')) await products();
 if (want('cabinets')) await cabinets();
 if (want('projects')) await projects();
+// Posts as the live page renders them (the REST content lacks what the theme adds: the in-content
+// "قیمت انواع کابینت" box, the visible entry title H2, the author box), plus the shared sidebar widget.
+// node tools/fetch-data.mjs posts-live
+if (only === 'posts-live') {
+  const list = JSON.parse(await fs.readFile(new URL('posts.json', OUT), 'utf8'));
+  let sidebar = null;
+  await pool(list, 5, async (p) => {
+    const r = await get(ORIGIN + encodeURI(p.path));
+    if (r.status !== 200) return;
+    const $ = cheerio.load(r.body);
+    const art = $('article.post-full').first();
+    const content = art.find('.entry-content').first();
+    if (content.length) p.html = cleanHtml(content.html() || '');
+    p.entryTitle = art.find('h2.entry-title').first().text().replace(/\s+/g, ' ').trim();
+    const au = art.find('.post-author').first();
+    if (au.length) {
+      const a = au.find('.name a').first();
+      p.authorBox = { heading: au.find('h3').first().text().trim(), name: a.text().trim(), href: localUrl(a.attr('href') || ''), bio: au.find('.author-content').text().replace(/\s+/g, ' ').trim() };
+    }
+    p.headings = [{ level: 1, text: p.title }, ...headingsOf(p.html)];
+    if (!sidebar) {
+      const w = $('.sidebar #block-2').first();
+      if (w.length) sidebar = {
+        items: w.find('img').map((_, i) => ({ src: imgSrc($, i), alt: $(i).attr('alt') || '', name: $(i).closest('div').parent().find('span').first().text().trim() })).get(),
+        link: { href: localUrl(w.find('a').last().attr('href') || ''), label: w.find('a').last().text().trim() },
+      };
+    }
+  });
+  await save('posts.json', list);
+  if (sidebar) await save('sidebar.json', sidebar);
+  console.log('posts-live', list.filter((p) => p.authorBox).length, 'with author box; sidebar', !!sidebar);
+}
+// Content pages the live crawl found that no sitemap lists (designer pages, team members, video, ...).
+// node tools/fetch-data.mjs extra   → scraped with the page template and merged into pages.json
+if (only === 'extra') {
+  const index = JSON.parse(await fs.readFile(new URL('seo-index.json', OUT), 'utf8'));
+  const list = Object.entries(index)
+    .filter(([p, v]) => v.extra && !/\/page\/\d+\/$/.test(p) && !/^\/(author|category|product-category|product-cat|portfolio_cat)\//.test(p) && !/\.html$/.test(p))
+    .map(([p]) => p);
+  console.log('extra pages', list.length, list.join(' '));
+  const got = await pool(list.map((p) => ORIGIN + encodeURI(p)), 4, scrapePage);
+  const all = JSON.parse(await fs.readFile(new URL('pages.json', OUT), 'utf8'));
+  for (const g of got) { const i = all.findIndex((x) => x.path === g.path); if (i >= 0) all[i] = g; else all.push(g); }
+  await save('pages.json', all);
+  console.log('pages now', all.length, got.map((g) => `${g.status} ${g.path}`).join(' | '));
+}
 console.log('done');

@@ -8,13 +8,14 @@ import { baleDevEndpoint } from './tools/bale-dev-endpoint.mjs';
 // The first request fetches the file from auxwood.com and keeps a copy in .cache/,
 // so every later view is served from disk.
 const CACHE = fileURLToPath(new URL('./.cache', import.meta.url));
-const TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.avif': 'image/avif', '.pdf': 'application/pdf', '.mp4': 'video/mp4' };
+const TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.avif': 'image/avif', '.pdf': 'application/pdf', '.mp4': 'video/mp4', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.xml': 'application/xml', '.json': 'application/json', '.swf': 'application/x-shockwave-flash' };
 const inflight = new Map();
 
 function remoteMedia() {
   const handler = async (req, res, next) => {
     const url = (req.url || '').split('?')[0];
-    if (!url.startsWith('/wp-content/') && !url.startsWith('/Catalogues/')) return next();
+    // uploads, catalogues and the static 360° / virtual-tour files that live outside WordPress
+    if (!/^\/(wp-content|Catalogues|360|vtour)\//.test(url)) return next();
     let rel;
     try { rel = decodeURIComponent(url); } catch { rel = url; }
     if (rel.includes('..')) { res.statusCode = 400; return res.end(); }

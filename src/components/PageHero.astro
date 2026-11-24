@@ -1,20 +1,23 @@
 ---
-// Inner-page hero: breadcrumbs, the page H1, a short lead and a tilted photo with depth.
-const { title, lead = '', image = '', crumbs = [], simple = false, eyebrow = '' } = Astro.props as {
-  title: string; lead?: string; image?: string; crumbs?: { label: string; href?: string }[]; simple?: boolean; eyebrow?: string;
+// Inner-page hero: breadcrumbs (from the page's live BreadcrumbList), the page H1, a short lead and a tilted photo.
+import { liveCrumbs } from '../lib/seo';
+const { title, lead = '', image = '', imageAlt, crumbs = [], simple = false, eyebrow = '', path = '' } = Astro.props as {
+  title: string; lead?: string; image?: string; imageAlt?: string; crumbs?: { label: string; href?: string }[]; simple?: boolean; eyebrow?: string; path?: string;
 };
-const all = [{ label: 'آکس چوب', href: '/' }, ...crumbs];
+const live = path ? liveCrumbs(path) : null;
+const trail = live
+  ? live.map((c, i) => (i === live.length - 1 ? { label: c.label } : { label: c.label, href: c.href }))
+  : [{ label: 'آکس چوب', href: '/' }, ...crumbs, { label: title }];
 ---
 <section class:list={['phero', { 'phero--simple': simple || !image }]}>
   <div class="wrap">
     <div class="phero__grid">
       <div class="rv">
         <ol class="crumbs">
-          {all.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</li>)}
-          <li><span>{title}</span></li>
+          {trail.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</li>)}
         </ol>
         {eyebrow && <p class="eyebrow" style="margin-bottom:12px">{eyebrow}</p>}
-        <h1>{title}</h1>
+        {title && <h1>{title}</h1>}
         {lead && <p class="phero__lead">{lead}</p>}
         <div class="phero__actions"><slot name="actions" /></div>
       </div>
@@ -22,7 +25,7 @@ const all = [{ label: 'آکس چوب', href: '/' }, ...crumbs];
         <div class="phero__media rv" style="--d:.12s">
           <div class="stack-back" aria-hidden="true"></div>
           <div class="tilt" data-tilt="7">
-            <img src={image} alt={title} fetchpriority="high" />
+            <img src={image} alt={imageAlt ?? title} fetchpriority="high" />
           </div>
         </div>
       )}

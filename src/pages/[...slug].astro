@@ -4,18 +4,30 @@ import PageView from '../components/views/PageView.astro';
 import PostView from '../components/views/PostView.astro';
 import ProductView from '../components/views/ProductView.astro';
 import CabinetView from '../components/views/CabinetView.astro';
-import ListView from '../components/views/ListView.astro';
+import ArchiveView from '../components/views/ArchiveView.astro';
+import { liveIndex } from '../lib/seo';
 import {
   pages, redirects, posts, postCats, products, productCats, cabinets, cabinetCats, projects,
   cabinetsIn, productsIn, cardImage, jdate, firstImage, stripTags,
 } from '../lib/site';
 
 export function getStaticPaths() {
+  // Exactly the live site's URLs: a page only where auxwood.com answers 200, a 301/302 where it redirects,
+  // nothing (404) where it answers 404.
+  const live = liveIndex();
+  const hasLive = Object.keys(live).length > 0;
   const OWN = new Set(['/', '/about/', '/contact-us/', '/price-calc/', '/blog/', '/projects/', '/shop/']);
   const routes = new Map<string, any>();
-  const add = (path: string, props: any) => { if (!OWN.has(path)) routes.set(path, props); };
+  const add = (path: string, props: any) => {
+    if (OWN.has(path)) return;
+    if (hasLive && live[path]?.s !== 200) return;
+    routes.set(path, props);
+  };
   for (const p of pages) add(p.path, { type: 'page', data: p });
-  for (const r of redirects) add(r.path, { type: 'redirect', data: r });
+  for (const [path, v] of Object.entries(live)) {
+    if (v.s >= 300 && v.s < 400 && v.to && !OWN.has(path)) routes.set(path, { type: 'redirect', data: { path, to: v.to, status: v.s } });
+  }
+  if (!hasLive) for (const r of redirects) routes.set(r.path, { type: 'redirect', data: r });
   for (const p of posts) add(p.path, { type: 'post', data: p });
   for (const c of postCats) add(c.path, { type: 'postCat', data: c });
   for (const p of products) add(p.path, { type: 'product', data: p });
@@ -23,46 +35,36 @@ export function getStaticPaths() {
   for (const c of cabinets) add(c.path, { type: 'cabinet', data: c });
   for (const c of cabinetCats) add(c.path, { type: 'cabinetCat', data: c });
   for (const p of projects) add(p.path, { type: 'project', data: p });
+  // live pages no content file covers: archive pages 2..N, author / tag / category variants
+  for (const [path, v] of Object.entries(live)) {
+    if (v.s === 200 && v.extra && !routes.has(path) && !OWN.has(path) && !/\.[a-z0-9]{2,4}$/i.test(path)) routes.set(path, { type: 'archive', data: { path, ...v } });
+  }
   return [...routes].map(([path, props]) => ({ params: { slug: path.replace(/^\/|\/$/g, '') || undefined }, props }));
 }
 
 const { type, data } = Astro.props as { type: string; data: any };
+// A live 301 stays a 301 (the dev server answers with a real redirect).
+if (type === 'redirect') return Astro.redirect(encodeURI(data.to), data.status === 302 ? 302 : 301);
 
-let list: any = null;
+// Listing pages: items, pagination and extra headings come from the live page (ArchiveView);
+// a category's own description follows the list, as on the live site.
+let arc: any = null;
 if (type === 'cabinetCat') {
   const page = data.page || {};
-  // The live category page = hero picture + grid of models + description. The grid comes from the data.
   let after: string = page.html || '';
   after = after.replace(/<figure class="solo"><img[^>]*><\/figure>\s*<p><a href="\/prd\/[^"]*">[\s\S]*?<\/a><\/p>/g, '')
     .replace(/<p>مشاهده توضیحات<\/p>/g, '');
   const heroImg = after.match(/<figure class="solo"><img src="([^"]+)"/);
   if (heroImg) after = after.replace(/<figure class="solo"><img[^>]*><\/figure>/, '');
-  const items = cabinetsIn(data.id).map((c) => ({ href: c.path, img: cardImage(c), title: c.title, meta: `${c.images.length.toLocaleString('fa-IR')} تصویر` }));
-  list = { title: page.h1 || data.name, seoTitle: page.seoTitle, description: page.description, image: heroImg?.[1] || items[0]?.img, items, after, variant: 'tall', crumbs: [{ label: 'کابینت آشپزخانه', href: '/product-cat/cabinet/' }] };
-  if (data.slug === 'cabinet') {
-    // the parent category lists every kitchen model, filterable by its sub-category
-    const subs = cabinetCats.filter((c) => c.slug !== 'cabinet' && c.slug !== 'closet');
-    list.items = cabinets.filter((c) => !c.categories.includes(cabinetCats.find((x) => x.slug === 'closet')!.id))
-      .map((c) => ({ href: c.path, img: cardImage(c), title: c.title, meta: subs.find((s) => c.categories.includes(s.id))?.name, cats: c.categories.join(' ') }));
-    list.filters = subs.map((s) => ({ label: s.name, value: String(s.id) }));
-    list.crumbs = [];
-  }
+  arc = { title: page.h1 || data.name, seoTitle: page.seoTitle, description: page.description, image: heroImg?.[1] || '', after, variant: 'tall' };
 }
-if (type === 'productCat') {
-  const items = productsIn(data.slug).map((p) => ({ href: p.path, img: p.images[0]?.thumb || p.images[0]?.src, title: p.name }));
-  list = { title: data.name, image: data.image || items[0]?.img, items, after: data.description, variant: 'tall', crumbs: [{ label: 'فروشگاه', href: '/shop/' }] };
-}
-if (type === 'postCat') {
-  const items = posts.filter((p) => p.categories.includes(data.id)).map((p) => ({ href: p.path, img: p.card, title: p.title, meta: jdate(p.date), text: p.excerpt }));
-  list = { title: data.name, lead: stripTags(data.description || ''), image: items[0]?.img, items, cols: 3, step: 12, crumbs: [{ label: 'بلاگ', href: '/blog/' }] };
-}
+if (type === 'productCat') arc = { title: '', after: data.description, variant: 'tall' };
+if (type === 'postCat') arc = { title: '', lead: stripTags(data.description || '') };
+if (type === 'archive') arc = { title: data.h1 || '', variant: /^\/(product-cat|product-category)\//.test(data.path) ? 'tall' : '' };
 ---
 {type === 'page' && <PageView page={data} />}
+{arc && <ArchiveView {...arc} path={data.path} />}
 {type === 'post' && <PostView post={data} />}
 {type === 'product' && <ProductView product={data} />}
 {type === 'cabinet' && <CabinetView item={data} />}
 {type === 'project' && <CabinetView item={{ ...data, images: data.images.map((i: any) => ({ src: i.src, alt: i.alt })) }} kind="project" />}
-{list && <ListView {...list} path={data.path} />}
-{type === 'redirect' && (
-  <html lang="fa" dir="rtl"><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0;url=${data.to}`} /><meta name="robots" content="noindex" /><title>انتقال…</title></head><body><a href={data.to}>{data.to}</a></body></html>
-)}
