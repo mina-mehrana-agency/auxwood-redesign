@@ -1,0 +1,17 @@
+{
+  "name": "auxwood-redesign",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4620",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4620",
+    "fetch-data": "node tools/fetch-data.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.13.0"
+  },
+  "devDependencies": {
+    "cheerio": "1.0.0"
+  }
+}

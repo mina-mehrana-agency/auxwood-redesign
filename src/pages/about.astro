@@ -1,0 +1,149 @@
+---
+// About: words and heading levels from https://auxwood.com/about/
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { pageByPath, fa } from '../lib/site';
+const page = pageByPath('/about/')!;
+const U = '/wp-content/uploads/';
+const story = [
+  'شرکت درودگران نوپرداز دانش با نام تجاری آکس چوب به شماره ثبت ۴۹۱۱۳۲ در سال ۱۳۸۹ با هدف تولید محصولات با کیفیت و متنوع کابینت کلاسیک در ایران توسط سهیل سهیلی تاسیس گردید.',
+  'عملکرد اصلی این شرکت تولید و فروش انواع محصولات ساخته شده از mdf و چوب با روکش های pvc و طبیعی و رنگ که در ساخت دکورهای داخلی ساختمان و کابینت آشپزخانه ،کمد دیواری و محصولات مشابه به کار می رود',
+  'مجموعه آکس چوب با احداث سه کارخانه جهت تولید محصولات ممبران، منبت و روکش طبیعی با استفاده از جدیدترین متد در کنار پیشرفته ترین ابزار و ماشین آلات توانسته است به طور مستقیم برای ۳۵۰ نفر شغل ایجاد کند.',
+  'تیم متخصص طراحی آکس چوب با آگاهی به دانش و فناوری های به روز و مختلف دنیا توانسته کمک شایانی به فعالیت گسترده این مجموعه کند.',
+  'یکی از اهداف آکس چوب علاوه بر کسب در آمد، کمک به اقتصاد کشور جهت جلوگیری از خارج شدن ارز می باشد. این امر با ایجاد شغل و حل کردن معضل بیکاری امکان پذیر است به همین دلیل خانواده آکس چوب سالانه تعداد زیادی عضو جدید می پذیرد.',
+];
+const photos = [U + '2022/07/dark-blue-cabinet.jpg', U + '2022/07/white-wood-cabinet.jpg', U + '2022/07/light-green-cabinet.jpg'];
+const counters = [[355, 'محصولات'], [3600, 'مشتری رضایتمند'], [24250, 'پروژه ها'], [300, 'پرسنل']] as const;
+const team = [
+  { name: 'ابوذر سهیلی', role: 'مدیر و موسس برند آکس چوب', img: U + '2022/06/abouzar-soheili-ceo.jpg' },
+  { name: 'ناصر محمدی', role: 'مدیر تولید ممبران', img: U + '2020/12/aux-logo-367x367.jpg' },
+];
+const quotes = [
+  ['آکس چوب از یک تیم فوق حرفه ی تشکیل شده و همکاری با آنها بسیار لذتبخش بود', 'علی رضایی'],
+  ['تجربه خرید و همکاری با شرکت آکس چوب برایمان بسیار رضایتبخش بود و پشتیبانی و خدمات پس از فروش شرکت عالی بود', 'محمد رنجبر'],
+];
+const num = (n: number) => fa(n.toLocaleString('en-US')).replace(/,/g, '٬');
+---
+<Base title={page.seoTitle} description={page.description} current="/about/">
+  <section class="ab-hero">
+    <div class="wrap ab-hero__grid">
+      <div>
+        <ol class="crumbs rv"><li><a href="/">آکس چوب</a></li><li><span>درباره ما</span></li></ol>
+        <div class="ab-titles">
+          <h1 class="rv" style="--d:.05s">درباره ما</h1>
+          <h2 class="vh">درباره ما</h2>
+          <h2 class="ab-en rv">ABOUT US</h2>
+        </div>
+      </div>
+      <div class="ab-fan" data-tilt="8">
+        {photos.map((p, i) => <img src={p} alt="" style={`--i:${i}`} data-depth={String(20 + i * 18)} fetchpriority={i === 1 ? 'high' : undefined} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap ab-story">
+      <div class="ab-story__head">
+        <h2 class="eyebrow rv">درباره ما</h2>
+        <h3 class="title rv" style="--d:.05s">آکس چوب</h3>
+      </div>
+      <div class="ab-story__text">
+        {story.map((p, i) => <p class="rv" style={`--d:${i * 0.04}s`}>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="ab-stats rv" data-dark>
+        <div class="ab-stats__copy">
+          <p class="title title--s" style="color:#fff">آمار و ارقام دروغ نمی گویند</p>
+          <p>شرکت آکس چوب مفتخر است طی ۸ سال فعالیت مداوم در عرصه تولید محصولات و مصنوعات چوبی با داشتن ۳۵۵ محصول منبت و ممبران، که در ۲۴۲۵۰ پروژه در تهران و شهرستان ها کار شده، توانسته است نظر ۳۶۰۰ مشتری رضایتمند را جلب کند.</p>
+        </div>
+        <dl class="ab-stats__grid">
+          {counters.map(([n, l]) => <div class="glass glass--dark"><dt data-count={n}>{num(n)}</dt><dd>{l}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap ab-team">
+      <div>
+        <h2 class="ab-mark rv" aria-label="AUXWOOD">AUXWOOD</h2>
+        <h2 class="eyebrow rv">بهترین حرفه ای ها</h2>
+        <h3 class="title rv" style="--d:.05s">با تیم ما آشنا شوید</h3>
+        <p class="lead rv" style="margin-top:14px;text-align:justify">شرکت آکس چوب تولید کننده متنوع ترین محصولات کابینت کلاسیک در ایران توسط ابوذر زارع سهیلی درسال ۱۳۸۹ تاسیس گردید.</p>
+        <p class="lead rv" style="margin-top:10px;text-align:justify">عملکرد اصلی این شرکت تولید درب های کابینت کلاسیک با روکش PVC می باشد که این نیاز همواره با توجه به نیاز های مشتریان و پیشرفت این صنعت در دنیا متغییر می باشد.</p>
+        <a class="btn rv" style="margin-top:22px" href="/contact-us/">تماس با ما</a>
+      </div>
+      <div class="ab-people">
+        {team.map((m, i) => (
+          <div class="ab-person rv" style={`--d:${i * 0.08}s`} data-tilt="8">
+            <img src={m.img} alt={m.name} loading="lazy" />
+            <div class="glass ab-person__card" data-depth="30"><h4>{m.name}</h4><p>{m.role}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="head head--center"><h2 class="eyebrow rv">رضایت مشتریان</h2><h2 class="title title--s rv">مشتریان راجب آکس چوب چه میگویند</h2></div>
+      <div class="grid grid--2">
+        {quotes.map(([q, by]) => <figure class="ab-quote rv"><h3>"{q}"<br /> -{by}</h3></figure>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid--2">
+      <div class="ab-video rv"><h2 class="title title--s">کارخانه آکس چوب</h2><iframe src="https://www.aparat.com/video/video/embed/videohash/c46i6us/vt/frame" loading="lazy" allowfullscreen title="کارخانه آکس چوب"></iframe></div>
+      <div class="ab-video rv" style="--d:.08s"><h2 class="title title--s">محصولات آکس چوب</h2><iframe src="https://www.aparat.com/video/video/embed/videohash/M0ZAY/vt/frame" loading="lazy" allowfullscreen title="محصولات آکس چوب"></iframe></div>
+    </div>
+  </section>
+  <Cta />
+  <script slot="scripts" src="/js/home.js" type="module"></script>
+</Base>
+
+<style>
+  .ab-hero { padding: 130px 0 40px; overflow: clip; }
+  .ab-hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .ab-titles { display: flex; flex-direction: column; }
+  .ab-titles h1 { order: 2; }
+  .ab-en { font-size: 13px; font-weight: 500; letter-spacing: 0.3em; color: var(--wood); direction: ltr; text-align: right; }
+  .ab-hero h1 { margin-top: 8px; font-size: clamp(34px, 4.4vw, 60px); font-weight: 900; }
+  .ab-fan { position: relative; height: 420px; transform-style: preserve-3d; perspective: 1400px; }
+  .ab-fan img { position: absolute; top: 50%; left: 50%; width: 46%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow-lg); background: var(--sand);
+    translate: calc(-50% + (var(--i) - 1) * 62%) calc(-50% + (var(--i) - 1) * 10%); rotate: calc((var(--i) - 1) * 6deg); transition: transform 0.6s var(--ease); }
+  .ab-fan img:nth-child(2) { z-index: 2; width: 52%; }
+  .ab-story { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 64px; }
+  .ab-story__head { position: sticky; top: 110px; align-self: start; display: grid; gap: 8px; }
+  .ab-story__text { display: grid; gap: 16px; font-size: 16.5px; line-height: 2.1; color: var(--ink-2); text-align: justify; }
+  .ab-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 48px; border-radius: 36px; background: radial-gradient(120% 140% at 100% 0%, #3a2a1e, var(--night) 60%); color: rgb(255 255 255 / 0.75); }
+  .ab-stats__copy p:last-child { margin-top: 12px; line-height: 2.1; text-align: justify; }
+  .ab-stats__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+  .ab-stats__grid > div { padding: 20px; border-radius: 22px; }
+  .ab-stats__grid dt { font-size: 30px; font-weight: 900; color: #fff; }
+  .ab-stats__grid dd { margin: 2px 0 0; font-size: 13px; }
+  .ab-team { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .ab-mark { font-size: clamp(44px, 7vw, 96px); font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px rgb(138 90 54 / 0.4); direction: ltr; text-align: right; margin-bottom: 18px; }
+  .ab-people { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .ab-person { position: relative; transform-style: preserve-3d; }
+  .ab-person:nth-child(2) { margin-top: 56px; }
+  .ab-person img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-lg); background: var(--sand); }
+  .ab-person__card { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 12px 16px; border-radius: 18px; }
+  .ab-person__card h4 { font-size: 15px; }
+  .ab-person__card p { font-size: 12.5px; color: var(--ink-2); }
+  .ab-quote { margin: 0; padding: 32px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+  .ab-quote h3 { font-size: 17px; font-weight: 500; line-height: 2.1; }
+  .ab-video { display: grid; gap: 14px; }
+  .ab-video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 24px; background: #111; box-shadow: var(--shadow-lg); }
+  @media (max-width: 900px) {
+    .ab-hero__grid, .ab-story, .ab-stats, .ab-team { grid-template-columns: 1fr; }
+    .ab-fan { height: 280px; }
+    .ab-story__head { position: static; }
+    .ab-stats { padding: 28px 22px; }
+  }
+</style>

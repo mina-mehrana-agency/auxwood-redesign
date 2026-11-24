@@ -1,0 +1,21 @@
+---
+// Contact band. Words are the site's own CTA lines (home page "با ما در ارتباط باشید").
+import { CONTACT } from '../lib/site';
+const { title = 'با ما در ارتباط باشید', text = 'برای دکوراسیون جدید آشپزخانه خود، از آکس چوب کمک بگیرید' } = Astro.props as { title?: string; text?: string };
+---
+<section class="section--tight">
+  <div class="wrap">
+    <div class="cta rv" data-dark>
+      <div class="cta__row">
+        <div>
+          <p class="title title--s" style="color:#fff">{title}</p>
+          <p style="margin-top:8px">{text}</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn--light" href="/contact-us/">تماس با ما</a>
+          <a class="btn glass glass--dark" href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

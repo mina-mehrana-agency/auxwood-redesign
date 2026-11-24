@@ -1,0 +1,36 @@
+---
+import { chrome } from '../lib/site';
+const f = chrome.footer;
+const icons: Record<string, string> = {
+  facebook: '<path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9Z"/>',
+  twitter: '<path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/>',
+  youtube: '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/>',
+  instagram: '<path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.8 15.6 2.7c-1.5-.1-6-.1-7.5 0-1.5.1-2.8.4-3.9 1.5S2.8 6.6 2.7 8.1c-.1 1.5-.1 6 0 7.5.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 6 .1 7.5 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6 0-7.5Zm-2 9.1a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5 17.2c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 6.7 5c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4A3 3 0 0 1 19 6.7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.2Z"/>',
+};
+const iconOf = (u: string) => Object.keys(icons).find((k) => u.includes(k)) || '';
+---
+<footer class="footer" data-dark>
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src={chrome.logo} alt="آکس چوب" width="200" height="87" loading="lazy" />
+        <p>{f.address}</p>
+        <a class="footer__phone" href={f.phoneHref}>{f.phone}</a>
+        <div class="footer__social">
+          {f.social.map((s) => <a href={s} target="_blank" rel="noopener" aria-label={iconOf(s)}><svg viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={icons[iconOf(s)]} /></svg></a>)}
+        </div>
+      </div>
+      {f.columns.map((c) => (
+        <div>
+          <h2>{c.title}</h2>
+          <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <div class="footer__bottom">
+      <p>{f.copyright}</p>
+      {f.enamad && <a href={f.enamad} target="_blank" rel="noopener" aria-label="نماد اعتماد الکترونیکی"><img src="/wp-content/uploads/2024/07/enamad.png" alt="نماد اعتماد" width="64" height="64" loading="lazy" /></a>}
+    </div>
+    <div class="footer__mark" aria-hidden="true">AUX</div>
+  </div>
+</footer>

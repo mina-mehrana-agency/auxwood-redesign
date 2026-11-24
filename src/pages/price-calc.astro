@@ -1,0 +1,168 @@
+---
+// Price calculator. Fields, options and show/hide rules copied from the live Forminator form 41951.
+// The live price formula runs on auxwood.com's server, so this local copy shows the layout only.
+import Base from '../layouts/Base.astro';
+import { pageByPath } from '../lib/site';
+const page = pageByPath('/price-calc/')!;
+const U = '/wp-content/uploads/2025/10/';
+const groups = [
+  { name: 'select-1', label: 'نوع محصول', opts: [['cabinet', 'کابینت'], ['closet', 'کمد']] },
+  { name: 'select-2', label: 'سبک', opts: [['classic', 'کلاسیک'], ['neoclassic', 'نئوکلاسیک'], ['modern', 'مدرن']] },
+  { name: 'select-3', label: 'متریال', opts: [['memberane', 'ممبران'], ['polyurethane', 'پلی اورتان'], ['polish', 'پولیش'], ['frameless', 'فریم لس']] },
+];
+const shapes = { name: 'select-4', label: 'شکل دیوار', opts: [['lshape', 'دیوار L'], ['linear', 'دیوار خطی'], ['ushape', 'دیوار U'], ['full', 'دیوار بسته']] };
+const guideCabinet = [['l-j2.png', 'دیوار L'], ['line-j.png', 'دیوار خطی'], ['u-j.png', 'دیوار U'], ['closed.png', 'دیوار بسته']];
+const guideCloset = [['closet-L.png', 'فضای L'], ['closet-line.png', 'فضای خطی'], ['closet-u.png', 'فضای U']];
+const numbers = [
+  ['number-2', 'متراژ دیوار شماره ۱ (سانتیمتر)'],
+  ['number-3', 'متراژ دیوار شماره ۲ (سانتیمتر)'],
+  ['number-4', 'متراژ دیوار شماره ۳ (سانتیمتر)'],
+  ['number-5', 'متراژ دیوار شماره ۴ (سانتیمتر)'],
+  ['number-6', 'طول دیوار (سانتیمتر)'],
+  ['number-7', 'ارتفاع دیوار (سانتیمتر)'],
+];
+---
+<Base title={page.seoTitle} description={page.description} current="/price-calc/">
+  <section class="pc-hero">
+    <div class="wrap">
+      <ol class="crumbs rv"><li><a href="/">آکس چوب</a></li><li><span>محاسبه قیمت</span></li></ol>
+      <h1 class="rv">محاسبه قیمت</h1>
+      <h2 class="vh">محاسبه قیمت</h2>
+    </div>
+  </section>
+  <section class="section" style="padding-top:32px">
+    <div class="wrap pc-grid">
+      <form class="pc-form" id="pc" onsubmit="event.preventDefault()">
+        {groups.map((g, gi) => (
+          <div class="pc-step rv" style={`--d:${gi * 0.05}s`}><fieldset>
+            <legend><span class="pc-n">{['۱', '۲', '۳'][gi]}</span>{g.label} <i>*</i></legend>
+            <div class="seg">
+              {g.opts.map(([v, l]) => <label><input type="radio" name={g.name} value={v} required /><span>{l}</span></label>)}
+            </div>
+          </fieldset></div>
+        ))}
+        <div class="pc-step rv" data-needs="select-1"><fieldset>
+          <legend><span class="pc-n">۴</span>{shapes.label} <i>*</i></legend>
+          <div class="guide" data-show="html-4">
+            <p class="pc-sub">راهنمای شکل دیوار</p>
+            <div class="guide__row">{guideCabinet.map(([f, l]) => <figure><img src={U + f} alt={l} loading="lazy" /><figcaption>{l}</figcaption></figure>)}</div>
+          </div>
+          <div class="guide" data-show="html-3">
+            <p class="pc-sub">راهنمای شکل دیوار</p>
+            <div class="guide__row">{guideCloset.map(([f, l]) => <figure><img src={U + f} alt={l} loading="lazy" /><figcaption>{l}</figcaption></figure>)}</div>
+          </div>
+          <div class="seg">
+            {shapes.opts.map(([v, l]) => <label><input type="radio" name={shapes.name} value={v} required /><span>{l}</span></label>)}
+          </div>
+        </fieldset></div>
+        <div class="pc-step rv" data-needs="select-1"><fieldset>
+          <legend><span class="pc-n">۵</span>ابعاد</legend>
+          <div class="nums">
+            {numbers.map(([n, l]) => <label class="num" data-show={n}><span>{l} <i>*</i></span><input type="number" name={n} min="0" inputmode="numeric" /></label>)}
+          </div>
+          <div class="island" data-show="radio-5">
+            <p class="pc-sub">جزیره داشته باشد؟ <i>*</i></p>
+            <div class="seg seg--s"><label><input type="radio" name="radio-5" value="yes" /><span>بله</span></label><label><input type="radio" name="radio-5" value="no" /><span>خیر</span></label></div>
+          </div>
+          <label class="num" data-show="number-1"><span>طول جزیره (سانتیمتر) <i>*</i></span><input type="number" name="number-1" min="0" inputmode="numeric" /></label>
+        </fieldset></div>
+      </form>
+
+      <aside class="pc-sum">
+        <div class="pc-card glass" data-lg>
+          <div class="pc-preview" data-tilt="10"><img id="pcShape" src={U + 'l-j2.png'} alt="" data-depth="30" /></div>
+          <dl class="pc-picked" id="picked"></dl>
+          <button class="btn btn--wood" type="submit" form="pc" style="width:100%">محاسبه قیمت</button>
+          <div class="pc-result" id="pcResult" hidden>
+            <p>مبلغ <span class="approx">حدودی</span> کابینت/کمد شما <b>—</b> تومان می باشد</p>
+          </div>
+          <p class="pc-note">قیمت محاسبه شده‌ی کابینت بدون احتساب مبلغ صفحه‌ی کابینت می‌باشد.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script slot="scripts" is:inline>
+    (function () {
+      const f = document.getElementById('pc');
+      const val = (n) => (f.querySelector(`[name="${n}"]:checked`) || {}).value || '';
+      // Same rules as the live form (show / hide, all / any).
+      const rules = {
+        'html-4': () => val('select-1') === 'cabinet',
+        'html-3': () => val('select-1') === 'closet',
+        'number-2': () => val('select-1') === 'cabinet',
+        'number-3': () => !(val('select-1') === 'closet' || val('select-4') === 'linear'),
+        'number-4': () => !(val('select-1') === 'closet' || val('select-4') === 'lshape' || val('select-4') === 'linear'),
+        'number-5': () => val('select-4') === 'full' && val('select-1') === 'cabinet',
+        'number-6': () => val('select-1') === 'closet',
+        'number-7': () => val('select-1') === 'closet',
+        'radio-5': () => !(val('select-4') === 'full' || val('select-1') === 'closet'),
+        'number-1': () => val('radio-5') === 'yes' && val('select-1') !== 'closet' && val('select-4') !== 'full',
+      };
+      const shapeImg = { cabinet: { lshape: 'l-j2.png', linear: 'line-j.png', ushape: 'u-j.png', full: 'closed.png' }, closet: { lshape: 'closet-L.png', linear: 'closet-line.png', ushape: 'closet-u.png', full: 'closet-u.png' } };
+      const picked = document.getElementById('picked');
+      const img = document.getElementById('pcShape');
+      const update = () => {
+        const has = !!val('select-1');
+        f.querySelectorAll('[data-needs]').forEach((el) => el.classList.toggle('is-off', !has));
+        f.querySelectorAll('[data-show]').forEach((el) => {
+          const on = has && rules[el.dataset.show]();
+          el.hidden = !on;
+          el.querySelectorAll('input[type=number]').forEach((i) => (i.required = on));
+        });
+        const t = val('select-1') || 'cabinet', s = val('select-4') || 'lshape';
+        const next = '/wp-content/uploads/2025/10/' + shapeImg[t][s];
+        if (!img.src.endsWith(next)) img.src = next;
+        picked.innerHTML = [...f.querySelectorAll('fieldset legend')].slice(0, 4).map((lg) => {
+          const fs = lg.parentElement; const c = fs.querySelector('input[type=radio]:checked');
+          return c ? `<div><dt>${lg.textContent.replace(/[*۱-۹]/g, '').trim()}</dt><dd>${c.nextElementSibling.textContent}</dd></div>` : '';
+        }).join('');
+      };
+      f.addEventListener('change', update);
+      f.addEventListener('submit', () => { if (f.reportValidity()) document.getElementById('pcResult').hidden = false; });
+      update();
+    })();
+  </script>
+</Base>
+
+<style>
+  .pc-hero { padding: 130px 0 0; }
+  .pc-hero h1 { font-size: clamp(32px, 4vw, 54px); font-weight: 900; }
+  .pc-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 40px; align-items: start; }
+  .pc-form { display: grid; gap: 14px; }
+  .pc-step { margin: 0; padding: 22px 24px 24px; border: 0; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); transition: opacity 0.3s ease; }
+  .pc-step.is-off { opacity: 0.45; pointer-events: none; }
+  .pc-step fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .pc-step legend { display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 14px; font-weight: 700; font-size: 16px; }
+  .pc-n { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 14px; }
+  i { color: #c0392b; font-style: normal; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .seg span { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 999px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); font-size: 14.5px; font-weight: 500; transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease; }
+  .seg input:checked + span { background: var(--ink); color: #fff; box-shadow: none; }
+  .seg input:focus-visible + span { outline: 2px solid var(--wood); outline-offset: 2px; }
+  .seg--s span { height: 38px; padding: 0 16px; }
+  .pc-sub { font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
+  .guide__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .guide figure { margin: 0; padding: 10px; border-radius: 18px; background: var(--bg); text-align: center; font-size: 12.5px; color: var(--ink-2); }
+  .guide img { height: 70px; width: auto; margin: 0 auto 6px; object-fit: contain; }
+  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .num { display: grid; gap: 6px; font-size: 13.5px; color: var(--ink-2); }
+  .num input { height: 48px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); font: inherit; font-size: 16px; outline: none; }
+  .num input:focus { box-shadow: inset 0 0 0 1.5px var(--wood); }
+  .island { margin-top: 14px; }
+  .island + .num { margin-top: 10px; max-width: 50%; }
+  .pc-sum { position: sticky; top: 96px; }
+  .pc-card { padding: 20px; border-radius: 30px; display: grid; gap: 14px; }
+  .pc-preview { display: grid; place-items: center; height: 220px; border-radius: 22px; background: radial-gradient(100% 100% at 50% 20%, #fff, var(--wood-soft)); transform-style: preserve-3d; }
+  .pc-preview img { max-height: 160px; width: auto; filter: drop-shadow(0 20px 20px rgb(16 17 20 / 0.15)); transition: transform 0.6s var(--ease); }
+  .pc-picked { margin: 0; display: grid; gap: 6px; font-size: 14px; }
+  .pc-picked div { display: flex; justify-content: space-between; padding: 6px 4px; border-bottom: 1px dashed var(--line); }
+  .pc-picked dt { color: var(--muted); }
+  .pc-picked dd { margin: 0; font-weight: 700; }
+  .pc-result { padding: 16px; border-radius: 18px; background: var(--ink); color: #fff; text-align: center; line-height: 2; }
+  .pc-result b { font-size: 20px; margin: 0 4px; }
+  .pc-note { font-size: 12.5px; color: var(--muted); text-align: center; }
+  @media (max-width: 900px) { .pc-grid { grid-template-columns: 1fr; } .pc-sum { position: static; } .nums { grid-template-columns: 1fr; } .island + .num { max-width: none; } }
+</style>

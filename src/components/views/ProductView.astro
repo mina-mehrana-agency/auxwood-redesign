@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../Card.astro';
+import Cta from '../Cta.astro';
+import { products, productCats, money, faqify, withAnchors, CONTACT, type Product } from '../../lib/site';
+const { product: p } = Astro.props as { product: Product };
+const cat = p.categories[0];
+const catInfo = cat ? productCats.find((c) => c.id === cat.id) : undefined;
+const related = products.filter((x) => x.id !== p.id && x.categories.some((c) => c.id === cat?.id)).slice(0, 4);
+const body = withAnchors(faqify(p.html)).html;
+---
+<Base title={p.name} current={p.path}>
+  <section class="pd">
+    <div class="wrap">
+      <ol class="crumbs">
+        <li><a href="/">آکس چوب</a></li>
+        <li><a href="/shop/">فروشگاه</a></li>
+        {catInfo && <li><a href={catInfo.path}>{catInfo.name}</a></li>}
+      </ol>
+      <div class="pd__grid">
+        <div class="pd__gallery rv" data-lb>
+          <div class="pd__stage" data-tilt="6">
+            {p.images[0] && <img class="pd__main" src={p.images[0].src} alt={p.images[0].alt || p.name} fetchpriority="high" data-depth="0" />}
+          </div>
+          {p.images.length > 1 && (
+            <div class="pd__thumbs">
+              {p.images.map((im, i) => (
+                <button type="button" class:list={['pd__thumb', { 'is-on': i === 0 }]} data-src={im.src} aria-label={`تصویر ${i + 1}`}>
+                  <img src={im.thumb} alt="" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div class="pd__info rv" style="--d:.1s">
+          {catInfo && <a class="chip pd__cat" href={catInfo.path}>{catInfo.name}</a>}
+          <h1>{p.name}</h1>
+          {p.price > 0 ? (
+            <p class="pd__price"><span class="price">{money(p.price)}</span> <span class="muted">{p.currency}</span></p>
+          ) : null}
+          {p.short && <div class="prose pd__short" set:html={p.short} />}
+          {p.attributes.length > 0 && (
+            <dl class="pd__attrs">
+              {p.attributes.map((a) => (
+                <div>
+                  <dt>{a.name}</dt>
+                  <dd>{a.values.map((v) => <span class="chip">{v}</span>)}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <div class="pd__actions">
+            <a class="btn" href="/contact-us/">تماس با ما</a>
+            <a class="btn btn--ghost" href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+          </div>
+          {p.sku && <p class="muted" style="margin-top:16px;font-size:13px">کد: {p.sku}</p>}
+        </div>
+      </div>
+      {p.html && <div class="prose pd__desc rv" set:html={body} />}
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="section--tight">
+      <div class="wrap">
+        <div class="head head--row"><p class="title title--s">{catInfo?.name}</p>{catInfo && <a class="link-arrow" href={catInfo.path}>همه<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>}</div>
+        <div class="grid grid--4">
+          {related.map((r) => <Card href={r.path} img={r.images[0]?.thumb} title={r.name} variant="tall" tag="p" />)}
+        </div>
+      </div>
+    </section>
+  )}
+  <Cta />
+</Base>
+
+<script is:inline>
+  document.querySelectorAll('.pd__thumb').forEach((b) => b.addEventListener('click', () => {
+    const main = document.querySelector('.pd__main');
+    main.style.opacity = 0;
+    setTimeout(() => { main.src = b.dataset.src; main.onload = () => (main.style.opacity = 1); }, 150);
+    document.querySelectorAll('.pd__thumb').forEach((x) => x.classList.toggle('is-on', x === b));
+  }));
+</script>
+
+<style>
+  .pd { padding: 112px 0 40px; }
+  .pd__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: start; }
+  .pd__gallery { position: sticky; top: 96px; perspective: 1400px; }
+  .pd__stage { border-radius: 32px; background: radial-gradient(120% 90% at 50% 20%, #fff, var(--sand)); box-shadow: var(--shadow-lg); padding: 28px; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; }
+  .pd__main { max-height: 100%; width: auto; object-fit: contain; transition: opacity 0.2s ease; filter: drop-shadow(0 30px 30px rgb(16 17 20 / 0.18)); cursor: zoom-in; }
+  .pd__thumbs { display: flex; gap: 10px; margin-top: 14px; overflow-x: auto; padding-bottom: 4px; }
+  .pd__thumb { flex: none; width: 76px; height: 76px; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: var(--sand); cursor: pointer; box-shadow: 0 0 0 1px var(--line); transition: box-shadow 0.2s ease; }
+  .pd__thumb.is-on { box-shadow: 0 0 0 2px var(--wood); }
+  .pd__thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .pd__cat { background: var(--wood-soft); color: var(--wood); margin-bottom: 14px; }
+  .pd__info h1 { font-size: clamp(26px, 3vw, 38px); }
+  .pd__price { margin-top: 14px; font-size: 22px; }
+  .pd__short { margin-top: 18px; }
+  .pd__attrs { margin: 26px 0 0; display: grid; gap: 14px; }
+  .pd__attrs dt { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .pd__attrs dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pd__attrs .chip { background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+  .pd__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .pd__desc { max-width: 860px; margin: 72px auto 0; }
+  @media (max-width: 900px) { .pd__grid { grid-template-columns: 1fr; gap: 28px; } .pd__gallery { position: static; } .pd { padding-top: 96px; } }
+</style>

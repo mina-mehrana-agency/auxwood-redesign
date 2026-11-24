@@ -1,0 +1,43 @@
+---
+// Archive pages: cabinet categories, product categories, blog categories, shop, projects.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Card from '../Card.astro';
+import Cta from '../Cta.astro';
+import { withAnchors, faqify } from '../../lib/site';
+type Item = { href: string; img: string; title: string; meta?: string; text?: string; cats?: string; chip?: string };
+const { title, seoTitle, description = '', lead = '', image = '', crumbs = [], items = [], filters = [], after = '', variant = '', cols = 4, step = 16, path } = Astro.props as {
+  title: string; seoTitle?: string; description?: string; lead?: string; image?: string; crumbs?: { label: string; href?: string }[]; items: Item[];
+  filters?: { label: string; value: string }[]; after?: string; variant?: string; cols?: number; step?: number; path: string;
+};
+const id = 'list-' + Math.abs([...path].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7));
+const afterHtml = withAnchors(faqify(after)).html;
+---
+<Base title={seoTitle || title} description={description} current={path}>
+  <PageHero title={title} lead={lead} image={image} crumbs={crumbs} />
+  <section class="section" style="padding-top:56px">
+    <div class="wrap">
+      {filters.length > 1 && (
+        <div class="filters" data-filter-for={id}>
+          <button type="button" class="is-on" data-f="*">همه</button>
+          {filters.map((f) => <button type="button" data-f={f.value}>{f.label}</button>)}
+        </div>
+      )}
+      <div class={`grid grid--${cols}`} id={id}>
+        {items.map((it, i) => <Card href={it.href} img={it.img} title={it.title} meta={it.meta} text={it.text} chip={it.chip} variant={variant} cats={it.cats} tag="p" hidden={i >= step} />)}
+      </div>
+      {items.length > step && <div class="more"><button class="btn btn--ghost" type="button" data-more={id} data-step={step}>نمایش بیشتر</button></div>}
+      {items.length === 0 && <p class="muted">موردی یافت نشد</p>}
+    </div>
+  </section>
+  {afterHtml && (
+    <section class="section--tight">
+      <div class="wrap"><div class="article article--wide"><div class="prose rv" set:html={afterHtml} /></div></div>
+    </section>
+  )}
+  <Cta />
+</Base>
+
+<style>
+  .grid :global(.card__title) { font-size: 15px; }
+</style>

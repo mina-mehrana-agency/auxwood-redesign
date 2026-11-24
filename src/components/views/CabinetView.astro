@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../Card.astro';
+import Cta from '../Cta.astro';
+import { cabinets, cabinetCats, cardImage, jdate, type Cabinet } from '../../lib/site';
+const { item, kind = 'cabinet' } = Astro.props as { item: Cabinet | { title: string; path: string; date: string; images: { src: string; alt: string; thumb?: string }[]; categories?: number[] }; kind?: 'cabinet' | 'project' };
+const cat = kind === 'cabinet' ? cabinetCats.find((c) => (item.categories || []).includes(c.id)) : undefined;
+const related = kind === 'cabinet' && cat ? cabinets.filter((c) => c.path !== item.path && c.categories.includes(cat.id)).slice(0, 4) : [];
+const imgs = item.images;
+const cover = imgs[0]?.src || '';
+---
+<Base title={item.title} description={(item as Cabinet).description} current={item.path}>
+  <section class="gx" data-lb>
+    <div class="wrap">
+      <ol class="crumbs rv">
+        <li><a href="/">آکس چوب</a></li>
+        {kind === 'project' ? <li><a href="/projects/">پروژه ها</a></li> : cat && <li><a href={cat.path}>{cat.name}</a></li>}
+      </ol>
+      <div class="gx__head rv">
+        <h1>{item.title}</h1>
+        <p class="muted">{jdate(item.date)} · {imgs.length.toLocaleString('fa-IR')} تصویر</p>
+      </div>
+    </div>
+    {cover && (
+      <div class="gx__cover rv" style="--d:.08s">
+        <div class="wrap"><div class="gx__frame" data-tilt="3"><img src={cover} alt={imgs[0].alt || item.title} fetchpriority="high" /></div></div>
+      </div>
+    )}
+    <div class="wrap">
+      <div class="gx__masonry">
+        {imgs.slice(1).map((im, i) => <figure class="rv" style={`--d:${(i % 3) * 0.06}s`}><img src={im.thumb && kind === 'project' ? im.src : im.src} alt={im.alt || item.title} loading="lazy" decoding="async" /></figure>)}
+      </div>
+    </div>
+  </section>
+  {related.length > 0 && cat && (
+    <section class="section--tight">
+      <div class="wrap">
+        <div class="head head--row"><p class="title title--s">{cat.name}</p><a class="link-arrow" href={cat.path}>همه<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <div class="grid grid--4">{related.map((r) => <Card href={r.path} img={cardImage(r)} title={r.title} variant="tall" tag="p" />)}</div>
+      </div>
+    </section>
+  )}
+  <Cta />
+</Base>
+
+<style>
+  .gx { padding: 112px 0 24px; }
+  .gx__head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+  .gx__head h1 { font-size: clamp(26px, 3vw, 40px); }
+  .gx__cover { perspective: 1800px; }
+  .gx__frame { border-radius: 34px; overflow: hidden; box-shadow: var(--shadow-lg); background: var(--sand); }
+  .gx__frame img { width: 100%; max-height: 78vh; object-fit: cover; cursor: zoom-in; }
+  .gx__masonry { columns: 3 260px; column-gap: 14px; margin-top: 14px; }
+  .gx__masonry figure { margin: 0 0 14px; break-inside: avoid; border-radius: 22px; overflow: hidden; background: var(--sand); }
+  .gx__masonry img { width: 100%; cursor: zoom-in; transition: transform 0.8s var(--ease); }
+  .gx__masonry figure:hover img { transform: scale(1.03); }
+</style>

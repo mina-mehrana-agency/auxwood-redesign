@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../Card.astro';
+import Cta from '../Cta.astro';
+import { withAnchors, faqify, enhance, jdate, posts, postCats, type Post } from '../../lib/site';
+const { post } = Astro.props as { post: Post };
+const { html, toc } = withAnchors(faqify(enhance(post.html)));
+const cats = post.categories.map((id) => postCats.find((c) => c.id === id)).filter(Boolean) as typeof postCats;
+const related = posts.filter((p) => p.id !== post.id && p.categories.some((c) => post.categories.includes(c))).slice(0, 3);
+const isNews = cats.some((c) => c.slug === 'news');
+---
+<Base title={post.title} description={post.excerpt} current={post.path}>
+  <article>
+    <header class="post-hero">
+      <div class="wrap">
+        <ol class="crumbs rv">
+          <li><a href="/">آکس چوب</a></li>
+          <li><a href={isNews ? '/blog/' : '/blog/'}>بلاگ</a></li>
+          {cats[0] && <li><a href={cats[0].path}>{cats[0].name}</a></li>}
+        </ol>
+        <h1 class="rv">{post.title}</h1>
+        <p class="post-meta rv"><span>{jdate(post.date)}</span>{cats.map((c) => <a class="chip" href={c.path}>{c.name}</a>)}</p>
+        {post.image && (
+          <div class="post-cover rv" style="--d:.1s">
+            <div class="tilt" data-tilt="4"><img src={post.image} alt={post.imageAlt || post.title} fetchpriority="high" /></div>
+          </div>
+        )}
+      </div>
+    </header>
+    <section class="section" style="padding-top:56px">
+      <div class="wrap">
+        <div class:list={['article', { 'article--wide': toc.length < 3 }]}>
+          <div class="prose" set:html={html} />
+          {toc.length >= 3 && (
+            <aside class="toc">
+              <b>عناوین مهم صفحه</b>
+              <ol>{toc.map((t) => <li style={t.level === 3 ? 'padding-inline-start:12px' : ''}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
+              <div class="cta-mini"><a class="btn btn--s" href="/contact-us/">تماس با ما</a></div>
+            </aside>
+          )}
+        </div>
+      </div>
+    </section>
+  </article>
+  {related.length > 0 && (
+    <section class="section--tight">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">آخرین مقالات</p></div>
+        <div class="grid grid--3">
+          {related.map((p) => <Card href={p.path} img={p.card} title={p.title} meta={jdate(p.date)} text={p.excerpt} tag="p" />)}
+        </div>
+      </div>
+    </section>
+  )}
+  <Cta />
+</Base>
+
+<style>
+  .post-hero { padding: 120px 0 0; }
+  .post-hero h1 { max-width: 900px; font-size: clamp(26px, 3.2vw, 42px); line-height: 1.45; }
+  .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; color: var(--muted); font-size: 14px; }
+  .post-meta .chip { background: var(--wood-soft); color: var(--wood); }
+  .post-cover { margin-top: 36px; perspective: 1600px; }
+  .post-cover .tilt { border-radius: 32px; overflow: hidden; box-shadow: var(--shadow-lg); background: var(--sand); }
+  .post-cover img { width: 100%; max-height: 620px; object-fit: cover; }
+</style>

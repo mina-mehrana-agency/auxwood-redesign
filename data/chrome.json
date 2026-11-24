@@ -1,0 +1,436 @@
+{
+ "menu": [
+  {
+   "label": "صفحه اصلی",
+   "href": "/"
+  },
+  {
+   "label": "مدل کابینت آشپزخانه",
+   "href": "/kitchen-cabinet/",
+   "children": [
+    {
+     "label": "بر اساس جنس",
+     "href": "#",
+     "children": [
+      {
+       "label": "فلزی",
+       "href": "/metal-kitchen-cabinet/"
+      },
+      {
+       "label": "هایگلاس",
+       "href": "/high-gloss-kitchen-cabinet/"
+      },
+      {
+       "label": "MDF",
+       "href": "/mdf-kitchen-cabinet/"
+      },
+      {
+       "label": "ممبران",
+       "href": "/memberan-kitchen-cabinets/"
+      },
+      {
+       "label": "PVC",
+       "href": "/pvc-coated-kitchen-cabinet/"
+      },
+      {
+       "label": "انزو",
+       "href": "/enzo-kitchen-cabinet/"
+      },
+      {
+       "label": "لمی گلاس",
+       "href": "/blog/lamyglass-cabinet/"
+      },
+      {
+       "label": "روکش چوب",
+       "href": "/wood-veneer-kitchen-cabinet/"
+      },
+      {
+       "label": "وکیوم",
+       "href": "/vacuum-cabinet/"
+      },
+      {
+       "label": "چوبی",
+       "href": "/blog/wood-cabinet/"
+      },
+      {
+       "label": "فایبرگلاس",
+       "href": "/blog/firberglass-cabinet/"
+      },
+      {
+       "label": "ملامینه",
+       "href": "/blog/kitchen-decoration/melamine-cabinet/"
+      },
+      {
+       "label": "پولیشی",
+       "href": "/blog/polished-kitchen-cabinet/"
+      },
+      {
+       "label": "پلی اورتان",
+       "href": "/blog/polyurethane-cabinet/"
+      },
+      {
+       "label": "شیشه ای",
+       "href": "/blog/glass-cabinet/"
+      },
+      {
+       "label": "پلی وود",
+       "href": "/blog/plywood-kitchen-cabinets/"
+      },
+      {
+       "label": "فرامید",
+       "href": "/blog/faramid-cabinet-guide/"
+      }
+     ]
+    },
+    {
+     "label": "بر اساس سبک",
+     "href": "#",
+     "children": [
+      {
+       "label": "مدرن",
+       "href": "/modern-kitchen-cabinet/"
+      },
+      {
+       "label": "کلاسیک",
+       "href": "/classic-kitchen-cabinet/"
+      },
+      {
+       "label": "نئوکلاسیک",
+       "href": "/blog/neoclassical-kitchen-cabinet/"
+      },
+      {
+       "label": "منحنی",
+       "href": "/curved-cabinet/"
+      },
+      {
+       "label": "رومی",
+       "href": "/blog/rome-classic-kitchen-cabinet/"
+      },
+      {
+       "label": "ایتالیایی",
+       "href": "/blog/italian-cabinet/"
+      },
+      {
+       "label": "پله ای",
+       "href": "/blog/kitchen-decoration/stair-cabinets/"
+      },
+      {
+       "label": "روستیک",
+       "href": "/blog/rustic-kitchen/"
+      }
+     ]
+    },
+    {
+     "label": "بر اساس رنگ",
+     "href": "#",
+     "children": [
+      {
+       "label": "مشکی",
+       "href": "/blog/black-cabinet/"
+      },
+      {
+       "label": "سفید",
+       "href": "/blog/modern-white-cabinet/"
+      },
+      {
+       "label": "مات",
+       "href": "/blog/matte-cabinets/"
+      },
+      {
+       "label": "براق",
+       "href": "/blog/color-of-highgloss/"
+      },
+      {
+       "label": "صدفی",
+       "href": "/blog/membrane-cabinet-white-shell/"
+      },
+      {
+       "label": "دو رنگ",
+       "href": "/blog/2color-mdf-cabinet/"
+      },
+      {
+       "label": "نسکافه ای",
+       "href": "/blog/nescafe-kitchen-cabinet/"
+      },
+      {
+       "label": "بژ",
+       "href": "/blog/beige-cabinets/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "کابینت آشپزخانه",
+   "href": "/product-cat/cabinet/",
+   "children": [
+    {
+     "label": "کابینت آلومینیومی",
+     "href": "/product-cat/aluminum-cabinet/"
+    },
+    {
+     "label": "کابینت بدون دستگیره",
+     "href": "/product-cat/cabinet-without-handles/"
+    },
+    {
+     "label": "کابینت چوبی",
+     "href": "/product-cat/wooden-cabinet/"
+    },
+    {
+     "label": "کابینت روکش چوب",
+     "href": "/product-cat/wood-veneer-cabinet/"
+    },
+    {
+     "label": "کابینت کلاسیک",
+     "href": "/product-cat/classic-cabinet/"
+    },
+    {
+     "label": "کابینت ممبران",
+     "href": "/product-cat/membrane-cabinet/"
+    },
+    {
+     "label": "کابینت مدرن",
+     "href": "/product-cat/modern-cabinet/"
+    },
+    {
+     "label": "کابینت منحنی",
+     "href": "/product-cat/curved-cabinet/"
+    },
+    {
+     "label": "کابینت نئوکلاسیک",
+     "href": "/product-cat/neoclassic-cabinet/"
+    }
+   ]
+  },
+  {
+   "label": "کمددیواری",
+   "href": "#",
+   "children": [
+    {
+     "label": "نمونه کار کمددیواری",
+     "href": "/product-cat/closet/"
+    },
+    {
+     "label": "مدل کمددیواری",
+     "href": "/wall-cupboard/wall-cupboard/"
+    }
+   ]
+  },
+  {
+   "label": "محصولات",
+   "href": "#",
+   "children": [
+    {
+     "label": "درب کابینت",
+     "href": "/product-category/cabinet-door/"
+    },
+    {
+     "label": "یونیت کابینت",
+     "href": "/blog/kitchen-decoration/cabinet-unit/"
+    },
+    {
+     "label": "ممبران",
+     "href": "/products/memberan-classic/",
+     "children": [
+      {
+       "label": "محصولات منحنی کابینت ممبران",
+       "href": "/curved/"
+      },
+      {
+       "label": "فریم کابینت ممبران",
+       "href": "/frame/"
+      },
+      {
+       "label": "تاج کابینت آشپزخانه",
+       "href": "/cabinet-crown/"
+      },
+      {
+       "label": "زیر چراغی کابینت",
+       "href": "/sublight/"
+      },
+      {
+       "label": "پاخور کابینت",
+       "href": "/base/"
+      },
+      {
+       "label": "ستون کابینت",
+       "href": "/cabinet-column/"
+      },
+      {
+       "label": "دکوری کابینت ممبران",
+       "href": "/memberan-kitchen-cabinets/"
+      },
+      {
+       "label": "کاور هود ممبران",
+       "href": "/blog/hood-cover/"
+      }
+     ]
+    },
+    {
+     "label": "منبت",
+     "href": "/products/monabat/",
+     "children": [
+      {
+       "label": "سرستون",
+       "href": "/product-category/سرستون/"
+      },
+      {
+       "label": "گل دکوراتیو",
+       "href": "/product-category/گل-دکوراتیو/"
+      },
+      {
+       "label": "پایه مبلی",
+       "href": "/product-category/پایه-مبلی/"
+      },
+      {
+       "label": "تاج گل منبت",
+       "href": "/product-category/تاج-گل-منبت/"
+      },
+      {
+       "label": "زوارچوبی",
+       "href": "/product-category/زوار-چوبی/"
+      },
+      {
+       "label": "پایه نرده چوبی",
+       "href": "/product-category/پایه-نرده/"
+      },
+      {
+       "label": "پایه جزیره",
+       "href": "/product-category/پایه-جزیره/"
+      },
+      {
+       "label": "کاور شومینه",
+       "href": "/product-category/شـومینه/"
+      },
+      {
+       "label": "گل گونیا",
+       "href": "/product-category/گل-گونیا/"
+      },
+      {
+       "label": "گل دایره،مستطیل و بیضی",
+       "href": "/product-category/گل-دایره،مستطیل-و-بیضی/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "پروژه ها",
+   "href": "/projects/"
+  },
+  {
+   "label": "بلاگ ها",
+   "href": "/blog/"
+  },
+  {
+   "label": "دریافت کاتالوگ",
+   "href": "/catalogue/",
+   "children": [
+    {
+     "label": "دانلود کاتالوگ ۲۰۲۵",
+     "href": "/wp-content/uploads/2025/02/AUX-Wood-2025-catalogue.pdf"
+    },
+    {
+     "label": "دانلود کاتالوگ ممبران ۲۰۲۴",
+     "href": "https://auxwood.com/Catalogues/membran-2024.pdf"
+    },
+    {
+     "label": "دانلود کاتالوگ منبت ۲۰۲۴",
+     "href": "https://auxwood.com/Catalogues/monabat-2024.pdf"
+    },
+    {
+     "label": "دانلود کاتالوگ پروژه های ۲۰۲۳",
+     "href": "https://auxwood.com/Catalogues/projects-catalogue-2023.pdf"
+    }
+   ]
+  },
+  {
+   "label": "محاسبه قیمت",
+   "href": "/price-calc/"
+  }
+ ],
+ "footer": {
+  "columns": [
+   {
+    "title": "آکس چوب",
+    "links": [
+     {
+      "label": "درباره ما",
+      "href": "/about/"
+     },
+     {
+      "label": "ارتباط با ما",
+      "href": "/contact-us/"
+     }
+    ]
+   },
+   {
+    "title": "لینک های مفید",
+    "links": [
+     {
+      "label": "مقالات",
+      "href": "/blog/"
+     },
+     {
+      "label": "پروژه ها",
+      "href": "/projects/"
+     },
+     {
+      "label": "گالری",
+      "href": "/gallery/"
+     },
+     {
+      "label": "نحوه بستن قرارداد",
+      "href": "/contract/"
+     },
+     {
+      "label": "بسته بندی محصولات",
+      "href": "/packaging/"
+     }
+    ]
+   },
+   {
+    "title": "محصولات",
+    "links": [
+     {
+      "label": "ممبران",
+      "href": "/products/memberan-classic/"
+     },
+     {
+      "label": "منبت",
+      "href": "/products/monabat/"
+     },
+     {
+      "label": "یونیت کابینت",
+      "href": "/blog/kitchen-decoration/cabinet-unit/"
+     },
+     {
+      "label": "کابینت آشپزخانه",
+      "href": "/product-cat/cabinet/"
+     },
+     {
+      "label": "کمد دیواری",
+      "href": "/product-cat/closet/"
+     },
+     {
+      "label": "درب کابینت",
+      "href": "/product-category/cabinet-door/"
+     }
+    ]
+   }
+  ],
+  "social": [
+   "https://www.facebook.com/AUXCHOOBCOMPANY",
+   "https://twitter.com/AuxWood",
+   "https://www.youtube.com/channel/UCcrj3YxeuZrSuAqrzN509tg",
+   "https://www.instagram.com/auxchoob/"
+  ],
+  "phone": "۷۲۰۳۹۰۰۰–۰۲۱",
+  "phoneHref": "tel:+982172039000",
+  "address": "تهران، تهرانپارس، خیابان اتحاد، بعداز بانک تجارت، پلاک ۲۳/۲، واحد ۲",
+  "copyright": "طراحی سایت،سئو،عکاسی صنعتی و تولید محتوا استودیو نماد | کلیه حقوق این سایت متعلق به شرکت آکس چوب است.",
+  "enamad": "https://trustseal.enamad.ir/?id=139743&Code=LOyXq7TZSEi2TDDtJDl3"
+ },
+ "logo": "/wp-content/uploads/2024/08/auwood-white-logo-512x512-1.png",
+ "topBar": ""
+}

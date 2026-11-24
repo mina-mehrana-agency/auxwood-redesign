@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { projects, pageByPath, fa } from '../lib/site';
+const page = pageByPath('/projects/')!;
+// Grouped by month, like the live page (month as H3, project names hidden H3).
+const month = (iso: string) => new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: 'long' }).format(new Date(iso));
+const groups: { m: string; items: typeof projects }[] = [];
+for (const p of projects) {
+  const m = month(p.date);
+  const g = groups[groups.length - 1];
+  if (g && g.m === m) g.items.push(p); else groups.push({ m, items: [p] });
+}
+const cover = projects[0];
+---
+<Base title={page.seoTitle} description={page.description} current="/projects/">
+  <section class="pj-hero">
+    <div class="wrap pj-hero__grid">
+      <div>
+        <ol class="crumbs rv"><li><a href="/">آکس چوب</a></li><li><span>پروژه ها</span></li></ol>
+        <h1 class="rv">پروژه ها</h1>
+        <h2 class="vh">پروژه ها</h2>
+        <p class="pj-count rv"><b>{fa(projects.length)}</b> پروژه</p>
+      </div>
+      <div class="pj-deck" aria-hidden="true">
+        {projects.slice(0, 4).map((p, i) => <img src={p.images[0]?.src || p.image} alt="" style={`--i:${i}`} />)}
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:40px">
+    <div class="wrap">
+      <div class="pj-grid">
+        {groups.map((g) => (
+          <>
+            <div class="pj-month rv"><h3>{g.m}</h3><span>{fa(g.items.length)} پروژه</span></div>
+            {g.items.map((p) => (
+              <a class="card card--sq rv" href={p.path}>
+                <h3 class="vh">{p.title}</h3>
+                <div class="card__media"><img src={p.image || p.images[0]?.thumb} alt={p.images[0]?.alt || p.title} loading="lazy" /><span class="chip glass card__chip">{fa(p.images.length)} تصویر</span></div>
+                <div class="card__body"><p class="card__title">{p.title}</p></div>
+              </a>
+            ))}
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>
+
+<style>
+  .pj-hero { padding: 130px 0 0; overflow: clip; }
+  .pj-hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .pj-hero h1 { font-size: clamp(34px, 4.4vw, 60px); font-weight: 900; }
+  .pj-count { margin-top: 8px; color: var(--muted); }
+  .pj-count b { color: var(--ink); font-size: 22px; }
+  .pj-deck { position: relative; height: 360px; }
+  .pj-deck img { position: absolute; top: 50%; width: 38%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow-lg); background: var(--sand);
+    left: calc(var(--i) * 20%); translate: 0 -50%; rotate: calc((var(--i) - 1.5) * 5deg); z-index: calc(var(--i) + 1); transition: rotate 0.6s var(--ease), translate 0.6s var(--ease); }
+  .pj-deck:hover img { rotate: 0deg; translate: 0 -54%; }
+  .pj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .pj-month { display: flex; flex-direction: column; justify-content: end; gap: 4px; padding: 20px; border-radius: var(--radius); background: var(--ink); color: #fff; min-height: 220px; }
+  .pj-month h3 { font-size: 22px; font-weight: 900; }
+  .pj-month span { font-size: 13px; opacity: 0.7; }
+  .pj-grid .card__title { font-size: 14.5px; }
+  @media (max-width: 760px) { .pj-hero__grid { grid-template-columns: 1fr; } .pj-deck { height: 240px; } .pj-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .pj-month { min-height: 0; grid-column: 1 / -1; padding: 14px 18px; flex-direction: row; justify-content: space-between; align-items: center; } }
+</style>

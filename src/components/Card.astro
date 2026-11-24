@@ -1,0 +1,18 @@
+---
+const { href, img = '', title, meta = '', text = '', chip = '', variant = '', tag = 'h3', alt = '', cats = '', hidden = false } = Astro.props as {
+  href: string; img?: string; title: string; meta?: string; text?: string; chip?: string; variant?: string; tag?: string; alt?: string; cats?: string; hidden?: boolean;
+};
+const Tag = tag as any;
+---
+<a class:list={['card', variant && `card--${variant}`]} href={href} data-cats={cats || undefined} hidden={hidden || undefined}>
+  <div class="card__media">
+    {chip && <span class="chip glass card__chip">{chip}</span>}
+    {img && <img src={img} alt={alt || title} loading="lazy" decoding="async" />}
+  </div>
+  <div class="card__body">
+    {meta && <span class="card__meta">{meta}</span>}
+    <Tag class="card__title">{title}</Tag>
+    {text && <p class="card__text">{text}</p>}
+    <slot />
+  </div>
+</a>

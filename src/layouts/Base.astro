@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const { title = 'آکس چوب', description = '', current = Astro.url.pathname, robots } = Astro.props as { title?: string; description?: string; current?: string; robots?: string };
+---
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#f3f1ed" />
+  <link rel="icon" href="/brand/logo-sq.jpg" />
+  <link rel="preload" href="/fonts/iransans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/iransans_Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <slot name="head" />
+</head>
+<body>
+  <Header current={current} />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="نمایش تصویر">
+    <button class="icon-btn glass glass--dark lb__close" type="button" aria-label="بستن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    <button class="icon-btn glass glass--dark lb__btn lb__prev" type="button" aria-label="قبلی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <img alt="" />
+    <button class="icon-btn glass glass--dark lb__btn lb__next" type="button" aria-label="بعدی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <script src="/js/glass.js" type="module"></script>
+  <script src="/js/site.js" type="module"></script>
+  <slot name="scripts" />
+</body>
+</html>

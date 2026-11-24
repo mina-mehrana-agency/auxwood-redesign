@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Cta from '../Cta.astro';
+import { withAnchors, faqify, stripTags, enhance, type Page } from '../../lib/site';
+const { page, crumbs = [] } = Astro.props as { page: Page; crumbs?: { label: string; href?: string }[] };
+
+// Lift the opening picture and paragraph into the hero (same words, shown once).
+let body = enhance(page.html || '');
+let heroImage = '';
+let lead = '';
+const lead1 = body.match(/^\s*(?:<h2 class="vh">[\s\S]*?<\/h2>\s*)?(<figure class="solo"><img src="([^"]+)"[^>]*><\/figure>)/);
+if (lead1) { heroImage = lead1[2]; body = body.replace(lead1[1], ''); }
+const p1 = body.match(/^\s*(?:<h2 class="vh">[\s\S]*?<\/h2>\s*)?(<p>([\s\S]*?)<\/p>)/);
+if (p1 && stripTags(p1[2]).length > 60 && !/<a /.test(p1[2])) { lead = stripTags(p1[2]); body = body.replace(p1[1], ''); }
+// Fall back to the page's share picture, unless it is the logo or already shown further down.
+const stem = (u: string) => u.split('/').pop()!.replace(/(-\d+x\d+)?\.\w+$/, '');
+if (!heroImage && page.ogImage && !/logo/i.test(page.ogImage) && !body.includes(stem(page.ogImage))) heroImage = page.ogImage;
+const { html, toc } = withAnchors(faqify(body));
+const showToc = toc.length >= 3;
+---
+<Base title={page.seoTitle || page.h1} description={page.description} current={page.path}>
+  <PageHero title={page.h1 || ''} lead={lead} image={heroImage} crumbs={crumbs} />
+  <section class="section">
+    <div class="wrap">
+      <div class:list={['article', { 'article--wide': !showToc }]}>
+        <div class="prose rv" set:html={html} />
+        {showToc && (
+          <aside class="toc">
+            <b>عناوین مهم صفحه</b>
+            <ol>{toc.map((t) => <li style={t.level === 3 ? 'padding-inline-start:12px' : ''}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
+            <div class="cta-mini">
+              <a class="btn btn--s" href="/contact-us/">تماس با ما</a>
+              <a class="btn btn--s btn--ghost" href="/price-calc/">محاسبه قیمت</a>
+            </div>
+          </aside>
+        )}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

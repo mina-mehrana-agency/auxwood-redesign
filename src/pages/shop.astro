@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import { products, productCats, pageByPath, fa, withAnchors, faqify } from '../lib/site';
+const page = pageByPath('/shop/')!;
+const cats = productCats.filter((c) => c.slug !== 'uncategorized' && c.count > 0).sort((a, b) => b.count - a.count);
+// The live shop page's own content (category pictures + texts + FAQ) follows the products.
+const body = withAnchors(faqify((page.html || '').replace(/^\s*<div class="gallery"[\s\S]*?<\/div>/, ''))).html;
+const STEP = 20;
+---
+<Base title={page.seoTitle} description={page.description} current="/shop/">
+  <section class="sh-hero">
+    <div class="wrap">
+      <ol class="crumbs rv"><li><a href="/">آکس چوب</a></li><li><span>فروشگاه</span></li></ol>
+      <h1 class="rv">محصولات</h1>
+      <div class="sh-cats">
+        {cats.map((c, i) => (
+          <a class="sh-cat rv" href={c.path} style={`--d:${i * 0.03}s`} data-tilt="10">
+            <span class="sh-cat__img" data-depth="24">{(c.image || products.find((x) => x.categories.some((k) => k.id === c.id))?.images[0]?.thumb) && <img src={c.image || products.find((x) => x.categories.some((k) => k.id === c.id))?.images[0]?.thumb} alt="" loading="lazy" />}</span>
+            <span class="sh-cat__name">{c.name}</span>
+            <span class="sh-cat__n">{fa(c.count)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:40px">
+    <div class="wrap">
+      <div class="filters" data-filter-for="sh-list">
+        <button type="button" class="is-on" data-f="*">همه</button>
+        {cats.map((c) => <button type="button" data-f={String(c.id)}>{c.name}</button>)}
+      </div>
+      <div class="grid grid--4" id="sh-list">
+        {products.map((p, i) => (
+          <a class="card card--tall" href={p.path} data-cats={p.categories.map((c) => c.id).join(' ')} hidden={i >= STEP || undefined}>
+            <div class="card__media sh-media">{p.images[0] && <img src={p.images[0].thumb || p.images[0].src} alt={p.images[0].alt || p.name} loading="lazy" />}</div>
+            <div class="card__body"><span class="card__meta">{p.categories[0]?.name}</span><p class="card__title">{p.name}</p></div>
+          </a>
+        ))}
+      </div>
+      <div class="more"><button class="btn btn--ghost" type="button" data-more="sh-list" data-step={STEP}>نمایش بیشتر</button></div>
+    </div>
+  </section>
+  {body.trim() && <section class="section--tight"><div class="wrap"><div class="article article--wide"><div class="prose rv" set:html={body} /></div></div></section>}
+  <Cta />
+</Base>
+
+<style>
+  .sh-hero { padding: 130px 0 0; }
+  .sh-hero h1 { font-size: clamp(34px, 4.4vw, 60px); font-weight: 900; margin-bottom: 28px; }
+  .sh-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .sh-cat { position: relative; display: grid; gap: 8px; padding: 12px 12px 14px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); transform-style: preserve-3d; }
+  .sh-cat__img { display: block; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: radial-gradient(100% 100% at 50% 20%, #fff, var(--sand)); }
+  .sh-cat__img img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+  .sh-cat__name { font-size: 14px; font-weight: 700; }
+  .sh-cat__n { position: absolute; top: 18px; left: 18px; min-width: 28px; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12px; display: grid; place-items: center; }
+  .sh-media { background: radial-gradient(100% 100% at 50% 20%, #fff, var(--sand)); }
+  .sh-media img { object-fit: contain !important; padding: 14px; }
+</style>
