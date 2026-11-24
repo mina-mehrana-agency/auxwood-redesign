@@ -60,6 +60,41 @@ function state() {
   };
 }
 
+// Fields the live form checks before it shows a price (its validateForm): the wall sizes the chosen shape needs.
+function needed(n: string) {
+  const s = val('select-4');
+  if (val('select-1') === 'closet') return n === 'number-6' || n === 'number-7';
+  if (n === 'number-2') return ['linear', 'lshape', 'ushape'].includes(s);
+  if (n === 'number-3') return ['lshape', 'ushape'].includes(s);
+  if (n === 'number-4') return s === 'ushape';
+  return false;
+}
+
+// The price formula of the live auxwood.com calculator (its page script), unchanged.
+// Sizes are typed in centimetres and used in metres; the result is in toman, written like the live site.
+function calcPrice() {
+  const style = val('select-2'), material = val('select-3'), shape = val('select-4');
+  let price = 0;
+  if (material === 'polish') price = 55000000;
+  else if (style === 'classic') { if (material === 'polyurethane') price = 55000000; if (material === 'memberane') price = 45000000; }
+  else if (style === 'neoclassic') { if (material === 'polyurethane') price = 50000000; if (material === 'memberane') price = 40000000; }
+  else if (style === 'modern') { if (material === 'memberane') price = 35000000; if (material === 'polyurethane') price = 45000000; }
+  price += price * 0.1;
+  const m = (n: string) => (shown(n) ? num(n) / 100 : 0);
+  let total: number;
+  if (val('select-1') === 'closet') {
+    const nama = ({ ushape: 0, lshape: 1.8, linear: 3.6 } as Record<string, number>)[shape] ?? 0;
+    const t = m('number-6') * m('number-7') * (price * 0.8) + nama * (price * 0.4);
+    total = t + t * 0.1;
+  } else {
+    const [islandFactor, doors] = ({ ushape: [1, 7], full: [0, 6], lshape: [1.2, 8], linear: [1.2, 7] } as Record<string, number[]>)[shape] ?? [1.2, 0];
+    const walls = m('number-2') + m('number-3') + m('number-4') + m('number-5');
+    const t = walls * 1.3 * price + m('number-1') * islandFactor * price + doors * (0.4 * price);
+    total = t + t * 0.1;
+  }
+  return Math.trunc(total).toLocaleString('en-US').replace(/,/g, '،');
+}
+
 let kitchen: ReturnType<typeof createKitchen> | null = null;
 let timer = 0;
 function update() {
@@ -68,8 +103,17 @@ function update() {
   f.querySelectorAll<HTMLElement>('[data-show]').forEach((el) => {
     const on = has && rules[el.dataset.show!]();
     el.hidden = !on;
-    el.querySelectorAll<HTMLInputElement>('input[type=number]').forEach((i) => (i.required = on));
+    el.querySelectorAll<HTMLInputElement>('input[type=number]').forEach((i) => (i.required = on && needed(i.name)));
   });
+  // as on the live form: "فریم لس" only for closets, "دیوار بسته" only for kitchens
+  const offer = (name: string, value: string, ok: boolean) => {
+    const r = f.querySelector(`[name="${name}"][value="${value}"]`) as HTMLInputElement | null;
+    if (!r) return;
+    (r.closest('label') as HTMLElement).hidden = !ok;
+    if (!ok && r.checked) r.checked = false;
+  };
+  offer('select-3', 'frameless', val('select-1') !== 'cabinet');
+  offer('select-4', 'full', val('select-1') !== 'closet');
   f.querySelectorAll<HTMLElement>('.guide__opt').forEach((b) => {
     const on = b.dataset.val === val('select-4');
     b.classList.toggle('is-on', on);
@@ -90,7 +134,13 @@ f.addEventListener('click', (e) => {
   const r = f.querySelector(`[name="select-4"][value="${b.dataset.val}"]`) as HTMLInputElement | null;
   if (r && !r.checked) r.click();
 });
-f.addEventListener('submit', (e) => { e.preventDefault(); if (f.reportValidity()) document.getElementById('pcResult')!.hidden = false; });
+f.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!f.reportValidity()) return;
+  const box = document.getElementById('pcResult')!;
+  box.querySelector('b')!.textContent = calcPrice();
+  box.hidden = false;
+});
 
 // 3D view; canvas labels need the site font first.
 const host = document.getElementById('pc3d')!;
@@ -152,13 +202,30 @@ function download(url: string) {
   a.download = `aux-design-${new Date().toISOString().slice(0, 10)}.jpg`;
   document.body.appendChild(a); a.click(); a.remove();
 }
-function normPhone(raw: string) {
+// Mobile numbers only (09xxxxxxxxx): Persian/Arabic digits become Latin, letters never get in,
+// a pasted +98 / 0098 / 98 prefix becomes 0, anything that cannot start a mobile number is dropped,
+// and the field stops at 11 digits. (No maxlength in the HTML, so a pasted +98 number is not cut short.)
+const phoneInput = form.elements.namedItem('phone') as HTMLInputElement;
+function mobileDigits(raw: string) {
   let d = latin(raw).replace(/\D/g, '');
   if (d.startsWith('0098')) d = '0' + d.slice(4);
-  else if (d.startsWith('98') && d.length === 12) d = '0' + d.slice(2);
-  else if (d.length === 10 && d.startsWith('9')) d = '0' + d;
-  return /^0\d{10}$/.test(d) ? d : '';
+  else if (d.startsWith('98') && d.length > 2) d = '0' + d.slice(2);
+  else if (d.startsWith('9')) d = '0' + d;
+  if (d && d[0] !== '0') d = '';
+  if (d.length > 1 && d[1] !== '9') d = '0';
+  return d.slice(0, 11);
 }
+const isMobile = (d: string) => /^09\d{9}$/.test(d);
+phoneInput.addEventListener('beforeinput', (e) => {
+  const data = (e as InputEvent).data;
+  if (data && /[^\d۰-۹٠-٩+\s()-]/.test(data)) e.preventDefault(); // letters are never typed in
+});
+phoneInput.addEventListener('input', () => {
+  const d = mobileDigits(phoneInput.value);
+  if (phoneInput.value !== d) phoneInput.value = d;
+  err.hidden = true;
+  phoneInput.classList.toggle('is-ok', isMobile(d));
+});
 
 document.getElementById('pcSave')!.addEventListener('click', () => {
   if (!kitchen) return;
@@ -171,8 +238,8 @@ document.getElementById('saveCancel')!.addEventListener('click', () => dlg.close
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const phone = normPhone((form.elements.namedItem('phone') as HTMLInputElement).value);
-  if (!phone) { err.textContent = 'شماره تماس معتبر نیست'; err.hidden = false; return; }
+  const phone = mobileDigits(phoneInput.value);
+  if (!isMobile(phone)) { err.textContent = 'شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود'; err.hidden = false; phoneInput.focus(); return; }
   err.hidden = true; go.disabled = true; go.textContent = '…';
   const image = compose();
   try {
