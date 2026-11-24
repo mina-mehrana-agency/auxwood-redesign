@@ -63,10 +63,15 @@ export function cleanPrice(p) {
   return /^[0-9۰-۹،,٬ ]{1,24}$/.test(s) && /[0-9۰-۹]/.test(s) ? s : '';
 }
 
-export function caption({ phone, items, page, price }) {
+// kind 'quote' = the price request form («فرم درخواست قیمت»: name + note too); otherwise "save picture".
+export function caption({ phone, items, page, price, kind, name, note }) {
   const when = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Tehran' }).format(new Date());
   const amount = cleanPrice(price);
-  const lines = ['📩 درخواست جدید از محاسبه قیمت', `📞 ${phone}`, `💰 مبلغ حدودی: ${amount ? amount + ' تومان' : 'محاسبه نشده'}`, ''];
+  const lines = [kind === 'quote' ? '📋 فرم درخواست قیمت' : '📩 درخواست جدید از محاسبه قیمت'];
+  if (name) lines.push(`👤 ${name}`);
+  lines.push(`📞 ${phone}`, `💰 مبلغ حدودی: ${amount ? amount + ' تومان' : 'محاسبه نشده'}`);
+  if (note) lines.push(`📝 ${note}`);
+  lines.push('');
   for (const it of (Array.isArray(items) ? items : []).slice(0, 20)) {
     const k = clean(it?.k, 60), v = clean(it?.v, 80);
     if (k && v) lines.push(`${k}: ${v}`);
@@ -154,6 +159,10 @@ export function baleDevEndpoint() {
     if (route === COMPLAINT) return complaint(data, reply, limited);
     const phone = normPhone(data.phone);
     if (!phone) return reply(400, { ok: false, message: 'شماره موبایل معتبر نیست' });
+    const kind = data.kind === 'quote' ? 'quote' : 'save';
+    const name = kind === 'quote' ? clean(data.name, 60) : '';
+    const note = kind === 'quote' ? clean(data.note, 300) : '';
+    if (kind === 'quote' && !validName(name)) return reply(400, { ok: false, message: 'نام معتبر نیست', fields: ['name'] });
     if (limited()) return reply(429, { ok: false, message: 'too many requests' });
 
     let jpeg = null;
@@ -163,7 +172,7 @@ export function baleDevEndpoint() {
       const isJpeg = buf[0] === 0xff && buf[1] === 0xd8, isPng = buf[0] === 0x89 && buf[1] === 0x50;
       if ((isJpeg || isPng) && buf.length <= 5 * 1024 * 1024) jpeg = buf;
     }
-    const text = caption({ phone, items: data.items, page: data.page, price: data.price });
+    const text = caption({ phone, items: data.items, page: data.page, price: data.price, kind, name, note });
 
     // keep a local copy of every lead
     const day = new Date().toISOString().slice(0, 10);
@@ -176,7 +185,7 @@ export function baleDevEndpoint() {
     const cfg = env();
     let result = { sent: false, errors: ['not configured'] };
     if (cfg.token && cfg.chats.length) result = await sendBale(cfg, text, jpeg);
-    fs.writeFileSync(baseName + '.json', JSON.stringify({ phone, items: data.items, page: data.page, caption: text, ...result }, null, 2));
+    fs.writeFileSync(baseName + '.json', JSON.stringify({ kind, name, phone, note, items: data.items, page: data.page, caption: text, ...result }, null, 2));
     if (!cfg.token || !cfg.chats.length) return reply(503, { ok: false, stored: true, message: 'Bale bot not configured (BALE_TOKEN / BALE_CHAT_ID in .bale.local)' });
     return reply(200, { ok: true, sent: result.sent, ...(result.sent ? {} : { errors: result.errors }) });
   };

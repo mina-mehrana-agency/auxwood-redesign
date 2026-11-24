@@ -1,76 +1,333 @@
 ---
-// /projects/: the same projects, month headings, hidden titles, author links and pagination links
-// as the live page (which lists the latest ones and loads the rest on request).
+// /projects/: every project, newest first, grouped by month, with a narrow vertical timeline on the right
+// that follows the scroll (click a month to jump there). No pagination: the rest of the projects are added
+// as the visitor scrolls. The first view keeps exactly the live page's projects, month headings (H3),
+// hidden titles, author links and pagination links; the rest come from the data embedded below.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Cta from '../components/Cta.astro';
 import Sidebar from '../components/Sidebar.astro';
-import { projects, pageByPath, fa } from '../lib/site';
+import { projects, pageByPath, fa, jdate } from '../lib/site';
 import { livePage } from '../lib/seo';
 const page = pageByPath('/projects/')!;
 const lp = livePage('/projects/') || ({ h: [], l: [] } as any);
+type P = (typeof projects)[number];
+
+// Persian year / month of a project date (Tehran time)
+const when = (iso: string) => new Date(iso + '+03:30');
+const ymFmt = new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn', { year: 'numeric', month: 'numeric', timeZone: 'Asia/Tehran' });
+const mnFmt = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { month: 'long', timeZone: 'Asia/Tehran' });
+const ym = (iso: string) => { const o: Record<string, string> = {}; for (const x of ymFmt.formatToParts(when(iso))) o[x.type] = x.value; return o; };
+const monthKey = (iso: string) => { const o = ym(iso); return `${o.year}-${o.month.padStart(2, '0')}`; };
+const monthName = (iso: string) => mnFmt.format(when(iso));
+const yearOf = (iso: string) => ym(iso).year;
+
+// All months for the timeline
+const all = projects.slice().sort((a, b) => b.date.localeCompare(a.date));
+const months: { key: string; name: string; year: string; label: string; count: number }[] = [];
+for (const p of all) {
+  const key = monthKey(p.date);
+  const m = months.find((x) => x.key === key);
+  if (m) m.count++;
+  else months.push({ key, name: monthName(p.date), year: yearOf(p.date), label: `${monthName(p.date)} ${fa(yearOf(p.date))}`, count: 1 });
+}
+const countOf = (key: string) => months.find((m) => m.key === key)?.count || 0;
+const years = [...new Set(months.map((m) => m.year))].map((y) => ({ year: y, months: months.filter((m) => m.year === y) }));
+const maxCount = Math.max(...months.map((m) => m.count));
+const dot = (n: number) => (6 + Math.round((Math.min(n, maxCount) / maxCount) * 6)) + 'px';
+
+// The live first view: its headings in order (month H3, project H3)
 const byTitle = (t: string) => projects.find((p) => p.title === t);
-type Row = { kind: 'month'; level: number; text: string } | { kind: 'item'; level: number; text: string; p: (typeof projects)[number] };
-const rows: Row[] = [];
 const top: { level: number; text: string }[] = [];
+const sections: { key: string; level: number; text: string; items: { level: number; p: P }[] }[] = [];
 for (const h of lp.h as string[]) {
   const level = +h[1], text = h.slice(3);
   if (level === 1) continue;
   const p = byTitle(text);
-  if (p) rows.push({ kind: 'item', level, text, p });
-  else if (rows.length || level > 2) rows.push({ kind: 'month', level, text });
-  else top.push({ level, text });
+  if (p && sections.length) sections[sections.length - 1].items.push({ level, p });
+  else if (!p && (sections.length || level > 2)) sections.push({ key: '', level, text, items: [] });
+  else if (!p) top.push({ level, text });
 }
+for (const s of sections) s.key = s.items[0] ? monthKey(s.items[0].p.date) : '';
+const shown = new Set(sections.flatMap((s) => s.items.map((i) => i.p.path)));
+// the card photo: the first gallery photo at full size (the featured image is often a branded cover
+// graphic and the gallery thumbnails are only 100x100; the full photos are small files)
+const cover = (p: P) => p.images[0]?.src || p.image || '';
+// Everything else, newest first, for the scroll loader
+const rest = all.filter((p) => !shown.has(p.path)).map((p) => ({
+  t: p.title, u: p.path, d: jdate(p.date), m: monthKey(p.date), n: p.images.length,
+  i: [cover(p), ...p.images.slice(1, 4).map((x) => x.thumb)].filter(Boolean),
+  a: p.images[0]?.alt || '',
+}));
+const monthJson = Object.fromEntries(months.map((m) => [m.key, { l: m.label, n: m.count }]));
+const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
 const authors = (lp.l as string[]).filter((l) => l.startsWith('/author/'));
 const pager = (lp.l as string[]).filter((l) => /^\/projects\/page\/\d+\/$/.test(l));
-const count = (m: string) => { let n = 0, on = false; for (const r of rows) { if (r.kind === 'month') on = r.text === m; else if (on) n++; } return n; };
+const thumbsOf = (p: P) => p.images.slice(1, 4).map((x) => x.thumb).filter(Boolean);
+const splitLabel = (t: string) => { const i = t.lastIndexOf(' '); return i > 0 ? [t.slice(0, i), t.slice(i + 1)] : [t, '']; };
 ---
 <Base title={page.seoTitle} description={page.description} current="/projects/">
   <PageHero title={page.h1 || 'پروژه ها'} path="/projects/" simple />
-  <section class="section" style="padding-top:24px">
+  <section class="section pjx" style="padding-top:24px">
     <div class="wrap">
       {top.map((t) => { const T = `h${t.level}` as any; return <T class="vh">{t.text}</T>; })}
-      <div class:list={['pj', { 'pj--side': lp.sb }]}>
-        <div>
-          <div class="pj-grid">
-            {rows.map((r) => {
-              const T = `h${r.level}` as any;
-              if (r.kind === 'month') return <div class="pj-month rv"><T>{r.text}</T><span>{fa(count(r.text))} پروژه</span></div>;
+      <div class:list={['pjx-layout', { 'pjx-layout--side': lp.sb }]}>
+        <nav class="tl" id="pjTl" aria-label="زمان پروژه‌ها">
+          <div class="tl__track">
+            <span class="tl__rail" aria-hidden="true"></span>
+            <span class="tl__fill" aria-hidden="true"></span>
+            {years.map((y) => (
+              <div class="tl__year">
+                <span class="tl__y">{fa(y.year)}</span>
+                {y.months.map((m) => (
+                  <button type="button" class="tl__m" data-m={m.key} style={`--s:${dot(m.count)}`} aria-label={`${m.label}، ${fa(m.count)} پروژه`}>
+                    <i aria-hidden="true"></i><span>{m.name}</span>
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        </nav>
+
+        <div class="pjx-main">
+          <div class="pjx-list" id="pjList">
+            {sections.map((s) => {
+              const H = `h${s.level}` as any;
+              const [name, year] = splitLabel(s.text);
               return (
-                <a class="card card--sq rv" href={r.p.path}>
-                  <T class="vh">{r.text}</T>
-                  <div class="card__media"><img src={r.p.image || r.p.images[0]?.thumb} alt={r.p.images[0]?.alt || ''} loading="lazy" /><span class="chip glass card__chip">{fa(r.p.images.length)} تصویر</span></div>
-                  <div class="card__body"><p class="card__title">{r.p.title}</p></div>
-                </a>
+                <section class="pjm" data-m={s.key} id={`m-${s.key}`}>
+                  <header class="pjm__head rv">
+                    <H class="pjm__t">{`${name} `}<span>{year}</span></H>
+                    <span class="pjm__n">{fa(countOf(s.key))} پروژه</span>
+                  </header>
+                  <div class="pjm__grid">
+                    {s.items.map((it, i) => {
+                      const T = `h${it.level}` as any;
+                      const th = thumbsOf(it.p);
+                      return (
+                        <a class:list={['pjc', { 'pjc--wide': i === 0 && countOf(s.key) > 1, 'pjc--full': i === 0 && countOf(s.key) === 1 }]} href={it.p.path}>
+                          <span class="pjc__media">
+                            <img class="pjc__img" src={cover(it.p)} alt={it.p.images[0]?.alt || ''} loading="lazy" decoding="async" />
+                            <span class="pjc__count">{fa(it.p.images.length)} تصویر</span>
+                            {th.length > 0 && <span class="pjc__thumbs" aria-hidden="true">{th.map((src) => <img src={src} alt="" loading="lazy" decoding="async" />)}</span>}
+                          </span>
+                          <span class="pjc__bar">
+                            <T class="vh">{it.p.title}</T>
+                            <span class="pjc__title">{it.p.title}</span>
+                            <span class="pjc__date">{jdate(it.p.date)}</span>
+                            <span class="pjc__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6 9 12l6 6" /></svg></span>
+                          </span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </section>
               );
             })}
           </div>
-          {pager.length > 0 && (
-            <nav class="pager" aria-label="صفحه‌بندی">
-              <span aria-current="page">{fa(1)}</span>
-              {pager.map((l) => <a href={l}>{fa(+l.match(/page\/(\d+)\//)![1])}</a>)}
-            </nav>
-          )}
-          {authors.length > 0 && <div class="vh">{authors.map((a) => <a href={a} rel="author">{a}</a>)}</div>}
+          <div class="pjx-sentinel" id="pjMore" aria-hidden="true"></div>
+          <div class="vh">
+            {pager.map((l) => <a href={l}>{fa(+l.match(/page\/(\d+)\//)![1])}</a>)}
+            {authors.map((a) => <a href={a} rel="author">{a}</a>)}
+          </div>
         </div>
-        {lp.sb && <aside class="side"><Sidebar /></aside>}
+
+        {lp.sb && <aside class="side pjx-side"><Sidebar /></aside>}
       </div>
     </div>
   </section>
   <Cta />
+  <script type="application/json" id="pjData" set:html={json({ rest, months: monthJson })}></script>
 </Base>
 
-<style>
-  .pj { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
-  .pj--side { grid-template-columns: minmax(0, 1fr) 260px; }
-  .pj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
-  .pj-month { display: flex; flex-direction: column; justify-content: end; gap: 4px; padding: 20px; border-radius: var(--radius); background: var(--ink); color: #fff; min-height: 210px; }
-  .pj-month :global(h3), .pj-month :global(h2), .pj-month :global(h4) { font-size: 22px; font-weight: 900; }
-  .pj-month span { font-size: 13px; opacity: 0.7; }
-  .pj-grid .card__title { font-size: 14.5px; }
-  .pager { display: flex; justify-content: center; gap: 6px; margin-top: 30px; }
-  .pager a, .pager span { display: grid; place-items: center; min-width: 42px; height: 42px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
-  .pager span { background: var(--ink); color: #fff; box-shadow: none; }
-  @media (max-width: 1000px) { .pj--side { grid-template-columns: 1fr; } }
-  @media (max-width: 760px) { .pj-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .pj-month { min-height: 0; grid-column: 1 / -1; padding: 14px 18px; flex-direction: row; justify-content: space-between; align-items: center; } }
+<script>
+  type Item = { t: string; u: string; d: string; m: string; n: number; i: string[]; a: string };
+  const data = JSON.parse(document.getElementById('pjData')!.textContent || '{}') as { rest: Item[]; months: Record<string, { l: string; n: number }> };
+  const list = document.getElementById('pjList')!;
+  const tl = document.getElementById('pjTl')!;
+  const fill = tl.querySelector('.tl__fill') as HTMLElement;
+  const dots = [...tl.querySelectorAll('.tl__m')] as HTMLButtonElement[];
+  const fa = (v: string | number) => String(v).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const BATCH = 9;
+  let next = 0;
+
+  // ---------- adding projects as the visitor scrolls ----------
+  function section(key: string) {
+    let s = list.querySelector(`.pjm[data-m="${key}"]`) as HTMLElement | null;
+    if (s) return s;
+    const m = data.months[key] || { l: key, n: 0 };
+    const i = m.l.lastIndexOf(' ');
+    s = document.createElement('section');
+    s.className = 'pjm';
+    s.dataset.m = key;
+    s.id = 'm-' + key;
+    s.innerHTML = `<header class="pjm__head is-new"><h3 class="pjm__t">${esc(m.l.slice(0, i))} <span>${esc(m.l.slice(i + 1))}</span></h3><span class="pjm__n">${fa(m.n)} پروژه</span></header><div class="pjm__grid"></div>`;
+    list.appendChild(s);
+    spy.observe(s);
+    return s;
+  }
+  function card(p: Item, first: boolean) {
+    const a = document.createElement('a');
+    a.className = 'pjc is-new' + (first ? ((data.months[p.m]?.n || 0) > 1 ? ' pjc--wide' : ' pjc--full') : '');
+    a.href = p.u;
+    const thumbs = p.i.slice(1).map((src) => `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">`).join('');
+    a.innerHTML = `<span class="pjc__media"><img class="pjc__img" src="${esc(p.i[0] || '')}" alt="${esc(p.a)}" loading="lazy" decoding="async"><span class="pjc__count">${fa(p.n)} تصویر</span>${thumbs ? `<span class="pjc__thumbs" aria-hidden="true">${thumbs}</span>` : ''}</span>`
+      + `<span class="pjc__bar"><h3 class="vh">${esc(p.t)}</h3><span class="pjc__title">${esc(p.t)}</span><span class="pjc__date">${esc(p.d)}</span><span class="pjc__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6 9 12l6 6"/></svg></span></span>`;
+    return a;
+  }
+  const sentinel = document.getElementById('pjMore')!;
+  function more(n = BATCH) {
+    for (let k = 0; k < n && next < data.rest.length; k++) {
+      const p = data.rest[next++];
+      const grid = section(p.m).querySelector('.pjm__grid')!;
+      grid.appendChild(card(p, grid.children.length === 0));
+    }
+    if (next >= data.rest.length) { loader.disconnect(); sentinel.remove(); }
+  }
+  const loader = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) more(); }, { rootMargin: '0px 0px 1200px 0px' });
+
+  // ---------- timeline: follows the scroll, click jumps to a month ----------
+  let active = '';
+  const track = tl.querySelector('.tl__track') as HTMLElement;
+  const strip = () => getComputedStyle(track).display === 'flex'; // phone: horizontal strip of months
+  function setActive(key: string) {
+    if (!key || key === active) return;
+    active = key;
+    let on: HTMLButtonElement | null = null;
+    for (const b of dots) {
+      const is = b.dataset.m === key;
+      b.classList.toggle('is-on', is);
+      if (is) { on = b; b.setAttribute('aria-current', 'true'); } else b.removeAttribute('aria-current');
+    }
+    if (!on) return;
+    if (strip()) {
+      tl.scrollLeft = on.offsetLeft - tl.clientWidth / 2 + on.offsetWidth / 2;
+    } else {
+      fill.style.height = Math.max(0, on.offsetTop + on.offsetHeight / 2 - fill.offsetTop) + 'px';
+      // instant: a smooth scroll here would cancel the page's own smooth scroll in Chromium
+      if (tl.scrollHeight > tl.clientHeight) tl.scrollTop = on.offsetTop - tl.clientHeight / 2;
+    }
+  }
+  const visible = new Set<HTMLElement>();
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) visible.add(e.target as HTMLElement);
+      else visible.delete(e.target as HTMLElement);
+    }
+    const first = [...visible].sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
+    if (first) setActive(first.dataset.m || '');
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  list.querySelectorAll('.pjm').forEach((s) => spy.observe(s));
+  const firstKey = (list.querySelector('.pjm') as HTMLElement | null)?.dataset.m;
+  if (firstKey) setActive(firstKey);
+  loader.observe(sentinel);
+
+  for (const b of dots) {
+    b.addEventListener('click', () => {
+      const key = b.dataset.m!;
+      // add projects until that month is on the page (and a few of its cards), then glide there
+      while (!list.querySelector(`.pjm[data-m="${key}"]`) && next < data.rest.length) more();
+      if (next < data.rest.length) more(3);
+      const s = list.querySelector(`.pjm[data-m="${key}"]`) as HTMLElement | null;
+      if (!s) return;
+      const y = s.getBoundingClientRect().top + scrollY - (strip() ? 140 : 110);
+      // near: glide there; far: jump straight there (a long smooth scroll is slow and easily cut short)
+      const far = Math.abs(y - scrollY) > innerHeight * 2 || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top: y, behavior: far ? ('instant' as ScrollBehavior) : 'smooth' });
+      const head = s.querySelector('.pjm__head') as HTMLElement;
+      head.classList.remove('is-hit'); void head.offsetWidth; head.classList.add('is-hit');
+      setActive(key);
+    });
+  }
+</script>
+
+<style is:global>
+  .pjx-layout { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 34px; align-items: start; }
+  .pjx-layout--side { grid-template-columns: 104px minmax(0, 1fr) 250px; }
+  .pjx-side { position: sticky; top: 104px; }
+
+  /* ---------- timeline (right, narrow, vertical) ---------- */
+  .tl { position: sticky; top: 104px; max-height: calc(100vh - 128px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 8px 0 24px; }
+  .tl::-webkit-scrollbar { display: none; }
+  .tl__track { position: relative; display: grid; gap: 14px; }
+  .tl__rail, .tl__fill { position: absolute; inset-inline-start: 11px; top: 30px; width: 2px; border-radius: 2px; }
+  .tl__rail { bottom: 6px; background: var(--line); }
+  .tl__fill { height: 0; background: linear-gradient(var(--wood), #c79a6e); transition: height 0.6s var(--ease); }
+  .tl__year { position: relative; display: grid; gap: 2px; }
+  .tl__y { position: relative; z-index: 1; justify-self: start; padding: 2px 8px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+  .tl__m { position: relative; display: flex; align-items: center; gap: 8px; height: 17px; padding: 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; text-align: start; }
+  .tl__m i { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 24px; height: 17px; }
+  .tl__m i::before { content: ''; width: var(--s, 8px); height: var(--s, 8px); border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px #c9c2b6; transition: transform 0.35s var(--ease), background 0.3s ease, box-shadow 0.3s ease; }
+  .tl__m span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity 0.25s ease, transform 0.35s var(--ease); }
+  .tl__m:hover span, .tl__m:focus-visible span { opacity: 1; transform: none; }
+  .tl__m:hover i::before { box-shadow: inset 0 0 0 2px var(--wood); transform: scale(1.25); }
+  .tl__m.is-on { color: var(--ink); }
+  .tl__m.is-on i::before { background: var(--wood); box-shadow: 0 0 0 4px rgb(138 90 54 / 0.18); transform: scale(1.35); }
+  .tl__m.is-on span { opacity: 1; transform: none; font-weight: 700; }
+  .tl__m:focus-visible { outline: none; }
+  .tl__m:focus-visible i::before { box-shadow: 0 0 0 3px rgb(138 90 54 / 0.35); }
+
+  /* ---------- month ---------- */
+  .pjx-list { display: grid; gap: 54px; }
+  .pjm { scroll-margin-top: 110px; }
+  .pjm__head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .pjm__t { font-size: clamp(24px, 2.6vw, 34px); font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; }
+  .pjm__t span { margin-inline-start: 0.15em; font-weight: 300; color: var(--wood); }
+  .pjm__n { margin-inline-start: auto; padding: 4px 12px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 12.5px; color: var(--ink-2); }
+  .pjm__head.is-new { animation: pjc-in 0.8s var(--ease) both; }
+  .pjm__head.is-hit .pjm__t { animation: pjm-hit 1.2s var(--ease); }
+  @keyframes pjm-hit { 0% { color: var(--wood); transform: translateX(-8px); } 100% { color: inherit; transform: none; } }
+
+  /* ---------- project card ---------- */
+  .pjm__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(250px, 22vw, 320px); gap: 16px; }
+  .pjc { position: relative; display: block; border-radius: 26px; overflow: hidden; background: var(--sand); color: #fff; isolation: isolate; box-shadow: var(--shadow); transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease); }
+  .pjc--wide { grid-column: span 2; }
+  .pjc--full { grid-column: 1 / -1; }
+  .pjc:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .pjc.is-new { animation: pjc-in 0.8s var(--ease) both; }
+  @keyframes pjc-in { from { opacity: 0; transform: translateY(26px) scale(0.98); } }
+  .pjc__media { position: absolute; inset: 0; }
+  .pjc__img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+  .pjc:hover .pjc__img { transform: scale(1.06); }
+  .pjc__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(16 17 20 / 0.18) 0%, transparent 28%, transparent 48%, rgb(16 17 20 / 0.78) 100%); pointer-events: none; }
+  .pjc__count { position: absolute; z-index: 1; top: 14px; right: 14px; display: inline-flex; align-items: center; height: 28px; padding: 0 11px; border-radius: 999px; background: rgb(255 255 255 / 0.88); color: var(--ink); font-size: 12px; font-weight: 600; }
+  .pjc__thumbs { position: absolute; z-index: 1; left: 14px; bottom: 74px; display: flex; gap: 6px; opacity: 0; transform: translateY(10px); transition: opacity 0.4s ease, transform 0.5s var(--ease); }
+  .pjc__thumbs img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85), 0 8px 18px rgb(0 0 0 / 0.25); background: var(--sand); }
+  .pjc:hover .pjc__thumbs, .pjc:focus-visible .pjc__thumbs { opacity: 1; transform: none; }
+  .pjc__bar { position: absolute; z-index: 1; inset: auto 0 0; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; padding: 16px 18px 18px; }
+  .pjc__title { grid-column: 1; font-size: 16px; font-weight: 800; line-height: 1.5; text-shadow: 0 1px 12px rgb(0 0 0 / 0.25); }
+  .pjc__date { grid-column: 1; font-size: 12.5px; color: rgb(255 255 255 / 0.75); }
+  .pjc__go { grid-column: 2; grid-row: 1 / span 3; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--ink); transition: transform 0.5s var(--ease), background 0.3s ease, color 0.3s ease; }
+  .pjc__go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pjc:hover .pjc__go { transform: translateX(-4px); background: var(--wood); color: #fff; }
+  .pjc--wide .pjc__title, .pjc--full .pjc__title { font-size: 19px; }
+  .pjc:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
+  .pjx-sentinel { height: 1px; }
+
+  @media (max-width: 1180px) { .pjx-layout--side { grid-template-columns: 104px minmax(0, 1fr); } .pjx-side { display: none; } }
+  @media (max-width: 1000px) { .pjm__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* phone / tablet: the timeline becomes a sticky strip of months under the header */
+  @media (max-width: 860px) {
+    .pjx-layout, .pjx-layout--side { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .tl { top: 72px; z-index: 5; max-height: none; overflow-x: auto; overflow-y: hidden; margin-inline: -20px; padding: 10px 20px; background: rgb(243 241 237 / 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .tl__track { display: flex; gap: 6px; width: max-content; }
+    .tl__rail, .tl__fill { display: none; }
+    .tl__year { display: flex; align-items: center; gap: 4px; }
+    .tl__y { padding: 0 6px 0 2px; background: none; color: var(--wood); font-size: 13px; font-weight: 800; }
+    .tl__year + .tl__year { padding-inline-start: 8px; border-inline-start: 1px solid var(--line); }
+    .tl__m { height: 32px; padding: 0 12px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+    .tl__m i { display: none; }
+    .tl__m span { opacity: 1; transform: none; font-size: 12.5px; }
+    .tl__m.is-on { background: var(--ink); color: #fff; box-shadow: none; }
+    .pjm { scroll-margin-top: 130px; }
+    .pjm__grid { grid-auto-rows: 230px; gap: 10px; }
+    .pjc { border-radius: 20px; }
+    .pjc__bar { padding: 12px 14px 14px; }
+    .pjc__title { font-size: 14px; }
+    .pjc__go { width: 32px; height: 32px; }
+    .pjc__thumbs { display: none; }
+  }
+  @media (max-width: 520px) { .pjc--wide { grid-column: 1 / -1; } }
+  @media (prefers-reduced-motion: reduce) { .pjc, .pjc__img, .tl__fill, .pjc.is-new, .pjm__head.is-new { transition: none; animation: none; } }
 </style>

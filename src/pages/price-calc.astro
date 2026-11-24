@@ -1,8 +1,8 @@
 ---
 // Price calculator. Fields, options and show/hide rules copied from the live Forminator form 41951.
-// The live price formula runs on auxwood.com's server, so this local copy shows the layout only.
+// The live price formula is in src/scripts/price-calc.ts; "save picture" and the price request form go to the Bale bot.
 import Base from '../layouts/Base.astro';
-import { pageByPath } from '../lib/site';
+import { pageByPath, CONTACT } from '../lib/site';
 const page = pageByPath('/price-calc/')!;
 const U = '/wp-content/uploads/2025/10/';
 const groups = [
@@ -88,7 +88,10 @@ const numbers = [
           <div class="pc-result" id="pcResult" hidden>
             <p>مبلغ <span class="approx">حدودی</span> کابینت/کمد شما <b>—</b> تومان می باشد</p>
           </div>
-          <p class="pc-note">قیمت محاسبه شده‌ی کابینت بدون احتساب مبلغ صفحه‌ی کابینت می‌باشد.</p>
+          <div class="pc-note">
+            <p>قیمت محاسبه شده‌ی کابینت بدون احتساب مبلغ صفحه‌ی کابینت می‌باشد.</p>
+            <p class="pc-note__final">این مبلغ نهایی نیست، برای دریافت مبلغ نهایی <a href={CONTACT.phoneHref}>با ما تماس بگیرید</a> یا <button type="button" class="pc-note__link" id="pcQuote" aria-haspopup="dialog">فرم درخواست قیمت</button> را پر کنید.</p>
+          </div>
         </div>
       </aside>
     </div>
@@ -105,6 +108,22 @@ const numbers = [
       <div class="pc-dlg__actions">
         <button class="btn btn--wood" type="submit" id="saveGo">ذخیره تصویر</button>
         <button class="btn btn--ghost" type="button" id="saveCancel">انصراف</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="pc-dlg" id="quoteDlg" aria-labelledby="quoteTitle">
+    <form class="pc-dlg__box" id="quoteForm" novalidate>
+      <p class="pc-dlg__title" id="quoteTitle">فرم درخواست قیمت</p>
+      <p class="pc-dlg__text">برای دریافت مبلغ نهایی، نام و شماره موبایل خود را وارد کنید. انتخاب‌های شما و مبلغ حدودی همراه درخواست فرستاده می‌شود.</p>
+      <label class="pc-dlg__field pc-dlg__field--text"><span>نام و نام خانوادگی</span><input type="text" name="name" autocomplete="name" maxlength="60" required /></label>
+      <label class="pc-dlg__field"><span>شماره موبایل</span><input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" dir="ltr" placeholder="09xx xxx xxxx" required /></label>
+      <label class="pc-dlg__field pc-dlg__field--text"><span>توضیحات (اختیاری)</span><textarea name="note" rows="3" maxlength="300"></textarea></label>
+      <input class="vh" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <p class="pc-dlg__err" id="quoteErr" role="alert" hidden></p>
+      <div class="pc-dlg__actions">
+        <button class="btn btn--wood" type="submit" id="quoteGo">ارسال درخواست</button>
+        <button class="btn btn--ghost" type="button" id="quoteCancel">انصراف</button>
       </div>
     </form>
   </dialog>
@@ -185,6 +204,18 @@ const numbers = [
   .pc-picked :global(dd) { margin: 0; font-weight: 700; }
   .pc-result { padding: 16px; border-radius: 18px; background: var(--ink); color: #fff; text-align: center; line-height: 2; }
   .pc-result b { font-size: 20px; margin: 0 4px; }
-  .pc-note { font-size: 12.5px; color: var(--muted); text-align: center; }
+  .pc-note { display: grid; gap: 6px; justify-items: center; font-size: 12.5px; color: var(--muted); text-align: center; line-height: 1.9; }
+  .pc-note__final { padding: 10px 14px; border-radius: 14px; background: rgb(166 124 82 / 0.1); color: var(--ink-2); font-size: 13px; }
+  .pc-note__final a, .pc-note__link { color: var(--wood); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .pc-note__link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  .pc-dlg__field { display: grid; gap: 6px; font-size: 13.5px; color: var(--ink-2); }
+  .pc-dlg__field textarea { width: 100%; padding: 12px 16px; border: 0; border-radius: 16px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); font: inherit; font-size: 15px; outline: none; resize: vertical; }
+  .pc-dlg__field--text input { font-size: 15px; letter-spacing: 0; text-align: right; direction: rtl; }
+  .pc-dlg__field textarea:focus { box-shadow: inset 0 0 0 1.5px var(--wood); }
+  .pc-dlg__field.is-bad input, .pc-dlg__field.is-bad textarea { box-shadow: inset 0 0 0 1.5px #c0392b; }
+  .pc-dlg__box.is-sent > :not(.pc-dlg__done) { display: none; }
+  /* built by the script after sending */
+  .pc-dlg :global(.pc-dlg__done) { display: grid; gap: 6px; padding: 26px 10px; text-align: center; font-size: 14.5px; color: var(--ink-2); }
+  .pc-dlg :global(.pc-dlg__done b) { font-size: 18px; color: var(--wood); }
   @media (max-width: 900px) { .pc-grid { grid-template-columns: 1fr; } .pc-sum { position: static; order: -1; } .pc-3d { height: 52vh; } .nums { grid-template-columns: 1fr; } .island + .num { max-width: none; } }
 </style>

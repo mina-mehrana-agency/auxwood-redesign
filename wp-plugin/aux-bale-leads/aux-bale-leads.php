@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: AUX Bale Leads
- * Description: شماره تماس و تصویر طرحی که مشتری در «محاسبه قیمت» ذخیره می‌کند، و فرم شکایت از مجریان را به بازوی بله می‌فرستد و در پیشخوان نگه می‌دارد.
- * Version: 1.1.0
+ * Description: شماره تماس و تصویر طرحی که مشتری در «محاسبه قیمت» ذخیره می‌کند، فرم درخواست قیمت و فرم شکایت از مجریان را به بازوی بله می‌فرستد و در پیشخوان نگه می‌دارد.
+ * Version: 1.2.0
  * Author: Mehrana
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -167,7 +167,8 @@ add_filter('manage_aux_lead_posts_columns', function ($cols) {
 add_action('manage_aux_lead_posts_custom_column', function ($col, $id) {
 	if ($col === 'auxbl_kind') {
 		$designer = get_post_meta($id, '_auxbl_designer', true);
-		echo get_post_meta($id, '_auxbl_kind', true) === 'complaint' ? esc_html('شکایت از مجری: ' . $designer) : 'محاسبه قیمت';
+		$kind = get_post_meta($id, '_auxbl_kind', true);
+		echo $kind === 'complaint' ? esc_html('شکایت از مجری: ' . $designer) : ($kind === 'quote' ? 'فرم درخواست قیمت' : 'ذخیره تصویر طرح');
 	}
 	if ($col === 'auxbl_image') {
 		$url = get_post_meta($id, '_auxbl_image', true);
@@ -343,6 +344,13 @@ function auxbl_lead(WP_REST_Request $req) {
 	if (!$phone) {
 		return new WP_Error('auxbl_phone', 'شماره موبایل معتبر نیست', array('status' => 400));
 	}
+	// kind 'quote' = the price request form («فرم درخواست قیمت»): name (letters only) and an optional note too
+	$kind = ($p['kind'] ?? '') === 'quote' ? 'quote' : 'save';
+	$name = $kind === 'quote' ? mb_substr(sanitize_text_field($p['name'] ?? ''), 0, 60) : '';
+	$note = $kind === 'quote' ? mb_substr(sanitize_text_field($p['note'] ?? ''), 0, 300) : '';
+	if ($kind === 'quote' && (!preg_match('/^[\p{L}\p{M}\x{200C} ]+$/u', $name) || preg_match_all('/\p{L}/u', $name) < 3)) {
+		return new WP_REST_Response(array('ok' => false, 'message' => 'نام معتبر نیست', 'fields' => array('name')), 400);
+	}
 
 	// at most 6 leads per IP every 10 minutes
 	$ip  = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
@@ -391,7 +399,8 @@ function auxbl_lead(WP_REST_Request $req) {
 	}
 
 	$when    = wp_date('Y/m/d H:i');
-	$caption = "📩 درخواست جدید از محاسبه قیمت\n📞 " . $phone . "\n" . $price_line . "\n\n" . implode("\n", $lines) . "\n\n🕒 " . $when . ($page ? "\n" . $page : '');
+	$head    = ($kind === 'quote' ? '📋 فرم درخواست قیمت' : '📩 درخواست جدید از محاسبه قیمت') . ($name !== '' ? "\n👤 " . $name : '');
+	$caption = $head . "\n📞 " . $phone . "\n" . $price_line . ($note !== '' ? "\n📝 " . $note : '') . "\n\n" . implode("\n", $lines) . "\n\n🕒 " . $when . ($page ? "\n" . $page : '');
 	if (mb_strlen($caption) > 1000) {
 		$caption = mb_substr($caption, 0, 999) . '…';
 	}
@@ -400,10 +409,11 @@ function auxbl_lead(WP_REST_Request $req) {
 		'post_type'    => 'aux_lead',
 		'post_status'  => 'private',
 		'post_title'   => $phone,
-		'post_content' => $price_line . "\n" . implode("\n", $lines) . ($page ? "\n" . $page : ''),
+		'post_content' => ($name !== '' ? $name . "\n" : '') . $price_line . ($note !== '' ? "\n" . $note : '') . "\n" . implode("\n", $lines) . ($page ? "\n" . $page : ''),
 	));
 	if ($post_id && !is_wp_error($post_id)) {
 		update_post_meta($post_id, '_auxbl_phone', $phone);
+		update_post_meta($post_id, '_auxbl_kind', $kind);
 		if ($url) {
 			update_post_meta($post_id, '_auxbl_image', esc_url_raw($url));
 		}

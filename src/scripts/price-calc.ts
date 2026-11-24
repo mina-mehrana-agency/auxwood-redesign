@@ -267,3 +267,80 @@ form.addEventListener('submit', async (e) => {
   go.textContent = 'ذخیره شد ✓';
   setTimeout(() => dlg.close(), 900);
 });
+
+// ---------- price request form («فرم درخواست قیمت»): name + mobile (+ note) with the choices, price and picture ----------
+const qDlg = document.getElementById('quoteDlg') as HTMLDialogElement;
+const qForm = document.getElementById('quoteForm') as HTMLFormElement;
+const qErr = document.getElementById('quoteErr')!;
+const qGo = document.getElementById('quoteGo') as HTMLButtonElement;
+const qName = qForm.elements.namedItem('name') as HTMLInputElement;
+const qPhone = qForm.elements.namedItem('phone') as HTMLInputElement;
+const qNote = qForm.elements.namedItem('note') as HTMLTextAreaElement;
+const qDone = document.createElement('div');
+qDone.className = 'pc-dlg__done';
+qDone.setAttribute('role', 'status');
+qDone.innerHTML = '<b>درخواست شما ثبت شد ✓</b>';
+// a name: letters (Persian or Latin), spaces and the half-space only, at least 3 letters
+const nameOk = (v: string) => /^[\p{L}\p{M}‌ ]+$/u.test(v) && (v.match(/\p{L}/gu) || []).length >= 3;
+const qBad = (el: HTMLElement | null, msg: string) => {
+  qErr.textContent = msg; qErr.hidden = !msg;
+  qForm.querySelectorAll('.is-bad').forEach((x) => x.classList.remove('is-bad'));
+  if (msg && el) { el.closest('label')?.classList.add('is-bad'); el.focus(); }
+};
+qName.addEventListener('input', () => {
+  const v = qName.value.replace(/[0-9۰-۹٠-٩]/g, '');
+  if (v !== qName.value) { qName.value = v; qBad(qName, 'در نام عدد نمی‌شود نوشت'); } else if (!qErr.hidden) qBad(null, '');
+});
+qPhone.addEventListener('beforeinput', (e) => {
+  const data = (e as InputEvent).data;
+  if (data && /[^\d۰-۹٠-٩+\s()-]/.test(data)) e.preventDefault(); // letters are never typed in
+});
+qPhone.addEventListener('input', () => {
+  const d = mobileDigits(qPhone.value);
+  if (qPhone.value !== d) qPhone.value = d;
+  qPhone.classList.toggle('is-ok', isMobile(d));
+  if (!qErr.hidden) qBad(null, '');
+});
+document.getElementById('pcQuote')!.addEventListener('click', () => {
+  if (qForm.classList.contains('is-sent')) { qForm.classList.remove('is-sent'); qDone.remove(); qNote.value = ''; }
+  qBad(null, ''); qGo.disabled = false; qGo.textContent = 'ارسال درخواست';
+  qDlg.showModal();
+  setTimeout(() => qName.focus(), 60);
+});
+document.getElementById('quoteCancel')!.addEventListener('click', () => qDlg.close());
+qDlg.addEventListener('click', (e) => { if (e.target === qDlg) qDlg.close(); });
+qForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = qName.value.trim().replace(/\s+/g, ' ');
+  const phone = mobileDigits(qPhone.value);
+  if (!name) return qBad(qName, 'نام و نام خانوادگی را بنویسید');
+  if (!nameOk(name)) return qBad(qName, 'نام را فقط با حروف بنویسید (بدون عدد و علامت)');
+  if (!isMobile(phone)) return qBad(qPhone, 'شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود');
+  qBad(null, '');
+  qGo.disabled = true; qGo.textContent = 'در حال ارسال…';
+  const picked = items();
+  let ok = false, status = 0;
+  try {
+    const r = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        kind: 'quote', name, phone, note: qNote.value.trim(), items: picked, page: location.href,
+        website: (qForm.elements.namedItem('website') as HTMLInputElement).value,
+        price: priced && priced.key === choicesKey() ? priced.text : '', // '' = not calculated for these choices
+        image: kitchen && picked.length ? compose() : '', // the 3D picture once something is chosen
+      }),
+    });
+    status = r.status;
+    const j = await r.json().catch(() => ({}));
+    ok = r.ok && j.ok !== false;
+  } catch { /* shown below */ }
+  if (!ok) {
+    qBad(null, status === 429 ? 'تعداد درخواست‌ها زیاد بود، چند دقیقه بعد دوباره امتحان کنید' : 'ارسال نشد، لطفاً دوباره امتحان کنید یا با ما تماس بگیرید');
+    qGo.disabled = false; qGo.textContent = 'ارسال درخواست';
+    return;
+  }
+  qForm.classList.add('is-sent');
+  qForm.prepend(qDone);
+  setTimeout(() => qDlg.close(), 2200);
+});
