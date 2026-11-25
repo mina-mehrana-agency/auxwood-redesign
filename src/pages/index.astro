@@ -400,14 +400,19 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   /* a lane in the middle of the four cards, where the travelling door passes (large screens) */
   .feat__lane { display: none; }
   @media (min-width: 1000px) {
-    .feat .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(250px, 19vw) repeat(2, minmax(0, 1fr)); }
+    .feat .grid--4 { grid-template-columns: minmax(0, 1fr) minmax(230px, 17vw) minmax(0, 1fr); row-gap: 20px; }
+    .feat .grid--4 > :nth-child(1) { grid-area: 1 / 1; }
+    .feat .grid--4 > :nth-child(2) { grid-area: 2 / 1; }
+    .feat .grid--4 > :nth-child(3) { grid-area: 1 / 2 / 3 / 3; }
+    .feat .grid--4 > :nth-child(4) { grid-area: 1 / 3; }
+    .feat .grid--4 > :nth-child(5) { grid-area: 2 / 3; }
     .feat__lane { display: block; position: relative; }
     .feat__lane::before { content: ''; position: absolute; left: 50%; top: -60px; bottom: -60px; border-left: 1.5px dashed rgb(84 114 49 / 0.35); }
   }
   /* Cards (after reactbits' Magic Bento + Chroma Grid): the category's photo in black and white; under the
      cursor it turns to colour in a soft circle, the card's edge lights up green where the cursor is, the
      card tilts in depth and a click sends a wave through it */
-  .feat__card { --mx: 50%; --my: 50%; --pmx: 50%; --pmy: 50%; position: relative; display: flex; flex-direction: column; gap: 8px; padding: 10px 10px 20px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); transform-style: preserve-3d; min-height: 250px; transition: --spot 0.55s var(--ease), box-shadow 0.4s ease; }
+  .feat__card { --mx: 50%; --my: 50%; --pmx: 50%; --pmy: 50%; --ph: 176px; position: relative; display: grid; grid-template-columns: var(--ph) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 22px; row-gap: 6px; padding: 10px 10px 10px 14px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); transform-style: preserve-3d; min-height: 196px; transition: --spot 0.55s var(--ease), box-shadow 0.4s ease; }
   .feat__card:hover { --spot: 125px; box-shadow: var(--shadow-lg); }
   .feat__card::before { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0; transition: opacity 0.4s ease;
     background: radial-gradient(240px circle at var(--mx) var(--my), #547231, rgb(111 148 64 / 0.6) 40%, transparent 75%);
@@ -418,30 +423,31 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .feat__card:hover .feat__fx::before { opacity: 1; }
   .feat__fx :global(.feat__ripple) { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: rgb(195 223 164 / 0.55); transform: scale(0); animation: feat-wave 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
   @keyframes feat-wave { to { transform: scale(26); opacity: 0; } }
-  .feat__media { position: relative; display: block; height: 156px; margin-bottom: 14px; border-radius: calc(var(--radius) - 8px); overflow: hidden; background: var(--sand); }
+  .feat__media { position: relative; display: block; grid-row: 1 / -1; height: 100%; min-height: var(--ph); border-radius: calc(var(--radius) - 8px); overflow: hidden; background: var(--sand); }
   .feat__ph { position: absolute; inset: -4%; background: var(--img) center / cover no-repeat; transition: transform 0.9s var(--ease); }
   .feat__ph--g { filter: grayscale(1) contrast(1.06) brightness(1.03); }
   .feat__ph--c { -webkit-mask-image: radial-gradient(circle var(--spot) at var(--pmx) var(--pmy), #000 40%, transparent 100%); mask-image: radial-gradient(circle var(--spot) at var(--pmx) var(--pmy), #000 40%, transparent 100%); }
   .feat__card:hover .feat__ph { transform: scale(1.07); }
-  .feat__icon { position: absolute; z-index: 1; top: 120px; right: 22px; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 18px; color: var(--wood);
+  .feat__icon { position: absolute; z-index: 1; top: 20px; right: calc(10px + var(--ph) - 27px); display: grid; place-items: center; width: 54px; height: 54px; border-radius: 18px; color: var(--wood);
     background: rgb(255 255 255 / 0.62); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 12px 28px -12px rgb(30 40 20 / 0.45); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5); transition: transform 0.6s var(--ease), background 0.3s ease, color 0.3s ease; }
   .feat__card:hover .feat__icon { background: #c3dfa4; color: var(--ink); }
   .feat__icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .feat__t { position: relative; padding: 0 12px; margin-top: 6px; font-size: 18px; font-weight: 700; transition: transform 0.6s var(--ease); }
-  .feat__d { position: relative; padding: 0 12px; font-size: 14px; color: var(--ink-2); line-height: 2; text-align: justify; }
-  .feat__go { position: relative; margin: auto 12px 0 0; align-self: end; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); transition: background 0.3s ease, color 0.3s ease, transform 0.4s var(--ease); }
+  .feat__t { position: relative; grid-column: 2; padding: 16px 0 0 0; margin-right: 30px; font-size: 18px; font-weight: 700; transition: transform 0.6s var(--ease); }
+  .feat__d { position: relative; grid-column: 2; padding: 0; font-size: 14px; color: var(--ink-2); line-height: 2; text-align: justify; }
+  .feat__go { position: relative; grid-column: 2; margin: 2px 0 6px; justify-self: end; align-self: end; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); transition: background 0.3s ease, color 0.3s ease, transform 0.4s var(--ease); }
   .feat__go :global(svg) { width: 14px; height: 14px; }
   .feat__card:hover .feat__go { background: var(--ink); color: #fff; transform: translateX(-4px); }
   /* touch screens: no cursor, so the photos are in colour */
   @media (hover: none) { .feat__ph--c { -webkit-mask-image: none; mask-image: none; } }
+  @media (max-width: 860px) { .feat .grid--4 { grid-template-columns: 1fr; } }
   @media (max-width: 620px) {
     .feat .grid--4 { grid-template-columns: 1fr; gap: 12px; }
-    .feat__card { min-height: 0; display: grid; grid-template-columns: 104px 1fr; column-gap: 14px; row-gap: 4px; padding: 10px; align-items: start; }
-    .feat__media { grid-row: span 2; height: 104px; margin: 0; }
-    .feat__icon { top: 64px; right: 64px; width: 44px; height: 44px; border-radius: 14px; }
+    .feat__card { --ph: 104px; min-height: 0; column-gap: 14px; row-gap: 4px; padding: 10px; }
+    .feat__media { min-height: 104px; }
+    .feat__icon { top: auto; bottom: 16px; right: calc(10px + var(--ph) - 50px); width: 42px; height: 42px; border-radius: 14px; }
     .feat__icon svg { width: 22px; height: 22px; }
-    .feat__t { padding: 6px 4px 0; margin: 0; }
-    .feat__d { padding: 0 4px 4px; }
+    .feat__t { padding: 6px 0 0; margin: 0; }
+    .feat__d { padding: 0 0 4px; }
     .feat__go { display: none; }
   }
 

@@ -166,7 +166,13 @@ input.addEventListener('keydown', (e) => {
     items.forEach((a, i) => a.classList.toggle('is-active', i === active));
     items[active]?.scrollIntoView({ block: 'nearest' });
   }
-  if (e.key === 'Enter' && items[Math.max(0, active)]) location.href = items[Math.max(0, active)].href;
+  // Enter: an item picked with the arrow keys opens; otherwise the whole list on the results page (/blog/?s=…)
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (active >= 0 && items[active]) location.href = items[active].href;
+    else if (q) location.href = `/blog/?s=${encodeURIComponent(q)}`;
+  }
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { setPanel(null); closeSearch(); sheet.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); }
