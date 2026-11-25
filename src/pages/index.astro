@@ -17,7 +17,7 @@ const walkSteps: [string, number][] = [
   ['کمد دیواری', 0.941],
 ];
 const features = [
-  { t: 'محصولات منبت', d: 'آکس چوب، تولید کننده متنوع ترین محصولات منبت همانند گل و سرستون چوبی، پایه مبل، پایه جزیره و...', href: '/products/monabat/', icon: 'mandala', img: '2022/07/head-of-the-pillar.jpg' },
+  { t: 'محصولات منبت', d: 'آکس چوب، تولید کننده متنوع ترین محصولات منبت همانند گل و سرستون چوبی، پایه مبل، پایه جزیره و...', href: '/products/monabat/', icon: 'mandala', img: '/home/feat-monabat.webp' }, // the live corbel photo on the PVC photo's charcoal (Mina)
   { t: 'رنگ طبیعی', d: 'تولید کننده و سازنده بهترین محصولات کابینت کلاسیک با رنگ طبیعی', href: '/classic-kitchen-cabinet/', icon: 'palette', img: '2026/07/classic-wood.webp' },
   { t: 'روکش طبیعی', d: 'تولید کننده بهترین کابینت های کلاسیک آشپزخانه با روکش طبیعی و طراحی های زیبا', href: '/wood-veneer-kitchen-cabinet/', icon: 'layers', img: '2026/07/Coffee.webp' },
   { t: 'درب با روکش PVC', d: 'تولید کننده و سازنده درب های کابینت با روکش PVC (ممبران) در رنگ های متنوع و باکیفیت', href: '/products/memberan-classic/', icon: 'door', img: '2022/07/Artboard-1.jpg' },
@@ -116,7 +116,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
         {features.map((f, i) => (
           <>
           {i === 2 && <div class="feat__lane" aria-hidden="true"></div>}
-          <a class="feat__card rv" href={f.href} style={`--d:${i * 0.06}s;--img:url('${U + f.img}')`} data-tilt="8">
+          <a class="feat__card rv" href={f.href} style={`--d:${i * 0.06}s;--img:url('${f.img.startsWith('/') ? f.img : U + f.img}')`} data-tilt="8">
             <span class="feat__fx" aria-hidden="true"></span>
             <span class="feat__media" data-depth="16" aria-hidden="true"><span class="feat__ph feat__ph--g"></span><span class="feat__ph feat__ph--c"></span></span>
             <span class="feat__icon" data-depth="34"><svg viewBox="0 0 48 48" aria-hidden="true"><Fragment set:html={icons[f.icon]} /></svg></span>
