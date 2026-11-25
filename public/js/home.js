@@ -108,3 +108,28 @@ if (track) {
   addEventListener('scroll', fromScroll, { passive: true });
   fromScroll();
 }
+
+// Feature cards (after reactbits' Magic Bento + Chroma Grid): the cursor lights the card's edge and turns its
+// photo to colour under it; a click sends a wave through the card.
+document.querySelectorAll('.feat__card').forEach((card) => {
+  const media = card.querySelector('.feat__media');
+  const fx = card.querySelector('.feat__fx');
+  if (!media || !fx) return;
+  card.addEventListener('pointermove', (e) => {
+    const r = card.getBoundingClientRect(), m = media.getBoundingClientRect();
+    card.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
+    card.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
+    card.style.setProperty('--pmx', `${(e.clientX - m.left).toFixed(1)}px`);
+    card.style.setProperty('--pmy', `${(e.clientY - m.top).toFixed(1)}px`);
+  });
+  if (reduce) return;
+  card.addEventListener('pointerdown', (e) => {
+    const r = fx.getBoundingClientRect();
+    const wave = document.createElement('span');
+    wave.className = 'feat__ripple';
+    wave.style.left = `${e.clientX - r.left}px`;
+    wave.style.top = `${e.clientY - r.top}px`;
+    fx.append(wave);
+    wave.addEventListener('animationend', () => wave.remove());
+  });
+});

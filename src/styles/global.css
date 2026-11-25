@@ -1,3 +1,6 @@
+/* animatable radius of the colour spot on the home feature cards */
+@property --spot { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
 /* AUX redesign — warm light material, Apple-style glass on functional UI only. */
 @font-face { font-family: 'IRANSans'; src: url('/fonts/iransans_Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
 @font-face { font-family: 'IRANSans'; src: url('/fonts/iransans.woff2') format('woff2'); font-weight: 400; font-display: swap; }
