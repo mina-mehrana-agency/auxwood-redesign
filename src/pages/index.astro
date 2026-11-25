@@ -2,6 +2,7 @@
 // Home. Every sentence below is copied from the live auxwood.com home page (or its About page for the figures).
 import Base from '../layouts/Base.astro';
 import Stories from '../components/Stories.astro';
+import DoorJourney from '../components/DoorJourney.astro';
 import { home, posts, jdate, fa } from '../lib/site';
 
 const U = '/wp-content/uploads/';
@@ -120,18 +121,23 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
 
   <!-- 1b · Stories: short clips in circles, Instagram-style -->
   <Stories />
+  <!-- the cabinet door that travels from the hero, through section 2, into section 3's kitchen photo -->
+  <DoorJourney />
 
   <!-- 2 · What AUX makes -->
   <section class="section feat">
     <div class="wrap">
       <div class="grid grid--4">
         {features.map((f, i) => (
+          <>
+          {i === 2 && <div class="feat__lane" aria-hidden="true"></div>}
           <a class="feat__card rv" href={f.href} style={`--d:${i * 0.06}s`} data-tilt="10">
             <span class="feat__icon" data-depth="26"><svg viewBox="0 0 48 48" aria-hidden="true"><Fragment set:html={icons[f.icon]} /></svg></span>
             <p class="feat__t" data-depth="14">{f.t}</p>
             <p class="feat__d">{f.d}</p>
             <span class="feat__go" set:html={arrow} />
           </a>
+          </>
         ))}
       </div>
     </div>
@@ -395,6 +401,13 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
 
   /* Features */
   .feat { padding-top: 24px; }
+  /* a lane in the middle of the four cards, where the travelling door passes (large screens) */
+  .feat__lane { display: none; }
+  @media (min-width: 1000px) {
+    .feat .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(190px, 15vw) repeat(2, minmax(0, 1fr)); }
+    .feat__lane { display: block; position: relative; }
+    .feat__lane::before { content: ''; position: absolute; left: 50%; top: -60px; bottom: -60px; border-left: 1.5px dashed rgb(84 114 49 / 0.35); }
+  }
   .feat__card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 24px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); transform-style: preserve-3d; min-height: 250px; }
   .feat__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: var(--wood-soft); color: var(--wood); margin-bottom: 8px; transition: transform 0.6s var(--ease); }
   .feat__icon svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
