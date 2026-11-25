@@ -1,242 +1,40 @@
 ---
 // The home page's travelling cabinet (Mina 2026-11-25, after a pizza-builder reel and dialedcoffee.com):
-// a large two-door upper cabinet, a real 3D box (carcass sides, top, bottom, doors) projected face by face,
-// sits in the hero in place of the photo stack as raw MDF, travels down the lane in the middle of
-// section 2 while a CNC line routes both door frames and a white finish sweeps over it, then lands in
-// section 3 on the kitchen photo's first two upper doors, matching their perspective, and melts into the photo.
-// Large screens travel; phones and reduced motion keep the finished cabinet in the hero.
-const door = '<i class="jc__raw"></i><i class="jc__route"><b></b></i><i class="jc__paint"><b></b></i><i class="jc__router"></i><i class="jc__spray"></i>';
+// a real 3D two-door cabinet (three.js, src/scripts/workshop3d.js) stands in the hero in a workshop's
+// warm light with a sawdust swarm following the pointer (src/scripts/swarm.js), travels down the lane of section 2 while the CNC routes its
+// doors and white lacquer sweeps over it, and lands on the kitchen photo's first two upper doors.
+// Large screens with motion only; elsewhere the hero shows the finished cabinet as a still picture.
 ---
 <div class="jc" id="doorJourney" aria-hidden="true">
-  <div class="jc__shadow"></div>
   <svg class="jc__slot" width="100%" height="100%"><polygon points="" /></svg>
-  <div class="jc__face jc__front" data-face="front">
-    <div class="jc__door jc__door--a"><Fragment set:html={door} /></div>
-    <div class="jc__door jc__door--b"><Fragment set:html={door} /></div>
-    <i class="jc__shade"></i>
-  </div>
-  <div class="jc__face jc__side" data-face="right"><i class="jc__coat"></i><i class="jc__shade"></i></div>
-  <div class="jc__face jc__side" data-face="left"><i class="jc__coat"></i><i class="jc__shade"></i></div>
-  <div class="jc__face jc__side jc__side--h" data-face="top"><i class="jc__coat"></i><i class="jc__shade"></i></div>
-  <div class="jc__face jc__side jc__side--h" data-face="bottom"><i class="jc__coat"></i><i class="jc__shade"></i></div>
+  <canvas class="jc__canvas"></canvas>
+  <canvas class="jc__canvas jc__dust"></canvas>
 </div>
 
 <style is:global>
-  .jc { position: fixed; inset: 0; z-index: 40; pointer-events: none; display: none; --cnc: 0; --paint: 0; }
+  .jc { position: fixed; inset: 0; z-index: 40; pointer-events: none; display: none; }
   .jc.is-on { display: block; }
-  .jc__face { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; overflow: hidden; }
-  .jc__face > i, .jc__door > i { position: absolute; inset: 0; }
-  .jc__shade { background: rgb(var(--tone, 0 0 0) / var(--sh, 0)); }
-  /* the front: 400 x 412 px, two doors with a hairline gap */
-  .jc__front { width: 400px; height: 412px; background: #2a241c; }
-  .jc__door { position: absolute; top: 0; bottom: 0; width: calc(50% - 2px); overflow: hidden; }
-  /* each door's cut edge reads as a thin darker line, so even the raw board looks like a door */
-  .jc__door::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px rgb(100 68 36 / calc(0.4 * (1 - var(--paint)))), inset 0 0 0 1px rgb(0 0 0 / calc(0.06 * var(--paint))); pointer-events: none; }
-  .jc__door--a { left: 0; }
-  .jc__door--b { right: 0; }
-  .jc__raw, .jc__route, .jc__side { background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      linear-gradient(160deg, #d9bb90, #caa778 55%, #bd9867); }
-  /* the routed shaker frame: a recessed panel with bevelled edges */
-  .jc__route b, .jc__paint b { position: absolute; left: 16%; right: 16%; top: 12%; bottom: 12%; border-radius: 2px; }
-  .jc__route b { background: rgb(120 82 44 / 0.16); box-shadow: inset 6px 6px 9px rgb(70 44 18 / 0.45), inset -3px -3px 5px rgb(255 236 205 / 0.35), 0 0 0 1px rgb(90 60 30 / 0.35); }
-  .jc__route { clip-path: inset(0 0 calc((1 - var(--cnc)) * 100%) 0); }
-  .jc__paint { background: linear-gradient(165deg, #f5f4f1, #ecebe7 60%, #e3e2dd); clip-path: inset(0 0 0 calc((1 - var(--paint)) * 100%)); }
-  .jc__paint b { background: linear-gradient(165deg, #f0efeb, #e7e6e1); box-shadow: inset 7px 5px 10px rgb(0 0 0 / 0.15), inset -3px -2px 4px rgb(255 255 255 / 0.9), 0 0 0 1px rgb(0 0 0 / 0.05); }
-  .jc__router { top: calc(var(--cnc) * 100% - 2px) !important; bottom: auto !important; height: 4px; background: linear-gradient(90deg, transparent, #fff4dc, #ffd27a, #fff4dc, transparent); box-shadow: 0 0 16px 5px rgb(255 200 110 / 0.7); opacity: var(--router, 0); }
-  .jc__spray { left: calc((1 - var(--paint)) * 100% - 20px) !important; right: auto !important; width: 40px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.9), transparent); filter: blur(5px); opacity: var(--sprayer, 0); }
-  /* carcass panels: MDF with its board edge at the front, then white */
-  .jc__side { width: 180px; height: 412px; }
-  .jc__side--h { width: 400px; height: 180px; }
-  .jc__coat { background: linear-gradient(90deg, #e9e8e4, #f2f1ee 40%, #e4e3df); opacity: var(--paint); }
-  .jc__shadow { position: absolute; left: 0; top: 0; width: 200px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgb(0 0 0 / 0.36), transparent); filter: blur(12px); transform-origin: 0 0; }
+  .jc__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .jc__slot { position: absolute; inset: 0; overflow: visible; }
   .jc__slot polygon { fill: #161617; stroke: rgb(255 255 255 / 0.2); stroke-width: 1; stroke-dasharray: 4 3; }
 </style>
 
 <script>
-  type P = [number, number];
-  type V = [number, number, number];
-  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-  const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const smooth = (t: number) => { t = clamp(t); return t * t * (3 - 2 * t); };
-  // projective transform of a w x h box onto the quad p0 (top-left), p1, p2, p3 (clockwise)
-  function homography(w: number, h: number, q: P[]) {
-    const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q;
-    const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
-    const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
-    let a, b, c, d, e, f, g, k;
-    if (Math.abs(dx3) < 1e-6 && Math.abs(dy3) < 1e-6) { a = x1 - x0; b = x2 - x1; c = x0; d = y1 - y0; e = y2 - y1; f = y0; g = 0; k = 0; }
-    else {
-      const den = dx1 * dy2 - dx2 * dy1;
-      g = (dx3 * dy2 - dx2 * dy3) / den; k = (dx1 * dy3 - dx3 * dy1) / den;
-      a = x1 - x0 + g * x1; b = x3 - x0 + k * x3; c = x0; d = y1 - y0 + g * y1; e = y3 - y0 + k * y3; f = y0;
-    }
-    a /= w; d /= w; g /= w; b /= h; e /= h; k /= h;
-    return `matrix3d(${a},${d},0,${g},${b},${e},0,${k},0,0,1,0,${c},${f},0,1)`;
-  }
-  const area = (q: P[]) => (q[1][0] - q[0][0]) * (q[2][1] - q[1][1]) - (q[1][1] - q[0][1]) * (q[2][0] - q[1][0]);
-
-  type Pose = { x: number; y: number; z: number; w: number; h: number; d: number; rx: number; ry: number; rz: number };
-  const mix = (A: Pose, B: Pose, t: number): Pose => {
-    const o = {} as Pose;
-    (Object.keys(A) as (keyof Pose)[]).forEach((k) => (o[k] = lerp(A[k], B[k], t)));
-    return o;
-  };
-  const PERSP = 1600;
-  const LIGHT: V = (() => { const v: V = [-0.45, -0.65, 0.62]; const n = Math.hypot(...v); return v.map((x) => x / n) as V; })();
-  // every face of the cabinet box, projected to the screen, with its depth and how much light it gets
-  function project(p: Pose) {
-    const [cx, sx] = [Math.cos(p.rx), Math.sin(p.rx)], [cy, sy] = [Math.cos(p.ry), Math.sin(p.ry)], [cz, sz] = [Math.cos(p.rz), Math.sin(p.rz)];
-    const rot = ([lx, ly, lz]: V): V => {
-      let x = lx * cz - ly * sz, y = lx * sz + ly * cz, z = lz;
-      const y2 = y * cx - z * sx; z = y * sx + z * cx; y = y2;
-      const x2 = x * cy + z * sy; z = -x * sy + z * cy; x = x2;
-      return [x, y, z];
-    };
-    const ox = innerWidth / 2, oy = innerHeight / 2;
-    const scr = (l: V) => { const [x, y, z] = rot(l); const X = p.x + x, Y = p.y + y, Z = p.z + z; const s = PERSP / (PERSP - Z); return { s: [ox + (X - ox) * s, oy + (Y - oy) * s] as P, z: Z }; };
-    const w = p.w / 2, h = p.h / 2, d = p.d;
-    // the front sits at z = 0, the carcass goes back to -d
-    const faces: Record<string, { c: V[]; n: V }> = {
-      front: { c: [[-w, -h, 0], [w, -h, 0], [w, h, 0], [-w, h, 0]], n: [0, 0, 1] },
-      right: { c: [[w, -h, 0], [w, -h, -d], [w, h, -d], [w, h, 0]], n: [1, 0, 0] },
-      left: { c: [[-w, -h, -d], [-w, -h, 0], [-w, h, 0], [-w, h, -d]], n: [-1, 0, 0] },
-      top: { c: [[-w, -h, -d], [w, -h, -d], [w, -h, 0], [-w, -h, 0]], n: [0, -1, 0] },
-      bottom: { c: [[-w, h, 0], [w, h, 0], [w, h, -d], [-w, h, -d]], n: [0, 1, 0] },
-    };
-    const out: Record<string, { q: P[]; z: number; lit: number }> = {};
-    for (const [k, f] of Object.entries(faces)) {
-      const ps = f.c.map(scr);
-      const n = rot(f.n);
-      out[k] = { q: ps.map((v) => v.s), z: ps.reduce((s, v) => s + v.z, 0) / 4, lit: n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2] };
-    }
-    return out;
-  }
-
-  const root = document.getElementById('doorJourney') as HTMLElement | null;
-  const wide = matchMedia('(min-width: 1000px)');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  const scene = document.getElementById('scene');
+  const root = document.getElementById('doorJourney');
+  const hero = document.querySelector('.hero') as HTMLElement | null;
+  const sceneEl = document.getElementById('scene');
   const lane = document.querySelector('.feat__lane') as HTMLElement | null;
   const photo = document.querySelector('.help__a') as HTMLImageElement | null;
-  if (root && scene && photo) {
-    const faces = Object.fromEntries([...root.querySelectorAll<HTMLElement>('[data-face]')].map((el) => [el.dataset.face!, el]));
-    const shadow = root.querySelector('.jc__shadow') as HTMLElement;
-    const poly = root.querySelector('.jc__slot polygon') as SVGPolygonElement;
-    const slotSvg = root.querySelector('.jc__slot') as SVGSVGElement;
-    // the photo's first two upper doors, in the photo's own pixels (610 x 567): TL, TR, BR, BL
-    const SLOT: P[] = [[54, 108], [187, 125], [187, 245], [54, 243]];
-    const pageRect = (el: Element) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY, w: r.width, h: r.height }; };
-    const photoQuad = (): P[] => {
-      const r = photo.getBoundingClientRect();
-      const nw = photo.naturalWidth || 610, nh = photo.naturalHeight || 567;
-      const s = Math.max(r.width / nw, r.height / nh);
-      const dx = (r.width - nw * s) / 2, dy = (r.height - nh * s) / 2;
-      return SLOT.map(([x, y]) => [r.left + dx + x * s, r.top + dy + y * s] as P);
-    };
-    let drop = 0, raf = 0, lean = [0, 0], leanTo = [0, 0];
-
-    const draw = (pose: Pose, land: number, fade: number, slotV: P[] | null) => {
-      const proj = project(pose);
-      const k = smooth(land) ** 1.6;
-      const front = slotV ? proj.front.q.map((p, i) => [lerp(p[0], slotV[i][0], k), lerp(p[1], slotV[i][1], k)] as P) : proj.front.q;
-      Object.entries(proj).sort((a, b) => a[1].z - b[1].z).forEach(([name, f], i) => {
-        const el = faces[name];
-        if (!el) return;
-        const q = name === 'front' ? front : f.q;
-        const vis = area(q) > 0.5 && (name === 'front' || f.lit > -0.98);
-        el.style.display = vis ? 'block' : 'none';
-        if (!vis) return;
-        el.style.transform = homography(el.offsetWidth || 400, el.offsetHeight || 412, q);
-        el.style.zIndex = String(i + 2);
-        el.style.opacity = String(name === 'front' ? fade : fade * (1 - k));
-        // light: faces turned to the light stay bright, the others darken
-        const sh = clamp(0.42 - f.lit * 0.5, 0, 0.55) * (name === 'front' ? 1 - k : 1);
-        el.style.setProperty('--sh', sh.toFixed(3));
+  const wide = matchMedia('(min-width: 1000px)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (root && hero && sceneEl && lane && photo && wide && !still) {
+    Promise.all([import('../scripts/workshop3d.js'), import('../scripts/swarm.js')]).then(([{ startWorkshop }, { startSwarm }]) => {
+      const ws = startWorkshop({
+        canvas: root.querySelector('.jc__canvas'), hero, scene: sceneEl, lane, photo, slot: root.querySelector('.jc__slot'),
+        onReady: () => { root.classList.add('is-on'); document.documentElement.classList.add('has-workshop'); },
       });
-      const xs = front.map((p) => p[0]), ys = front.map((p) => p[1]);
-      const bw = Math.max(...xs) - Math.min(...xs);
-      shadow.style.transform = `translate(${Math.min(...xs) - bw * 0.15}px, ${Math.max(...ys) + 10}px) scale(${(bw * 1.3) / 200}, ${Math.max(0.4, bw / 220)})`;
-      shadow.style.opacity = String(0.85 * (1 - k) * fade * (1 - drop));
-    };
-
-    const frame = () => {
-      raf = 0;
-      root.classList.add('is-on');
-      const vh = innerHeight, sy = scrollY;
-      const st = pageRect(scene);
-      const W = Math.min(st.w * 0.66, st.h * 0.74, 400);
-      lean = [lean[0] + (leanTo[0] - lean[0]) * 0.12, lean[1] + (leanTo[1] - lean[1]) * 0.12];
-      const A: Pose = { x: st.x + st.w / 2, y: st.y + st.h * 0.5, z: 0, w: W, h: W * 1.03, d: W * 0.45, rx: -0.36 + lean[1], ry: -0.6 + lean[0], rz: 0.03 };
-
-      // phones and reduced motion: the finished cabinet stays in the hero
-      if (!wide.matches || still.matches || !lane) {
-        root.style.setProperty('--cnc', '1'); root.style.setProperty('--paint', '1');
-        root.style.setProperty('--router', '0'); root.style.setProperty('--sprayer', '0');
-        slotSvg.style.opacity = '0';
-        draw({ ...A, y: A.y - sy }, 0, 1, null);
-        return;
-      }
-      const ln = pageRect(lane);
-      const slotV = photoQuad();
-      const slotPage = slotV.map(([x, y]) => [x, y + sy] as P);
-      const scx = (slotPage[0][0] + slotPage[2][0]) / 2, scy = (slotPage[0][1] + slotPage[2][1]) / 2;
-      const sw = slotPage[1][0] - slotPage[0][0], sh = slotPage[3][1] - slotPage[0][1];
-      // scroll marks: the lane in the middle of the screen, then the slot in the middle of the screen
-      const s1 = Math.max(160, ln.y + ln.h / 2 - vh / 2);
-      const s2 = Math.max(s1 + 240, scy - vh * 0.5);
-      const sL = s1 + (s2 - s1) * 0.5;
-      const BW = Math.min(ln.w * 0.92, 250);
-      const B: Pose = { x: ln.x + ln.w / 2, y: ln.y + ln.h / 2, z: 30, w: BW, h: BW * 1.03, d: BW * 0.45, rx: -0.26, ry: 0.55, rz: -0.03 };
-      const C: Pose = { x: lerp(B.x, scx, 0.6), y: lerp(B.y, scy, 0.55), z: 40, w: sw * 1.9, h: sh * 1.9, d: sw * 0.8, rx: -0.14, ry: -0.35, rz: 0.03 };
-      const D: Pose = { x: scx, y: scy, z: 0, w: sw, h: sh, d: sw * 0.45, rx: 0, ry: 0, rz: 0 };
-
-      let pose: Pose, land = 0;
-      if (sy <= s1) pose = mix(A, B, smooth(sy / s1));
-      else if (sy <= sL) pose = mix(B, C, smooth((sy - s1) / (sL - s1)));
-      else { land = clamp((sy - sL) / (s2 - sL)); pose = mix(C, D, smooth(land)); }
-      pose = { ...pose, y: pose.y - sy - drop * vh * 1.2, rz: pose.rz + drop * 0.5 };
-
-      const cnc = smooth((sy / s1 - 0.1) / 0.8);
-      const paint = smooth((sy - s1 * 0.98) / ((sL - s1) * 0.95));
-      root.style.setProperty('--cnc', cnc.toFixed(3));
-      root.style.setProperty('--paint', paint.toFixed(3));
-      root.style.setProperty('--router', cnc > 0.01 && cnc < 0.99 ? '1' : '0');
-      root.style.setProperty('--sprayer', paint > 0.01 && paint < 0.99 ? '1' : '0');
-      const fade = 1 - smooth((sy - (s2 - 30)) / 70);
-      draw(pose, land, fade, slotV);
-      poly.setAttribute('points', slotV.map((p) => p.join(',')).join(' '));
-      slotSvg.style.opacity = String(fade);
-      if (Math.abs(leanTo[0] - lean[0]) + Math.abs(leanTo[1] - lean[1]) > 0.002) request();
-    };
-    const request = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    addEventListener('scroll', request, { passive: true });
-    addEventListener('resize', request);
-    wide.addEventListener('change', request);
-    photo.addEventListener('load', request);
-    // in the hero the cabinet leans toward the pointer
-    if (fine.matches && !still.matches) {
-      addEventListener('pointermove', (e) => {
-        if (scrollY > innerHeight) return;
-        const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-        leanTo = [x * 0.5, -y * 0.3];
-        request();
-      }, { passive: true });
-    }
-    // arrival: the raw cabinet drops in from above the page (when the page opens at the top)
-    if (scrollY < 40 && wide.matches && !still.matches) {
-      drop = 1;
-      const t0 = performance.now() + 400, dur = 1200;
-      const fall = (now: number) => {
-        const t = clamp((now - t0) / dur), c = 1.4;
-        drop = 1 - (1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2));
-        frame();
-        if (t < 1) requestAnimationFrame(fall); else { drop = 0; frame(); }
-      };
-      requestAnimationFrame(fall);
-    }
-    request();
+      // sawdust and small chips swarm round the pointer over the hero (after reactbits' Swarm Cursor)
+      startSwarm({ canvas: root.querySelector('.jc__dust'), area: hero, home: ws.home });
+    }).catch((e) => console.error('workshop 3D', e));
   }
 </script>
