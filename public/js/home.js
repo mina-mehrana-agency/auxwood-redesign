@@ -7,7 +7,7 @@ const faNum = (n) => n.toLocaleString('en-US').replace(/\d/g, (d) => '۰۱۲۳۴
 // Hero: the stack leans toward the pointer; scrolling pulls the cards apart in depth.
 const scene = document.getElementById('scene');
 const stack = document.getElementById('stack');
-if (scene && !reduce) {
+if (scene && stack && !reduce) { // the photo stack (replaced by the travelling cabinet on the home page)
   let rx = 7, ry = -16, tx = 7, ty = -16, raf = 0;
   const loop = () => {
     rx += (tx - rx) * 0.08; ry += (ty - ry) * 0.08;

@@ -16,11 +16,6 @@ const walkSteps: [string, number][] = [
   ['اتاق خواب', 0.789],
   ['کمد دیواری', 0.941],
 ];
-const heroCards = [
-  { src: U + '2026/10/IMG_7692.webp', alt: 'کابینت مدرن سفید با جزیره شیاردار', href: '/projects/پروژه-aux507/', label: 'پروژه AUX507' },
-  { src: U + '2026/07/IMG_6345.webp', alt: 'کابینت روکش چوب و ویترین شیشه‌ای مشکی', href: '/projects/', label: '' },
-  { src: U + '2026/07/IMG_6184.webp', alt: 'کافی‌بار با شلف چوبی', href: '/projects/', label: '' },
-];
 const features = [
   { t: 'محصولات منبت', d: 'آکس چوب، تولید کننده متنوع ترین محصولات منبت همانند گل و سرستون چوبی، پایه مبل، پایه جزیره و...', href: '/products/monabat/', icon: 'mandala' },
   { t: 'رنگ طبیعی', d: 'تولید کننده و سازنده بهترین محصولات کابینت کلاسیک با رنگ طبیعی', href: '/classic-kitchen-cabinet/', icon: 'palette' },
@@ -86,7 +81,6 @@ const news = ['افزایش قیمت محصولات شرکت آکس چوب دی 
 const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 <Base title={home.seoTitle} description={home.description} current="/">
-  <link slot="head" rel="preload" as="image" href={heroCards[0].src} fetchpriority="high" />
 
   <!-- 1 · Hero: real AUX projects floating in space, leaning toward the pointer -->
   <section class="hero">
@@ -105,17 +99,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
           {stats.map((s) => <div><dt data-count={s.n}>{fa(s.n.toLocaleString('en-US')).replace(/,/g, '٬')}</dt><dd>{s.l}</dd></div>)}
         </dl>
       </div>
-      <div class="hero__scene" id="scene">
-        <div class="hero__stack" id="stack">
-          <a class="c3d c3d--b" href={heroCards[1].href} tabindex="-1" aria-hidden="true"><img src={heroCards[1].src} alt="" /></a>
-          <a class="c3d c3d--c" href={heroCards[2].href} tabindex="-1" aria-hidden="true"><img src={heroCards[2].src} alt="" /></a>
-          <a class="c3d c3d--a" href={heroCards[0].href}>
-            <img src={heroCards[0].src} alt={heroCards[0].alt} fetchpriority="high" />
-            <span class="chip glass glass--dark c3d__tag">{heroCards[0].label}</span>
-          </a>
-          <div class="hero__floor" aria-hidden="true"></div>
-        </div>
-      </div>
+      <!-- the travelling cabinet (DoorJourney) stands here in place of the old photo stack -->
+      <div class="hero__scene" id="scene" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -404,7 +389,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   /* a lane in the middle of the four cards, where the travelling door passes (large screens) */
   .feat__lane { display: none; }
   @media (min-width: 1000px) {
-    .feat .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(190px, 15vw) repeat(2, minmax(0, 1fr)); }
+    .feat .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(250px, 19vw) repeat(2, minmax(0, 1fr)); }
     .feat__lane { display: block; position: relative; }
     .feat__lane::before { content: ''; position: absolute; left: 50%; top: -60px; bottom: -60px; border-left: 1.5px dashed rgb(84 114 49 / 0.35); }
   }
