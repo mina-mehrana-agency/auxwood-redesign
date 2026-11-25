@@ -2,6 +2,7 @@
 // Nothing downloads until the section is near. Large screens stream the 720p film and switch to 1080p
 // as soon as the 720p film is all here and the visitor has reached the walk; phones go 540p → 720p.
 // A numbered rail on the right shows the rooms as steps; its arrows skip to the section before / after.
+// Where the camera comes close (coffee bar, sideboard, wardrobes) the film steps back over a blur of itself.
 
 const section = document.getElementById('walk');
 const liteVideo = document.getElementById('walkFilm');
@@ -21,6 +22,11 @@ if (section && liteVideo) {
   const BUFFER_MARGIN = 0.6;
   const STALL_MS = 1500;
   const ARRIVE = 0.045; // a room is in view this far after its step starts
+  // Where the camera comes close (coffee bar, sideboard, wardrobes; share of the film): the film steps back
+  // there so the whole frame and the room round the piece show. [fade in from, full from, full to, faded out at]
+  const STEP_BACK = [[0.284, 0.3, 0.39, 0.414], [0.448, 0.462, 0.52, 0.534], [0.952, 0.965, 1.01, 1.02]];
+  const BACK_DESKTOP = 0.82; // the whole frame at 82% of the stage
+  const BACK_PORTRAIT = 0.62; // phones: 62% of the frame's width shows (the whole piece)
 
   const state = {
     video: liteVideo, started: false, inMemory: false, duration: 0, target: 0, position: 0, raf: 0,
@@ -31,6 +37,33 @@ if (section && liteVideo) {
   const span = () => section.offsetHeight - innerHeight;
   const top = () => section.getBoundingClientRect().top + scrollY;
   const scrollProgress = () => clamp(-section.getBoundingClientRect().top / span());
+
+  // ---- stepping back ----
+  const amb = stage.querySelector('.walk__amb');
+  const ambCtx = amb && amb.getContext('2d');
+  const poster = stage.querySelector('.walk__poster');
+  const smoothstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  let fit = { cw: 0, ch: 0, cover: 1, back: 1 };
+  const layoutFilm = () => {
+    const w = stage.clientWidth, h = stage.clientHeight, r = 16 / 9;
+    const cw = Math.min(w, h * r), ch = cw / r;
+    const cover = Math.max(w / cw, h / ch);
+    const back = w < h ? Math.min(cover, 1 / BACK_PORTRAIT) : BACK_DESKTOP;
+    fit = { cw, ch, cover, back };
+    stage.style.setProperty('--cw', `${cw.toFixed(1)}px`);
+    stage.style.setProperty('--ch', `${ch.toFixed(1)}px`);
+  };
+  let zoomed = -1;
+  const paintAmb = (src) => { if (ambCtx && zoomed > 0.005) { try { ambCtx.drawImage(src, 0, 0, 64, 36); } catch { /* not decoded yet */ } } };
+  const poseZoom = (f) => {
+    const z = reducedMotion ? 0 : Math.max(...STEP_BACK.map(([a, b, c, d]) => Math.min(smoothstep(a, b, f), 1 - smoothstep(c, d, f))));
+    if (Math.abs(z - zoomed) < 0.002) return;
+    const first = zoomed <= 0.005 && z > 0.005;
+    zoomed = z;
+    stage.style.setProperty('--zo', z.toFixed(3));
+    stage.style.setProperty('--zs', (fit.cover + (fit.back - fit.cover) * z).toFixed(4));
+    if (first) paintAmb(state.video.classList.contains('is-ready') ? state.video : poster);
+  };
 
   let current = 0;
   const poseRail = (p) => {
@@ -83,6 +116,7 @@ if (section && liteVideo) {
     const { video } = state;
     const gap = Math.abs(video.currentTime - state.position);
     if (!video.seeking && gap >= SEEK_STEP) { state.seekStarted = now; video.currentTime = state.position; }
+    if (state.duration) poseZoom(state.position / state.duration);
     const done = state.position === state.target && !video.seeking && gap < SEEK_STEP;
     state.raf = done ? 0 : requestAnimationFrame(tick);
   };
@@ -93,7 +127,7 @@ if (section && liteVideo) {
     poseFrame();
     const p = scrollProgress();
     poseRail(p);
-    if (!state.duration) return;
+    if (!state.duration) { poseZoom(p); return; }
     state.target = p * state.duration;
     if (!state.raf) state.raf = requestAnimationFrame(tick);
   };
@@ -112,6 +146,7 @@ if (section && liteVideo) {
   };
 
   const measureSeeks = (video) => {
+    video.addEventListener('seeked', () => { if (state.video === video) paintAmb(video); });
     video.addEventListener('seeked', () => {
       if (!state.seekStarted || state.video !== video) return;
       state.seekTotal += performance.now() - state.seekStarted;
@@ -204,6 +239,8 @@ if (section && liteVideo) {
   }
 
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
+  addEventListener('resize', () => { layoutFilm(); zoomed = -1; onScroll(); });
+  layoutFilm();
+  poseZoom(scrollProgress());
   poseFrame();
 }
