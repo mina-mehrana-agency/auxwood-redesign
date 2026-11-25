@@ -11,7 +11,11 @@ const labels = [
   'تست رنگ روی طرح', 'کابینتی که پایین میاد', 'آشپزخونه‌ی سفید و جزیره',
   'چوبی یا روشن؟', 'دسترسی آسون به بالا', 'ریتم یه آشپزخونه‌ی شاد',
 ];
-const stories = labels.map((label, i) => ({ label, ...clips[i % clips.length] }));
+// AUX's own clips first (from @auxchoob), then the placeholders
+const own = [
+  { label: 'پنتری؛ همه‌چیز در دسترس', video: '/stories/aux-pantry.mp4', poster: '/stories/aux-pantry.webp' },
+];
+const stories = [...own, ...labels.map((label, i) => ({ label, ...clips[i % clips.length] }))];
 ---
 <section class="stories" aria-label="ویدیوهای کوتاه آکس چوب">
   <div class="wrap">
@@ -113,14 +117,15 @@ const stories = labels.map((label, i) => ({ label, ...clips[i % clips.length] })
     const whoName = dlg.querySelector('.sv__who b') as HTMLElement;
     const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-story]')];
     const SEEN = 'aux-stories-seen';
-    let seen: number[] = [];
-    try { seen = JSON.parse(localStorage.getItem(SEEN) || '[]'); } catch { seen = []; }
+    const keyOf = (i: number) => list[i] ? `${list[i].video}|${list[i].label}` : '';
+    let seen: string[] = [];
+    try { seen = JSON.parse(localStorage.getItem(SEEN) || '[]').filter((x: unknown) => typeof x === 'string'); } catch { seen = []; }
     const markSeen = (i: number) => {
-      if (!seen.includes(i)) seen.push(i);
+      if (!seen.includes(keyOf(i))) seen.push(keyOf(i));
       buttons[i]?.classList.add('is-seen');
       try { localStorage.setItem(SEEN, JSON.stringify(seen)); } catch { /* private mode */ }
     };
-    seen.forEach((i) => buttons[i]?.classList.add('is-seen'));
+    list.forEach((_, i) => { if (seen.includes(keyOf(i))) buttons[i]?.classList.add('is-seen'); });
 
     let cur = 0, raf = 0, muted = false, held = false;
     const paint = () => {
