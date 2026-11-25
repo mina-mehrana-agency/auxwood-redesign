@@ -1,6 +1,6 @@
 ---
 // The home page's travelling cabinet (Mina 2026-11-25, after a pizza-builder reel and dialedcoffee.com):
-// a real 3D two-door cabinet (three.js, src/scripts/workshop3d.js) stands in the hero in a workshop's
+// a real 3D two-door cabinet (three.js, src/scripts/workshop3d.js) assembles from parts flying in and stands in the hero in a workshop's
 // warm light with a sawdust swarm following the pointer (src/scripts/swarm.js), travels down the lane of section 2 while the CNC routes its
 // doors and white lacquer sweeps over it, and lands on the kitchen photo's first two upper doors.
 // Large screens with motion only; elsewhere the hero shows the finished cabinet as a still picture.
@@ -29,12 +29,15 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (root && hero && sceneEl && lane && photo && wide && !still) {
     Promise.all([import('../scripts/workshop3d.js'), import('../scripts/swarm.js')]).then(([{ startWorkshop }, { startSwarm }]) => {
+      let dust: { burst: () => void } | undefined;
       const ws = startWorkshop({
         canvas: root.querySelector('.jc__canvas'), hero, scene: sceneEl, lane, photo, slot: root.querySelector('.jc__slot'),
         onReady: () => { root.classList.add('is-on'); document.documentElement.classList.add('has-workshop'); },
+        // the last part snaps in: the sawdust bursts out of it
+        onBuilt: () => dust?.burst(),
       });
       // sawdust and small chips swarm round the pointer over the hero (after reactbits' Swarm Cursor)
-      startSwarm({ canvas: root.querySelector('.jc__dust'), area: hero, home: ws.home });
+      dust = startSwarm({ canvas: root.querySelector('.jc__dust'), area: hero, home: ws.home, wait: ws.building });
     }).catch((e) => console.error('workshop 3D', e));
   }
 </script>

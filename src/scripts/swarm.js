@@ -5,7 +5,7 @@
 const TAU = Math.PI * 2;
 const COLORS = ['#c79a66', '#a8784a', '#e2c093', '#8a5e38', '#d8b07c', '#b98a58', '#efd3a8'];
 
-export function startSwarm({ canvas, area, home, targets = 'a, button' }) {
+export function startSwarm({ canvas, area, home, targets = 'a, button', wait = false }) {
   const ctx = canvas.getContext('2d');
   const N = 700;
   const P = Array.from({ length: N }, (_, i) => {
@@ -53,9 +53,20 @@ export function startSwarm({ canvas, area, home, targets = 'a, button' }) {
     }
   });
 
-  // start: the dust bursts out of the cabinet
-  const h0 = home();
-  for (const p of P) { const a = Math.random() * TAU, s = 80 + Math.random() * 520; p.x = h0.x; p.y = h0.y; p.vx = Math.cos(a) * s; p.vy = Math.sin(a) * s - 120; }
+  // start: the dust bursts out of the cabinet (while the cabinet assembles, it drifts in from the edges and
+  // bursts once the last part snaps in: wait = true, then burst())
+  const burst = () => {
+    const h = home();
+    // it puffs out of the joints, round the cabinet's outline
+    for (const p of P) { const a = Math.random() * TAU, s = 80 + Math.random() * 520; p.x = h.x + Math.cos(a) * h.r * 0.62; p.y = h.y + Math.sin(a) * h.r * 0.72; p.vx = Math.cos(a) * s; p.vy = Math.sin(a) * s - 120; }
+  };
+  if (wait) {
+    const ar0 = area.getBoundingClientRect();
+    for (const p of P) {
+      const a = Math.random() * TAU, r = 0.6 + Math.random() * 0.5;
+      p.x = ar0.left + ar0.width / 2 + Math.cos(a) * ar0.width * r; p.y = ar0.top + scrollY + ar0.height / 2 + Math.sin(a) * ar0.height * r;
+    }
+  } else burst();
 
   let last = performance.now(), raf = 0, time = 0;
   const noise = (x, y, t) => [ // a smooth swirling field (curl of two sines), gives the dust its drift
@@ -127,4 +138,5 @@ export function startSwarm({ canvas, area, home, targets = 'a, button' }) {
     raf = requestAnimationFrame(frame);
   }
   raf = requestAnimationFrame(frame);
+  return { burst };
 }

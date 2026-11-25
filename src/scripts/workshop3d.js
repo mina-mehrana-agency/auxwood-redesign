@@ -77,7 +77,7 @@ function lacquerable(params) {
   return m;
 }
 
-export function startWorkshop({ canvas, hero, scene: sceneEl, lane, photo, slot, onReady }) {
+export function startWorkshop({ canvas, hero, scene: sceneEl, lane, photo, slot, onReady, onBuilt }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -117,12 +117,12 @@ export function startWorkshop({ canvas, hero, scene: sceneEl, lane, photo, slot,
   const add = (geo, mat, x, y, z, parent = cabinet) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
   const rb = (w, h, d, r = 3) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2 - 0.1, h / 2 - 0.1, d / 2 - 0.1));
   // carcass: sides, top, bottom, back; the doors sit in front of it (overlay doors)
-  add(rb(T, H0, D0), carcassMat, -W0 / 2 + T / 2, 0, -D0 / 2);
-  add(rb(T, H0, D0), carcassMat, W0 / 2 - T / 2, 0, -D0 / 2);
-  add(rb(W0 - 2 * T, T, D0), carcassMat, 0, H0 / 2 - T / 2, -D0 / 2);
-  add(rb(W0 - 2 * T, T, D0), carcassMat, 0, -H0 / 2 + T / 2, -D0 / 2);
-  add(rb(W0 - 2 * T, H0 - 2 * T, 8), carcassMat, 0, 0, -D0 + 4);
-  add(rb(W0 - 2 * T - 2, T, D0 - 34), carcassMat, 0, 0, -D0 / 2 - 6);   // the shelf inside
+  const sideL = add(rb(T, H0, D0), carcassMat, -W0 / 2 + T / 2, 0, -D0 / 2);
+  const sideR = add(rb(T, H0, D0), carcassMat, W0 / 2 - T / 2, 0, -D0 / 2);
+  const top = add(rb(W0 - 2 * T, T, D0), carcassMat, 0, H0 / 2 - T / 2, -D0 / 2);
+  const bottom = add(rb(W0 - 2 * T, T, D0), carcassMat, 0, -H0 / 2 + T / 2, -D0 / 2);
+  const back = add(rb(W0 - 2 * T, H0 - 2 * T, 8), carcassMat, 0, 0, -D0 + 4);
+  const shelf = add(rb(W0 - 2 * T - 2, T, D0 - 34), carcassMat, 0, 0, -D0 / 2 - 6);   // the shelf inside
   const metal = new THREE.MeshStandardMaterial({ color: '#c9ccd0', metalness: 1, roughness: 0.3 });
   const dw = (W0 - GAP) / 2, dh = H0;
   const hinges = [];
@@ -155,6 +155,36 @@ export function startWorkshop({ canvas, hero, scene: sceneEl, lane, photo, slot,
   cabinet.add(sparks);
   scene.add(cabinet);
 
+  // ---------- arrival: the parts fly in from round the screen and assemble ----------
+  // off = where it starts (cabinet space, px; far enough to be off screen), spin = extra turn it sheds on the way,
+  // d = when it sets off (s). Order of a real assembly: bottom, sides, back, top, shelf, then the two doors.
+  const parts = [
+    { o: bottom, off: [120, -1000, 260], spin: [1.1, 0.5, -0.6], d: 0 },
+    { o: sideL, off: [-1500, 260, 180], spin: [0.3, -1.6, 0.7], d: 0.12 },
+    { o: sideR, off: [1600, -200, 240], spin: [-0.4, 1.7, -0.6], d: 0.2 },
+    { o: back, off: [-900, 800, -1600], spin: [0.6, 0.8, 0.4], d: 0.34 },
+    { o: top, off: [-160, 1100, 200], spin: [-1.0, -0.5, 0.6], d: 0.44 },
+    { o: shelf, off: [1500, -420, 420], spin: [0.6, 1.3, 0.4], d: 0.58 },
+    { o: hinges[0], off: [-1600, 380, 420], spin: [0.25, -1.9, 0.35], d: 0.76 },
+    { o: hinges[1], off: [1700, -360, 420], spin: [-0.3, 2.0, -0.35], d: 0.88 },
+  ];
+  for (const pt of parts) { pt.p = pt.o.position.clone(); pt.r = pt.o.rotation.clone(); }
+  const PART_DUR = 0.95, BUILD_END = 0.88 + PART_DUR;
+  let build = null; // seconds into the arrival, null once it is done (or skipped)
+  const backOut = (t) => { const c = 0.85; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  function placeParts() {
+    for (const pt of parts) {
+      const t = build == null ? 1 : clamp((build - pt.d) / PART_DUR);
+      const k = 1 - backOut(t), ks = Math.pow(1 - t, 3);
+      pt.o.visible = build == null || build >= pt.d;
+      pt.o.position.set(pt.p.x + pt.off[0] * k, pt.p.y + pt.off[1] * k, pt.p.z + pt.off[2] * k);
+      pt.o.rotation.x = pt.r.x + pt.spin[0] * ks;
+      pt.o.rotation.z = pt.r.z + pt.spin[2] * ks;
+      if (pt.o.isMesh) pt.o.rotation.y = pt.r.y + pt.spin[1] * ks;
+      else pt.o.rotation.y += pt.spin[1] * ks; // a door: its hinge angle (set by the scroll) plus the spin
+    }
+  }
+
   // shadow catcher under the cabinet while it stands in the hero
   const blob = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const grd = g.createRadialGradient(64, 64, 4, 64, 64, 64); grd.addColorStop(0, 'rgba(40,26,12,0.55)'); grd.addColorStop(0.5, 'rgba(40,26,12,0.2)'); grd.addColorStop(1, 'rgba(40,26,12,0)'); g.fillStyle = grd; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
   const catcher = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blob, transparent: true, depthWrite: false }));
@@ -184,7 +214,7 @@ export function startWorkshop({ canvas, hero, scene: sceneEl, lane, photo, slot,
     need = true;
   }
 
-  let need = true, raf = 0, drop = 0, lean = [0, 0], leanTo = [0, 0], t0 = performance.now(), heroOn = true;
+  let need = true, raf = 0, lean = [0, 0], leanTo = [0, 0], t0 = performance.now(), heroOn = true;
   let heroHome = { x: innerWidth * 0.3, y: innerHeight * 0.55, r: 280 };
   const mix = (A, B, t) => Object.fromEntries(Object.keys(A).map((k) => [k, lerp(A[k], B[k], t)]));
 
@@ -194,7 +224,7 @@ export function startWorkshop({ canvas, hero, scene: sceneEl, lane, photo, slot,
     const W = Math.min(st.w * 0.68, st.h * 0.76, 430);
     lean = [lean[0] + (leanTo[0] - lean[0]) * 0.08, lean[1] + (leanTo[1] - lean[1]) * 0.08];
     heroHome = { x: st.x + st.w * 0.54, y: st.y + st.h * 0.5, r: W * 0.75 };
-    const A = { x: st.x + st.w * 0.54, y: st.y + st.h * 0.5, z: 0, s: W / W0, rx: 0.36 + lean[1], ry: 0.5 + lean[0], rz: 0.02 };
+    const A = { x: st.x + st.w * 0.54, y: st.y + st.h * 0.5, z: 0, s: W / W0, rx: 0.03 + lean[1], ry: 0.5 + lean[0], rz: 0 };
     const quad = photoQuad();
     const scx = (quad[0][0] + quad[2][0]) / 2, scy = (quad[0][1] + quad[2][1]) / 2 + sy;
     const sw = quad[1][0] - quad[0][0], shh = (quad[3][1] - quad[0][1] + quad[2][1] - quad[1][1]) / 2;
@@ -202,23 +232,25 @@ export function startWorkshop({ canvas, hero, scene: sceneEl, lane, photo, slot,
     const s2 = Math.max(s1 + 240, scy - vh * 0.5);
     const sL = s1 + (s2 - s1) * 0.5;
     const BW = Math.min(ln.w * 0.95, 280);
-    const B = { x: ln.x + ln.w / 2, y: ln.y + ln.h / 2, z: 40, s: BW / W0, rx: 0.22, ry: 0.6, rz: 0.02 };
-    const C = { x: lerp(B.x, scx, 0.6), y: lerp(B.y, scy, 0.55), z: 60, s: (sw * 1.9) / W0, rx: 0.12, ry: -0.4, rz: -0.02 };
+    const B = { x: ln.x + ln.w / 2, y: ln.y + ln.h / 2, z: 40, s: BW / W0, rx: 0.05, ry: 0.6, rz: 0 };
+    const C = { x: lerp(B.x, scx, 0.6), y: lerp(B.y, scy, 0.55), z: 60, s: (sw * 1.9) / W0, rx: 0.03, ry: 0.42, rz: -0.01 };
     // the photo's doors recede to the right: the far edge is shorter, so turn the cabinet a little away there
     const ratio = (quad[2][1] - quad[1][1]) / Math.max(1, quad[3][1] - quad[0][1]);
-    const dRy = -Math.min(0.45, (1 - ratio) * 3);
+    // the photo's doors recede to the right (right edge shorter): turn the cabinet's right side away, like them
+    const dRy = Math.min(0.45, (1 - ratio) * 3);
     const D = { x: scx, y: scy, z: 0, s: sw / (W0 * Math.cos(dRy)), rx: 0, ry: dRy, rz: -Math.atan2(quad[1][1] - quad[0][1], quad[1][0] - quad[0][0]) * 0.4 };
 
     let p, land = 0;
     if (sy <= s1) p = mix(A, B, smooth(sy / s1));
     else if (sy <= sL) p = mix(B, C, smooth((sy - s1) / (sL - s1)));
     else { land = clamp((sy - sL) / (s2 - sL)); p = mix(C, D, smooth(land)); }
-    const [wx, wy] = toWorld(p.x, p.y - sy - drop * vh * 1.2);
+    const [wx, wy] = toWorld(p.x, p.y - sy);
     cabinet.position.set(wx, wy, p.z);
-    cabinet.rotation.set(p.rx, p.ry, p.rz + drop * 0.5, 'YXZ');
+    cabinet.rotation.set(p.rx, p.ry, p.rz, 'YXZ');
     cabinet.scale.set(p.s, p.s * (land > 0 ? lerp(1, (shh / H0) / p.s, smooth(land)) : 1), p.s);
     const open = 1 - smooth(sy / (s1 * 0.55));
     hinges[0].rotation.y = -0.95 * open; hinges[1].rotation.y = 0.18 * open;
+    placeParts();
     cabinet.updateMatrixWorld(true);
 
     // stages: the CNC routes on the way down, the lacquer goes on after the lane
@@ -245,7 +277,8 @@ export function startWorkshop({ canvas, hero, scene: sceneEl, lane, photo, slot,
     const right = new THREE.Vector3(1, 0, 0).applyQuaternion(cabinet.getWorldQuaternion(new THREE.Quaternion()));
     sweep.origin.value.copy(cabinet.localToWorld(new THREE.Vector3(W0 / 2 + 30, 0, 0)));
     sweep.dir.value.copy(right.negate());
-    sweep.at.value = lerp(-10, (W0 + 60) * cabinet.scale.x, paint);
+    // (before the paint starts nothing is lacquered: parts flying in from the right lie beyond the sweep's start)
+    sweep.at.value = paint > 0 ? lerp(-10, (W0 + 60) * cabinet.scale.x, paint) : -1e5;
     sweep.feather.value = 50 * cabinet.scale.x;
 
     // landing: the cabinet melts into the photo while the empty slot closes
@@ -263,7 +296,7 @@ export function startWorkshop({ canvas, hero, scene: sceneEl, lane, photo, slot,
     catcher.visible = heroK > 0.02;
     catcher.position.set(wx - 20, wy - (H0 / 2) * p.s - 60, -60);
     catcher.scale.set(W0 * p.s * 1.9, D0 * p.s * 3.2, 1);
-    catcher.material.opacity = heroK * (1 - drop);
+    catcher.material.opacity = heroK * (build == null ? 1 : smooth((build - 0.2) / (BUILD_END - 0.2)));
     key.position.set(wx - 500, wy + 1200, 650); key.target.position.set(wx, wy, 0);
     { const e = W0 * p.s * 0.95; const sc = key.shadow.camera; sc.left = -e; sc.right = e; sc.top = e; sc.bottom = -e; sc.near = 200; sc.far = 3200; sc.updateProjectionMatrix(); }
     rim.position.set(wx + 600, wy + 300, -700); rim.target.position.set(wx, wy, 0);
@@ -280,8 +313,8 @@ export function startWorkshop({ canvas, hero, scene: sceneEl, lane, photo, slot,
     raf = 0;
     update(now);
     renderer.render(scene, camera);
-    // keep drawing only while something moves: the drop, the pointer lean settling (scroll asks for frames itself)
-    if (Math.abs(leanTo[0] - lean[0]) + Math.abs(leanTo[1] - lean[1]) > 0.002 || drop > 0) raf = requestAnimationFrame(frame);
+    // keep drawing only while something moves: the arrival, the pointer lean settling (scroll asks for frames itself)
+    if (Math.abs(leanTo[0] - lean[0]) + Math.abs(leanTo[1] - lean[1]) > 0.002 || build != null) raf = requestAnimationFrame(frame);
   }
   const request = () => { if (!raf) raf = requestAnimationFrame(frame); };
   addEventListener('scroll', request, { passive: true });
@@ -290,25 +323,24 @@ export function startWorkshop({ canvas, hero, scene: sceneEl, lane, photo, slot,
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     addEventListener('pointermove', (e) => {
       if (scrollY > innerHeight) return;
-      leanTo = [(e.clientX / innerWidth - 0.5) * 0.5, (e.clientY / innerHeight - 0.5) * 0.25];
+      leanTo = [(e.clientX / innerWidth - 0.5) * 0.5, (e.clientY / innerHeight - 0.5) * 0.08];
       request();
     }, { passive: true });
   }
   resize();
-  // arrival: the raw cabinet drops in from above (only when the page opens at the top)
+  // arrival: the parts fly in and assemble (only when the page opens at the top)
   if (scrollY < 40) {
-    drop = 1;
-    const start = performance.now() + 350, dur = 1250;
-    const fall = (now) => {
-      const t = clamp((now - start) / dur), c = 1.35;
-      drop = 1 - (1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2));
-      if (t >= 1) drop = 0;
+    build = 0;
+    const start = performance.now() + 300;
+    const tick = (now) => {
+      build = Math.max(0, (now - start) / 1000);
+      if (build >= BUILD_END) { build = null; onBuilt && onBuilt(); }
       request();
-      if (t < 1) requestAnimationFrame(fall);
+      if (build != null) requestAnimationFrame(tick);
     };
-    requestAnimationFrame(fall);
+    requestAnimationFrame(tick);
   }
   request();
   onReady && onReady();
-  return { request, home: () => heroHome };
+  return { request, home: () => heroHome, building: build != null };
 }
