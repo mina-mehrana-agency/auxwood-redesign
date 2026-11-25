@@ -342,7 +342,7 @@ p { margin: 0; }
 @media (max-width: 640px) { .cta { padding: 32px 22px; border-radius: 28px; } }
 
 /* ---------- footer ---------- */
-.footer { margin-top: 96px; padding: 72px 0 28px; background: var(--night); color: rgb(255 255 255 / 0.72); border-radius: 40px 40px 0 0; }
+.footer { position: relative; isolation: isolate; overflow: hidden; margin-top: 96px; padding: 72px 0 28px; background: var(--night); color: rgb(255 255 255 / 0.72); border-radius: 40px 40px 0 0; }
 .footer a:hover { color: #fff; }
 .footer__top { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 40px; }
 .footer__brand img { height: 30px; width: auto; margin-bottom: 18px; }
@@ -357,7 +357,8 @@ p { margin: 0; }
 .footer__map { margin-top: 48px; }
 .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 56px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / 0.1); font-size: 12.5px; }
 .footer__bottom img { height: 64px; width: auto; border-radius: 10px; background: #fff; padding: 4px; }
-.footer__mark { margin-top: 40px; font-size: clamp(80px, 16vw, 220px); font-weight: 900; line-height: 0.8; letter-spacing: 0.04em; color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / 0.12); text-align: center; user-select: none; direction: ltr; }
+/* the big outlined AUX sits behind the top of the footer (Mina: not as its own band at the bottom) */
+.footer__mark { position: absolute; z-index: -1; top: 34px; left: 0; right: 0; font-size: clamp(110px, 19vw, 290px); font-weight: 900; line-height: 0.8; letter-spacing: 0.04em; color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / 0.11); text-align: center; pointer-events: none; user-select: none; direction: ltr; }
 @media (max-width: 900px) { .footer__top { grid-template-columns: 1fr 1fr; } .footer__brand { grid-column: 1 / -1; } .footer { border-radius: 28px 28px 0 0; } }
 
 /* ---------- reveal on scroll ---------- */
