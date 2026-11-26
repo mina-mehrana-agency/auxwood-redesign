@@ -303,12 +303,13 @@ qPhone.addEventListener('input', () => {
   qPhone.classList.toggle('is-ok', isMobile(d));
   if (!qErr.hidden) qBad(null, '');
 });
-document.getElementById('pcQuote')!.addEventListener('click', () => {
+// the link in the note and the «درخواست قیمت دقیق» button under it open the same form
+document.querySelectorAll('#pcQuote, [data-quote]').forEach((b) => b.addEventListener('click', () => {
   if (qForm.classList.contains('is-sent')) { qForm.classList.remove('is-sent'); qDone.remove(); qNote.value = ''; }
   qBad(null, ''); qGo.disabled = false; qGo.textContent = 'ارسال درخواست';
   qDlg.showModal();
   setTimeout(() => qName.focus(), 60);
-});
+}));
 document.getElementById('quoteCancel')!.addEventListener('click', () => qDlg.close());
 qDlg.addEventListener('click', (e) => { if (e.target === qDlg) qDlg.close(); });
 qForm.addEventListener('submit', async (e) => {

@@ -2,16 +2,15 @@
 // Units are metres. Wall 1 is the back wall, wall 2 the right wall, wall 3 the left wall, wall 4 the front wall,
 // matching the live site's wall-shape guide pictures.
 // Look: rounded door edges, real raised panels on classic doors, drawers, display cabinets, appliances,
-// under-cabinet light, ambient occlusion, and a neutral tone curve so a chosen colour shows as it is.
+// under-cabinet light, and a neutral tone curve so a chosen colour shows as it is.
+// Clean picture (Mina 2026-11-26, "striped, low quality"): drawn at twice the pixels and shown smaller
+// (supersampling) on top of MSAA, so door gaps and edges stay smooth; no screen-space ambient occlusion (its
+// noise drew dotted lines along every door frame); dark backing behind the doors so each gap reads as one line.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { swatchById } from '../lib/palette';
 
 const FA = '۰۱۲۳۴۵۶۷۸۹';
@@ -158,7 +157,8 @@ const luminance = (hex) => { const c = new THREE.Color(hex); return 0.2126 * c.r
 
 export function createKitchen(host) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: false, powerPreference: 'high-performance' });
-  const pr = Math.min(devicePixelRatio || 1, 1.75);
+  // at least twice the screen's pixels: the canvas is shown at its CSS size, so the browser averages them down
+  const pr = Math.min(Math.max(2, devicePixelRatio || 1), 2.5);
   renderer.setPixelRatio(pr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // a neutral curve keeps the door colour the visitor picked (ACES shifts hues)
@@ -186,35 +186,19 @@ export function createKitchen(host) {
   scene.add(new THREE.HemisphereLight('#ffffff', '#b5a991', 0.18));
   const sun = new THREE.DirectionalLight('#fff4e6', 3.4);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.bias = -0.0003;
-  sun.shadow.normalBias = 0.02;
+  sun.shadow.mapSize.set(4096, 4096);
+  sun.shadow.bias = -0.0004;
+  sun.shadow.normalBias = 0.03;
   sun.shadow.radius = 5;
   scene.add(sun, sun.target);
   const fill = new THREE.DirectionalLight('#e8eef5', 0.3);
   scene.add(fill, fill.target);
 
-  // Post: MSAA render, ambient occlusion (corners, door gaps, under the worktop), then tone mapping.
-  let composer = null, gtao = null;
-  try {
-    const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
-    composer = new EffectComposer(renderer, rt);
-    composer.addPass(new RenderPass(scene, camera));
-    gtao = new GTAOPass(scene, camera, 4, 4);
-    gtao.updateGtaoMaterial({ radius: 0.3, distanceExponent: 1.2, thickness: 1.4, scale: 1.25, samples: 16 });
-    gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 3, samples: 16 });
-    gtao.blendIntensity = 1;
-    composer.addPass(gtao);
-    composer.addPass(new OutputPass());
-  } catch (e) {
-    console.warn('3D: ambient occlusion off', e);
-    composer = null;
-  }
-  // floor measures are drawn last, on top, outside the ambient-occlusion pass (it would darken them)
+  // floor measures are drawn last, on top of everything
   const labelScene = new THREE.Scene();
   let labels = null;
   const draw = () => {
-    if (composer) composer.render(); else renderer.render(scene, camera);
+    renderer.render(scene, camera);
     if (!labels) return;
     renderer.autoClear = false;
     renderer.render(labelScene, camera);
@@ -242,6 +226,7 @@ export function createKitchen(host) {
     bulb: new THREE.MeshBasicMaterial({ color: '#fff6e5' }),
     display: new THREE.MeshBasicMaterial({ color: '#9fe3ff' }),
     groove: new THREE.MeshStandardMaterial({ color: '#1b1c1f', roughness: 0.5 }),
+    gap: new THREE.MeshBasicMaterial({ color: '#2a2622' }),
     ceramic: new THREE.MeshStandardMaterial({ color: '#f4f2ee', roughness: 0.35 }),
     bowl: new THREE.MeshStandardMaterial({ color: '#efe9df', roughness: 0.35, side: THREE.DoubleSide }),
     leaf: new THREE.MeshStandardMaterial({ color: '#5f7d45', roughness: 0.8 }),
@@ -264,8 +249,17 @@ export function createKitchen(host) {
     return m;
   };
   const box = (w, h, d, mat, x, y, z, parent, shadow = true) => add(parent, new THREE.BoxGeometry(w, h, d), mat, x, y, z, shadow);
+  // a carcass whose ends (and top, when it shows) are finished in the door colour, like a real end panel
+  const carcass = (w, h, d, s, x, y, z, parent, top = false) =>
+    add(parent, new THREE.BoxGeometry(w, h, d), [s.mat, s.mat, top ? s.mat : M.carcass, M.carcass, M.carcass, M.carcass], x, y, z);
   const rbox = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - 1e-4, h / 2 - 1e-4, d / 2 - 1e-4));
   const cyl = (r1, r2, h, seg = 16) => new THREE.CylinderGeometry(r1, r2, h, seg);
+  // behind a row of doors: a dark sheet just in front of the carcass, seen only through the gaps
+  const backing = (parent, w, h, x, y, z) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), M.gap);
+    m.position.set(x, y, z + 0.0008);
+    parent.add(m);
+  };
   const contact = (parent, w, front, x = w / 2) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.1, 0.5), M.shadowEdge);
     m.rotation.x = -Math.PI / 2;
@@ -295,6 +289,88 @@ export function createKitchen(host) {
     return g;
   }
 
+  // brass bail pull for classic drawers: two round roses and a half ring hanging between them
+  function bail(mat, x, y, t) {
+    const g = new THREE.Group();
+    for (const k of [-1, 1]) { const r = add(g, cyl(0.009, 0.009, 0.006, 16), mat, k * 0.034, 0.008, 0.003); r.rotation.x = Math.PI / 2; }
+    const ring = add(g, new THREE.TorusGeometry(0.034, 0.0034, 8, 28, Math.PI), mat, 0, 0.008, 0.009);
+    ring.rotation.z = Math.PI; ring.rotation.x = -0.3;
+    g.position.set(x, y, t);
+    return g;
+  }
+  // a door opening (w x h) pulled in by `inset`; arched at the top when `rise` > 0
+  function outline(w, h, inset, rise) {
+    const x = w / 2 - inset, y0 = -h / 2 + inset, y1 = h / 2 - inset, sh = new THREE.Shape();
+    if (rise > 0) {
+      const R = rise * (x / (w / 2));
+      sh.moveTo(-x, y0); sh.lineTo(x, y0); sh.lineTo(x, y1 - R); sh.quadraticCurveTo(0, y1 + R, -x, y1 - R); sh.lineTo(-x, y0);
+    } else {
+      const r = Math.min(0.008, x * 0.3, (y1 - y0) * 0.15);
+      sh.moveTo(-x + r, y0); sh.lineTo(x - r, y0); sh.quadraticCurveTo(x, y0, x, y0 + r);
+      sh.lineTo(x, y1 - r); sh.quadraticCurveTo(x, y1, x - r, y1);
+      sh.lineTo(-x + r, y1); sh.quadraticCurveTo(-x, y1, -x, y1 - r);
+      sh.lineTo(-x, y0 + r); sh.quadraticCurveTo(-x, y0, -x + r, y0);
+    }
+    return sh;
+  }
+  // A classic field, after AUX's own classic doors: flush spandrels above an arch, a round moulding round the
+  // opening and a bevelled raised panel inside it.
+  function classicField(g, mat, w, h, y, t, arch) {
+    const rise = arch ? Math.min(w * 0.18, h * 0.16) : 0;
+    if (arch) {
+      const sp = new THREE.Shape();
+      sp.moveTo(w / 2, h / 2); sp.lineTo(w / 2, h / 2 - rise); sp.quadraticCurveTo(0, h / 2 + rise, -w / 2, h / 2 - rise); sp.lineTo(-w / 2, h / 2); sp.lineTo(w / 2, h / 2);
+      add(g, new THREE.ExtrudeGeometry(sp, { depth: t, bevelEnabled: false, curveSegments: 16 }), mat, 0, y, 0);
+    }
+    const pts = outline(w, h, 0.006, rise).getPoints(arch ? 20 : 6).map((p) => new THREE.Vector3(p.x, p.y, 0));
+    if (pts.length > 2 && pts[0].distanceTo(pts[pts.length - 1]) < 1e-5) pts.pop();
+    add(g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true, 'centripetal'), arch ? 140 : 90, 0.0048, 6, true), mat, 0, y, 0.012, false);
+    const b = 0.015;
+    if (w - 2 * (0.02 + b) > 0.03 && h - 2 * (0.02 + b) > 0.03) {
+      const geo = new THREE.ExtrudeGeometry(outline(w, h, 0.02 + b, rise), { depth: 0.003, bevelEnabled: true, bevelThickness: 0.007, bevelSize: b, bevelSegments: 2, curveSegments: 14 });
+      add(g, geo, mat, 0, y, 0.016);
+    }
+  }
+  // A side-view profile (shape x = out from the wall, shape y = up) run along the wall for `len`: mouldings and
+  // brackets. Returns a group whose origin is at the wall, at the profile's y = 0 and at the start of the run.
+  function along(shape, len, mat, x, y, z) {
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: len, bevelEnabled: false, curveSegments: 14 });
+    // shape (x, y) extruded along z; a quarter turn (a rotation, so faces keep their winding) maps it to
+    // out from the wall = +z, up = +y, along the run = -x, then the run is moved back to start at x
+    geo.rotateY(-Math.PI / 2);
+    geo.translate(len, 0, 0);
+    const holder = new THREE.Group();
+    add(holder, geo, mat, 0, 0, 0);
+    holder.position.set(x, y, z);
+    return holder;
+  }
+  // Classic cornice on top of a run of cabinets `d` deep: a frieze with a row of dentils, a fillet, an ogee cove
+  // and a broad cap, like the crowns on AUX's classic kitchens.
+  function cornice(parent, len, d, y, mat) {
+    const sh = new THREE.Shape();
+    sh.moveTo(-0.002, 0); sh.lineTo(d + 0.004, 0); sh.lineTo(d + 0.004, 0.064); sh.lineTo(d + 0.017, 0.064); sh.lineTo(d + 0.017, 0.077);
+    sh.bezierCurveTo(d + 0.05, 0.078, d + 0.04, 0.128, d + 0.078, 0.13);
+    sh.lineTo(d + 0.09, 0.13); sh.lineTo(d + 0.09, 0.158); sh.lineTo(-0.002, 0.158); sh.lineTo(-0.002, 0);
+    parent.add(along(sh, len + 0.004, mat, -0.002, y, 0));
+    // dentils between the frieze and the fillet
+    const n = Math.max(1, Math.floor((len - 0.02) / 0.03));
+    const dent = new THREE.InstancedMesh(new THREE.BoxGeometry(0.014, 0.019, 0.012), mat, n);
+    const mtx = new THREE.Matrix4();
+    for (let k = 0; k < n; k++) { mtx.makeTranslation(0.025 + k * 0.03, y + 0.0535, d + 0.01); dent.setMatrixAt(k, mtx); }
+    dent.castShadow = true; dent.receiveShadow = true;
+    parent.add(dent);
+  }
+  // A carved bracket (scroll) against the wall, `d` deep and `h` tall, its top at y, centred on x.
+  function corbel(parent, x, y, d, h, mat, w = 0.05) {
+    const sh = new THREE.Shape();
+    sh.moveTo(0, 0); sh.lineTo(d, 0); sh.lineTo(d, -h * 0.1);
+    sh.bezierCurveTo(d, -h * 0.42, d * 0.32, -h * 0.34, d * 0.34, -h * 0.66);
+    sh.bezierCurveTo(d * 0.36, -h * 0.86, d * 0.62, -h * 0.86, d * 0.6, -h * 0.72);
+    sh.bezierCurveTo(d * 0.58, -h * 0.98, d * 0.2, -h * 1.02, 0, -h);
+    sh.lineTo(0, 0);
+    parent.add(along(sh, w, mat, x - w / 2, y, 0));
+  }
+
   // One door or drawer front, facing +z in its own frame (centre at origin, back at z = 0).
   // o.handle: 'base' | 'upper' | 'tall' | 'drawer' | 'none'; o.side: 1 (handle on the right) or -1; o.glass
   function door(w, h, s, o = {}) {
@@ -320,15 +396,14 @@ export function createKitchen(host) {
       } else {
         add(g, new THREE.BoxGeometry(pw + 0.002, ph + 0.002, 0.008), mat, 0, 0, 0.005);
         if (kind === 'raised' && pw > 0.08 && ph > 0.08) {
-          // beveled raised field
-          const b = 0.016, fw = pw - 0.03 - 2 * b, fh = ph - 0.03 - 2 * b, r = 0.006;
-          const sh = new THREE.Shape();
-          sh.moveTo(-fw / 2 + r, -fh / 2); sh.lineTo(fw / 2 - r, -fh / 2); sh.quadraticCurveTo(fw / 2, -fh / 2, fw / 2, -fh / 2 + r);
-          sh.lineTo(fw / 2, fh / 2 - r); sh.quadraticCurveTo(fw / 2, fh / 2, fw / 2 - r, fh / 2);
-          sh.lineTo(-fw / 2 + r, fh / 2); sh.quadraticCurveTo(-fw / 2, fh / 2, -fw / 2, fh / 2 - r);
-          sh.lineTo(-fw / 2, -fh / 2 + r); sh.quadraticCurveTo(-fw / 2, -fh / 2, -fw / 2 + r, -fh / 2);
-          const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.003, bevelEnabled: true, bevelThickness: 0.007, bevelSize: b, bevelSegments: 2, curveSegments: 3 });
-          add(g, geo, mat, 0, 0, 0.016);
+          // arched fields on wall-cabinet and tall doors; a long door gets an arched field over a long one
+          const arch = o.arch ?? ((o.handle === 'upper' || o.handle === 'tall') && ph > pw * 1.05 && ph > 0.3);
+          if (ph > 1.1) {
+            const top = Math.min(0.44, ph * 0.3), rail = f * 0.8, low = ph - top - rail;
+            add(g, rbox(pw, rail, t, 0.0025), mat, 0, ph / 2 - top - rail / 2, t / 2);
+            classicField(g, mat, pw, top, ph / 2 - top / 2, t, true);
+            classicField(g, mat, pw, low, -ph / 2 + low / 2, t, false);
+          } else classicField(g, mat, pw, ph, 0, t, arch);
         } else if (kind === 'shaker' && pw > 0.04 && ph > 0.04) {
           // a thin bead along the inside of the frame
           for (const k of [-1, 1]) {
@@ -345,7 +420,7 @@ export function createKitchen(host) {
       const hw = s.hardware;
       if (s.style === 'classic') {
         if (hk === 'tall') g.add(bar(0.28, true, hw, side * (w / 2 - 0.045), 0, t));
-        else if (hk === 'drawer') g.add(knob(hw, 0, 0, t));
+        else if (hk === 'drawer') g.add(w > 0.3 ? bail(hw, 0, 0, t) : knob(hw, 0, 0, t));
         else g.add(knob(hw, side * (w / 2 - 0.045), hk === 'upper' ? -h / 2 + 0.07 : h / 2 - 0.07, t));
       } else if (s.style === 'neoclassic') {
         if (hk === 'drawer') g.add(bar(Math.min(0.14, w * 0.4), false, hw, 0, 0, t));
@@ -408,6 +483,21 @@ export function createKitchen(host) {
       add(g, new THREE.PlaneGeometry(Math.min(0.56, mw - 0.04), 0.3), M.steelDark, cx, uy - 0.046, 0.2, false).rotation.x = Math.PI / 2;
       return;
     }
+    if (s.style === 'classic') { // AUX's classic hoods: a flared bell on a moulded mantel between two brackets
+      const hw = Math.min(1.0, mw * 1.45), hd = 0.5, by = uy - 0.09, bh = 0.5;
+      const bell = new THREE.Shape();
+      bell.moveTo(0, 0); bell.lineTo(hd, 0); bell.lineTo(hd, 0.03);
+      bell.bezierCurveTo(hd - 0.02, 0.2, 0.3, 0.26, 0.29, bh); bell.lineTo(0, bh); bell.lineTo(0, 0);
+      g.add(along(bell, hw, s.mat, cx - hw / 2, by + 0.07, 0));
+      add(g, rbox(hw + 0.08, 0.075, hd + 0.04, 0.006), s.mat, cx, by + 0.035, (hd + 0.04) / 2); // mantel band
+      add(g, rbox(hw + 0.12, 0.018, hd + 0.07, 0.006), s.mat, cx, by + 0.081, (hd + 0.07) / 2);
+      const med = add(g, cyl(0.07, 0.07, 0.014, 32), s.mat, cx, by + 0.035, hd + 0.046); med.rotation.x = Math.PI / 2; med.scale.set(1.6, 1, 0.42);
+      for (const k of [-1, 1]) corbel(g, cx + k * (hw / 2 + 0.01), by, hd - 0.02, 0.24, s.mat, 0.06);
+      add(g, new THREE.BoxGeometry(hw - 0.04, 0.01, hd - 0.06), M.steelDark, cx, by - 0.004, (hd - 0.06) / 2 + 0.02, false);
+      const top = by + 0.07 + bh, ch = uy + uh - top;
+      if (ch > 0.02) add(g, rbox(0.56, ch, 0.3, 0.004), s.mat, cx, top + ch / 2, 0.15);
+      return;
+    }
     const hw = Math.min(0.9, mw * 1.25);
     const body = add(g, new THREE.CylinderGeometry(0.2, hw * 0.55, 0.5, 4, 1), s.mat, cx, uy + 0.18, 0.27);
     body.rotation.y = Math.PI / 4; body.scale.set(1.1, 1, 0.78);
@@ -466,8 +556,12 @@ export function createKitchen(host) {
       .find((i) => i != null && i >= 0 && i < n && !special.has(i) && n >= 2);
 
     contact(g, len, D);
-    box(len, 0.1, D - 0.07, M.plinth, len / 2, 0.05, (D - 0.07) / 2, g, false);
-    box(len, 0.76, D - 0.02, M.carcass, len / 2, 0.48, (D - 0.02) / 2, g);
+    if (s.style === 'classic') { // furniture-like base in the door colour with a moulded top edge
+      box(len, 0.1, D - 0.035, s.mat, len / 2, 0.05, (D - 0.035) / 2, g, false);
+      add(g, rbox(len, 0.016, D - 0.012, 0.006), s.mat, len / 2, 0.104, (D - 0.012) / 2, false);
+    } else box(len, 0.1, D - 0.07, M.plinth, len / 2, 0.05, (D - 0.07) / 2, g, false);
+    carcass(len, 0.76, D - 0.02, s, len / 2, 0.48, (D - 0.02) / 2, g);
+    backing(g, len, 0.74, len / 2, 0.48, D - 0.02);
     const fl = s.material === 'frameless';
     const top = fl ? 0.815 : 0.835;
     for (let i = 0; i < n; i++) {
@@ -497,7 +591,7 @@ export function createKitchen(host) {
         const cx = mw * i + mw / 2;
         if (opts.cooktop === i && s.style !== 'modern' && s.material !== 'frameless') continue; // chimney hood instead
         if (glassAt.has(i)) displayInside(g, cx, mw, uy, uh, ud);
-        else box(mw, uh, ud - 0.02, M.carcass, cx, uy + uh / 2, (ud - 0.02) / 2, g);
+        else { carcass(mw, uh, ud - 0.02, s, cx, uy + uh / 2, (ud - 0.02) / 2, g, true); backing(g, mw, uh, cx, uy + uh / 2, ud - 0.02); }
         const d = door(mw - gap * 2, uh - 0.006, s, { handle: 'upper', side: i % 2 ? -1 : 1, glass: glassAt.has(i) });
         d.position.set(cx, uy + uh / 2, ud - 0.02); g.add(d);
       }
@@ -508,14 +602,12 @@ export function createKitchen(host) {
       wash.rotation.x = -Math.PI / 2;
       g.add(wash);
       if (opts.cooktop != null) hood(g, mw * opts.cooktop + mw / 2, s, uy, uh, mw);
-      if (s.style !== 'modern') { // crown: a band, a quarter-round cove and a cap
-        const cl = s.style === 'classic';
-        add(g, rbox(len + 0.02, cl ? 0.05 : 0.035, ud + 0.02, 0.004), s.mat, len / 2, uy + uh + (cl ? 0.025 : 0.0175), (ud + 0.02) / 2);
-        if (cl) {
-          const cove = add(g, new THREE.CylinderGeometry(0.035, 0.035, len + 0.06, 12, 1, false, 0, Math.PI / 2), s.mat, len / 2, uy + uh + 0.05, ud + 0.02);
-          cove.rotation.z = Math.PI / 2; cove.rotation.x = Math.PI;
-          add(g, rbox(len + 0.1, 0.022, ud + 0.08, 0.005), s.mat, len / 2, uy + uh + 0.096, (ud + 0.08) / 2);
-        }
+      if (s.style === 'classic') {
+        cornice(g, len, ud, uy + uh, s.mat);
+        // carved brackets under both ends of the wall cabinets
+        if (len > 0.9) for (const x of [0.04, len - 0.04]) corbel(g, x, uy, ud - 0.03, 0.26, s.mat);
+      } else if (s.style !== 'modern') { // neoclassic: a plain band
+        add(g, rbox(len + 0.02, 0.035, ud + 0.02, 0.004), s.mat, len / 2, uy + uh + 0.0175, (ud + 0.02) / 2);
       }
     }
     props(g, len, D, [opts.sink, opts.cooktop].filter((v) => v != null).map((i) => mw * i + mw / 2));
@@ -525,8 +617,10 @@ export function createKitchen(host) {
   function tallUnit(w, s, H = 2.25) {
     const g = new THREE.Group();
     contact(g, w, 0.58);
-    box(w, 0.1, 0.52, M.plinth, w / 2, 0.05, 0.26, g, false);
-    box(w, H - 0.1, 0.58, M.carcass, w / 2, 0.1 + (H - 0.1) / 2, 0.29, g);
+    if (s.style === 'classic') box(w, 0.1, 0.555, s.mat, w / 2, 0.05, 0.2775, g, false);
+    else box(w, 0.1, 0.52, M.plinth, w / 2, 0.05, 0.26, g, false);
+    carcass(w, H - 0.1, 0.58, s, w / 2, 0.1 + (H - 0.1) / 2, 0.29, g, true);
+    backing(g, w, H - 0.1, w / 2, 0.1 + (H - 0.1) / 2, 0.58);
     const n = Math.max(1, Math.round(w / 0.45));
     const dw = w / n - 0.006;
     for (let i = 0; i < n; i++) {
@@ -535,18 +629,23 @@ export function createKitchen(host) {
       const d = door(dw, lower - 0.01, s, { handle: 'tall', side: i % 2 ? -1 : 1 }); d.position.set(cx, 0.1 + lower / 2 + 0.005, 0.58); g.add(d);
       const d2 = door(dw, 0.48, s, { handle: 'upper', side: i % 2 ? -1 : 1 }); d2.position.set(cx, H - 0.25, 0.58); g.add(d2);
     }
-    if (s.style !== 'modern') add(g, rbox(w + 0.04, s.style === 'classic' ? 0.08 : 0.04, 0.62, 0.005), s.mat, w / 2, H + (s.style === 'classic' ? 0.04 : 0.02), 0.31);
+    if (s.style === 'classic') cornice(g, w, 0.6, H, s.mat);
+    else if (s.style !== 'modern') add(g, rbox(w + 0.04, 0.04, 0.62, 0.005), s.mat, w / 2, H + 0.02, 0.31);
     return g;
   }
 
-  function wardrobe(len, H, s) {
+  function wardrobe(len, H, s, extras = true) {
     const g = new THREE.Group();
     if (len < 0.3) return g;
     const n = Math.max(2, Math.round(len / 0.45));
     const dw = len / n - 0.004;
     contact(g, len, 0.58);
-    box(len, 0.08, 0.54, M.plinth, len / 2, 0.04, 0.27, g, false);
-    box(len, H - 0.08, 0.58, M.carcass, len / 2, 0.08 + (H - 0.08) / 2, 0.29, g);
+    if (s.style === 'classic') {
+      box(len, 0.08, 0.565, s.mat, len / 2, 0.04, 0.2825, g, false);
+      add(g, rbox(len, 0.014, 0.59, 0.005), s.mat, len / 2, 0.083, 0.295, false);
+    } else box(len, 0.08, 0.54, M.plinth, len / 2, 0.04, 0.27, g, false);
+    carcass(len, H - 0.08, 0.58, s, len / 2, 0.08 + (H - 0.08) / 2, 0.29, g, true);
+    backing(g, len, H - 0.08, len / 2, 0.08 + (H - 0.08) / 2, 0.58);
     for (let i = 0; i < n; i++) {
       const cx = (len / n) * i + len / n / 2;
       const main = H - 0.08 - 0.42;
@@ -555,8 +654,10 @@ export function createKitchen(host) {
       const d2 = door(dw, 0.4, s, { handle: 'upper', side: -side }); d2.position.set(cx, H - 0.21, 0.58); g.add(d2);
     }
     box(len - 0.04, 0.008, 0.016, M.led, len / 2, H - 0.004, 0.5, g, false);
-    if (s.style !== 'modern') add(g, rbox(len + 0.04, s.style === 'classic' ? 0.09 : 0.045, 0.62, 0.005), s.mat, len / 2, H + (s.style === 'classic' ? 0.045 : 0.0225), 0.31);
-    // a rug and a bench in front, for scale
+    if (s.style === 'classic') cornice(g, len, 0.6, H, s.mat);
+    else if (s.style !== 'modern') add(g, rbox(len + 0.04, 0.045, 0.62, 0.005), s.mat, len / 2, H + 0.0225, 0.31);
+    // a rug and a bench in front, for scale (only in front of the main run)
+    if (!extras) return g;
     const rug = add(g, new THREE.PlaneGeometry(Math.min(2.2, len * 0.7), 1.2), M.fabric, len / 2, 0.004, 1.35, false); rug.rotation.x = -Math.PI / 2;
     add(g, rbox(0.9, 0.42, 0.4, 0.04), M.skirting, len / 2, 0.21, 1.5);
     return g;
@@ -568,7 +669,8 @@ export function createKitchen(host) {
     const blob = new THREE.Mesh(new THREE.PlaneGeometry(len + 0.9, D + 0.9), M.shadowBlob);
     blob.rotation.x = -Math.PI / 2; blob.position.set(0, 0.003, 0); blob.renderOrder = 1; g.add(blob);
     box(len, 0.1, D - 0.12, M.plinth, 0, 0.05, 0, g, false);
-    box(len, 0.76, D - 0.04, M.carcass, 0, 0.48, 0, g);
+    carcass(len, 0.76, D - 0.04, s, 0, 0.48, 0, g);
+    backing(g, len, 0.74, 0, 0.48, (D - 0.04) / 2);
     const n = Math.max(1, Math.round(len / 0.6));
     const mw = len / n;
     for (let i = 0; i < n; i++) {
@@ -666,8 +768,8 @@ export function createKitchen(host) {
 
     if (closet) {
       g.add(place(wardrobe(W1, H, s), 0, 0, 0));
-      if (sides.includes('r')) g.add(place(wardrobe(W2 - 0.6, H, s), W1, 0.6, -Math.PI / 2));
-      if (sides.includes('l')) g.add(place(wardrobe(W3 - 0.6, H, s), 0, 0.6 + (W3 - 0.6), Math.PI / 2));
+      if (sides.includes('r')) g.add(place(wardrobe(W2 - 0.6, H, s, false), W1, 0.6, -Math.PI / 2));
+      if (sides.includes('l')) g.add(place(wardrobe(W3 - 0.6, H, s, false), 0, 0.6 + (W3 - 0.6), Math.PI / 2));
     } else {
       const n1 = Math.max(1, Math.round(W1 / 0.6));
       if (shape === 'linear') {
@@ -737,8 +839,9 @@ export function createKitchen(host) {
     g.traverse((o) => {
       if (o.geometry) o.geometry.dispose();
       if (o.isLight && o.dispose) o.dispose();
-      const m = o.material;
-      if (m && !shared.has(m)) { if (m.map && !shared.has(m.map)) m.map.dispose(); m.dispose(); }
+      for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+        if (m && !shared.has(m)) { if (m.map && !shared.has(m.map)) m.map.dispose(); m.dispose(); }
+      }
     });
   }
 
@@ -763,7 +866,6 @@ export function createKitchen(host) {
   function setSize(w, h, ratio) {
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
-    if (composer) { composer.setPixelRatio(ratio); composer.setSize(w, h); }
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
@@ -791,17 +893,35 @@ export function createKitchen(host) {
   resize();
   loop();
 
-  // Picture for saving: render once at a fixed size, return a canvas.
+  // the pattern laid over a saved picture (loaded now, so it is ready when the visitor saves)
+  const mark = new Image();
+  mark.src = '/home/aux-pattern.svg';
+
+  // Picture for saving: render once at a fixed size (at twice the pixels, averaged down), return a canvas.
   function snapshot(w = 1600, h = 1000) {
     const old = new THREE.Vector2();
     renderer.getSize(old);
     if (group) group.position.y = 0;
     if (labels) labels.position.y = 0;
-    setSize(w, h, 1);
+    setSize(w, h, 2);
     draw();
     const out = document.createElement('canvas');
     out.width = w; out.height = h;
-    out.getContext('2d').drawImage(renderer.domElement, 0, 0, w, h);
+    const ctx = out.getContext('2d');
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(renderer.domElement, 0, 0, w, h);
+    // AUX's pattern, faint, over the picture, the same size as on the page (a tile about half the width)
+    if (mark.complete && mark.naturalWidth) {
+      const tw = Math.round(w * 0.48), th = Math.round(tw * (mark.naturalHeight / mark.naturalWidth));
+      const tile = document.createElement('canvas');
+      tile.width = tw; tile.height = th;
+      tile.getContext('2d').drawImage(mark, 0, 0, tw, th);
+      const pat = ctx.createPattern(tile, 'repeat');
+      if (pat) {
+        pat.setTransform(new DOMMatrix().translate(((w - tw) / 2) % tw, ((h - th) / 2) % th)); // a tile centred, as on the page
+        ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.6; ctx.fillStyle = pat; ctx.fillRect(0, 0, w, h); ctx.restore();
+      }
+    }
     setSize(old.x, old.y, pr);
     need = true;
     return out;
