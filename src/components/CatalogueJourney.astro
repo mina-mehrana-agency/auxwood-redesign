@@ -41,7 +41,7 @@
     }
     Promise.all([import('../scripts/catalogueJourney.js'), import('../scripts/swarm.js')]).then(([{ startCatalogue }, { startSwarm }]) => {
       if (wide && !still) document.documentElement.classList.add('has-unit');
-      const cj = startCatalogue({ film, video, after, unit: root.querySelector('.cj__unit'), empty, stage, photo, travel: wide && !still });
+      const cj = startCatalogue({ film, video, after, unit: root.querySelector('.cj__unit'), empty, stage, cards: [...document.querySelectorAll('.feat__card')], photo, travel: wide && !still });
       if (wide && !still && matchMedia('(hover: hover)').matches) {
         // sawdust swarms round the pointer over the hero; it puffs out when the kitchen has risen
         const canvas = document.createElement('canvas');

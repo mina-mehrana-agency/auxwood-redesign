@@ -1,10 +1,11 @@
 // Home hero film (Mina 2026-11-26, after a pop-up catalogue reel; made in Google Flow): the black catalogue
 // «کاتالوگ پروژه‌های آکس چوب» opens and project AUX507's kitchen rises out of its pages. Scrolling, the kitchen's
 // upper-cabinet unit lifts out of the miniature (the film's last frame crossfades to the same frame without it),
-// opens its doors on the way down to the short stage at the top of section 2 (the stocked shelves slide out like
-// a supermarket shelf), stays open in the middle of the screen while the cards pass under it, closes, turns to the
-// front (keyed frames in /home/unit/, played by scroll) and lands on the empty wall of the same project's photo in
-// section 3, which then shows its cabinets again. One canvas, placed with a CSS matrix3d (a homography) every frame.
+// opens fully as it comes down into the short stage at the top of section 2 (the stocked shelves slide out like
+// a supermarket shelf), stays open in the middle of the screen over the first row of cards, closes over the second,
+// turns to the front slowly above section 3 (keyed frames in /home/unit/, played by scroll) and lands on the empty
+// wall of the same project's photo, which then shows its cabinets again. One canvas, placed with a CSS matrix3d
+// (a homography) every frame.
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
@@ -37,7 +38,7 @@ const MINI = [[97, 448], [390, 428], [390, 537], [97, 582]];
 const SLOT = [[378, 222], [823, 222], [823, 362], [378, 362]];
 const rectPts = ([x0, y0, x1, y1]) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
-export function startCatalogue({ film, video, after, unit, empty, stage, photo, travel }) {
+export function startCatalogue({ film, video, after, unit, empty, stage, cards = [], photo, travel }) {
   const ctx = unit.getContext('2d');
   const pageRect = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY, w: r.width, h: r.height }; };
   const filmPoint = () => {
@@ -57,12 +58,25 @@ export function startCatalogue({ film, video, after, unit, empty, stage, photo, 
   };
   const mix = (P, R, t) => P.map((p, i) => [lerp(p[0], R[i][0], smooth(t)), lerp(p[1], R[i][1], smooth(t))]);
 
-  // scroll -> frame: [scroll, frame] stops, straight lines between them
-  const at = (stops, s) => {
+  // scroll -> frame: [scroll, frame] stops; between two stops the frames play at an even visible speed (cum is the
+  // frames' cumulative visible change, from unit.json), so a slow turn stays slow and still stretches are skipped
+  const cumAt = (cum, f) => { const i = Math.floor(f), j = Math.min(cum.length - 1, i + 1); return lerp(cum[i], cum[j], f - i); };
+  const frameAt = (cum, c, a, b) => {
+    for (let i = Math.floor(a); i < Math.ceil(b); i++) {
+      if (cum[i + 1] >= c) return clamp(i + (c - cum[i]) / Math.max(1e-6, cum[i + 1] - cum[i]), a, b);
+    }
+    return b;
+  };
+  const at = (stops, s, cum) => {
+    for (let i = 1; i < stops.length; i++) stops[i][0] = Math.max(stops[i][0], stops[i - 1][0] + 1);
     if (s <= stops[0][0]) return stops[0][1];
     for (let i = 1; i < stops.length; i++) {
       const [s1, f1] = stops[i];
-      if (s <= s1) { const [s0, f0] = stops[i - 1]; return lerp(f0, f1, clamp((s - s0) / Math.max(1, s1 - s0))); }
+      if (s > s1) continue;
+      const [s0, f0] = stops[i - 1];
+      if (f0 === f1) return f0;
+      const c = lerp(cumAt(cum, f0), cumAt(cum, f1), clamp((s - s0) / (s1 - s0)));
+      return frameAt(cum, c, f0, f1);
     }
     return stops[stops.length - 1][1];
   };
@@ -104,33 +118,40 @@ export function startCatalogue({ film, video, after, unit, empty, stage, photo, 
     const wide = meta.bbox.reduce((m, b) => Math.max(m, b[2] - b[0]), 0);
     // 1 hero: the unit sits exactly where the miniature's cabinets are
     const A = MINI.map(filmPoint());
-    // 2 the short stage at the top of section 2: the unit arrives there, then its centre stays in the middle of the
-    // screen while sections 2 and 3 pass under it (open, then closing)
+    // where things are, as the scroll that brings them to the middle of the screen:
+    // the short stage at the top of section 2, the first and the last row of cards, the top of section 3, the photo
+    const centred = (y) => y - vh / 2;
     const st = pageRect(stage);
     const mid = st.y + st.h / 2;
-    const p0 = mid - vh / 2, p1 = p0 + vh * 0.85;
-    const cx = st.x + st.w / 2, cy = Math.max(mid - sy, vh / 2);
-    // 3 the photo in section 3: it turns to the front on the way there
+    const p0 = centred(mid);
+    const rows = cards.map((c) => pageRect(c)).sort((a, b) => a.y - b.y);
+    const r1 = rows.length ? centred(rows[0].y + rows[0].h / 2) : p0 + vh * 0.4;
+    const r2 = rows.length ? centred(rows[rows.length - 1].y + rows[rows.length - 1].h / 2) : r1 + vh * 0.3;
     const quad = photoQuad();
     const scy = (quad[0][1] + quad[2][1]) / 2;
-    const sD = Math.max(p1 + vh * 0.45, scy + sy - vh * 0.5);
+    const sS = centred(scy + sy);
+    // it arrives at the stage, then its centre stays in the middle of the screen while the cards pass under it
+    const cx = st.x + st.w / 2, cy = Math.max(mid - sy, vh / 2);
 
-    // the frames: the doors open while it flies in, the shelves slide out as it arrives, it stays open while the
-    // cards pass under it, closes, then turns to the front slowly on the way down to the photo
+    // the frames: the doors open as it comes down into the stage and it is fully open there, it stays open over the
+    // first row of cards, closes over the second, then turns to the front slowly above section 3 before it goes in
+    const turnEnd = Math.max(sS - vh * 0.02, r2 + vh * 0.4);
     const f = at([
-      [p0 * 0.4, 0], [p0, M.doors], [p0 + vh * 0.15, M.open1], [p0 + vh * 0.55, M.open1],
-      [p1, M.close1], [p1 + vh * 0.03, M.turn0], [sD - vh * 0.04, M.turn1],
-    ], sv);
+      [p0 * 0.45, 0], [p0 - vh * 0.1, M.doors], [p0 + vh * 0.04, M.open1], [r1 - vh * 0.04, M.open1],
+      [r2, M.close1], [r2 + vh * 0.03, M.turn0], [turnEnd, M.turn1],
+    ], sv, meta.cum);
     draw(f);
     // the anchor rectangle stays the closed unit's until the turn, then moves to the front-facing one
-    const tt = clamp((f - M.turn0) / (M.turn1 - M.turn0));
-    const ref = first.map((v, k) => lerp(v, last[k], tt)), rw = ref[2] - ref[0];
+    const tt = f <= M.turn0 ? 0 : (cumAt(meta.cum, f) - meta.cum[M.turn0]) / (meta.cum[M.turn1] - meta.cum[M.turn0]);
+    const ref = first.map((v, k) => lerp(v, last[k], clamp(tt))), rw = ref[2] - ref[0];
     const ks = Math.min(st.w * 0.62, 760) / wide; // frame px -> screen px while it floats
     const S = fit(ref, cx, cy, rw * ks);
+    // it starts for the photo a little after it has closed and lands as the turn ends
+    const go = r2 + vh * 0.15, sD = Math.max(turnEnd + vh * 0.05, go + 200);
     let Q;
     if (sv <= p0) Q = mix(A, S, sv / p0);
-    else if (sv <= p1) Q = S;
-    else Q = mix(S, quad, clamp((sv - p1) / (sD - p1)));
+    else if (sv <= go) Q = S;
+    else Q = mix(S, quad, clamp((sv - go) / (sD - go)));
     unit.style.transform = homography(rectPts(ref), Q);
     // shows once the film is over and the page moves; melts into the photo when it lands
     const land = 1 - smooth((sv - (sD - 30)) / 70);
