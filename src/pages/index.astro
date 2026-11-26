@@ -240,7 +240,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   </section>
 
   <!-- 9 · FAQ -->
-  <section class="section faqsec">
+  <section class="section faqsec pat">
     <div class="wrap faqsec__grid">
       <div class="faqsec__head">
         <p class="eyebrow rv">سوالات متداول</p>
@@ -280,7 +280,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   </section>
 
   <!-- 10 · Team -->
-  <section class="section team duo duo--left duo--media-last">
+  <section class="section team duo duo--left duo--media-last pat">
     <div class="wrap team__grid">
       <div>
         <p class="eyebrow rv">بهترین حرفه ای ها</p>
@@ -301,7 +301,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   </section>
 
   <!-- 11 · Reviews -->
-  <section class="section--tight quotes">
+  <section class="section--tight quotes pat">
     <div class="wrap">
       <div class="head head--center"><p class="eyebrow rv">رضایت مشتریان</p><p class="title title--s rv">مشتریان درباره آکس چوب چه میگویند</p></div>
       <div class="grid grid--2">
@@ -318,7 +318,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
 
   <!-- 12 · Latest articles and news, in the live page's order (its responsive copies stay hidden) -->
   <div class="vh">{articles.slice(0, 2).map((p) => <><h4>{p.title}</h4>{excerptHead[p.title] && <h2>{excerptHead[p.title]}</h2>}</>)}</div>
-  <section class="section--tight">
+  <section class="section--tight pat">
     <div class="wrap">
       <div class="head"><p class="title title--s rv">آخرین اخبار</p></div>
       <div class="grid grid--2">
@@ -331,7 +331,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
       </div>
     </div>
   </section>
-  <section class="section">
+  <section class="section pat">
     <div class="wrap">
       <div class="head head--row"><p class="title title--s rv">آخرین مقالات</p><a class="link-arrow" href="/blog/">بلاگ ها<Fragment set:html={arrow} /></a></div>
       <div class="grid grid--4">
@@ -526,8 +526,12 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   /* AUX's brand pattern (the double-line AUX mark in thin outline, as on AUX's own product photos) behind the
      projects ring and the order steps (Mina 2026-11-26), faint (half strength, Mina: fainter); it fades out at the
      section's top and bottom */
-  .ringsec::before, .process__pin::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5; background: url('/home/aux-pattern.svg') 50% 0 / 560px 420px repeat;
+  .ringsec::before, .process__pin::before, .pat::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5; background: url('/home/aux-pattern.svg') 50% 0 / 560px 420px repeat;
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
+  /* the same behind the FAQ, the team, the customers' words, the news and the articles (Mina 2026-11-26); on its
+     own ::after, below a charcoal half panel (.duo::before, z -1) */
+  .pat { position: relative; isolation: isolate; }
+  .pat::after { z-index: -2; }
   .ringsec .head { margin-bottom: 8px; }
   .ring { --w: clamp(200px, 23vw, 330px); position: relative; height: calc(var(--w) * 1.5); perspective: 1500px; perspective-origin: 50% 30%; cursor: grab; touch-action: pan-y; user-select: none; }
   .ring:active { cursor: grabbing; }
