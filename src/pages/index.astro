@@ -2,7 +2,7 @@
 // Home. Every sentence below is copied from the live auxwood.com home page (or its About page for the figures).
 import Base from '../layouts/Base.astro';
 import Stories from '../components/Stories.astro';
-import DoorJourney from '../components/DoorJourney.astro';
+import CatalogueJourney from '../components/CatalogueJourney.astro';
 import { home, posts, jdate, fa } from '../lib/site';
 
 const U = '/wp-content/uploads/';
@@ -99,15 +99,20 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
           {stats.map((s) => <div><dt data-count={s.n}>{fa(s.n.toLocaleString('en-US')).replace(/,/g, '٬')}</dt><dd>{s.l}</dd></div>)}
         </dl>
       </div>
-      <!-- the travelling cabinet (DoorJourney) stands here in place of the old photo stack -->
-      <div class="hero__scene" id="scene" aria-hidden="true"></div>
+      <!-- the catalogue film (Google Flow): «کاتالوگ پروژه‌های آکس چوب» opens and project AUX507 rises out of it -->
+      <div class="hero__scene" id="scene" aria-hidden="true">
+        <div class="hero__film">
+          <video id="heroFilm" src="/home/catalogue.mp4" poster="/home/catalogue-first.webp" muted playsinline autoplay preload="auto" tabindex="-1"></video>
+          <img class="hero__film-after" src="/home/catalogue-noupper.webp" alt="" decoding="async" />
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- 1b · Stories: short clips in circles, Instagram-style -->
   <Stories />
-  <!-- the cabinet door that travels from the hero, through section 2, into section 3's kitchen photo -->
-  <DoorJourney />
+  <!-- the kitchen's upper cabinets lift out of the catalogue and travel into section 3's photo of the same project -->
+  <CatalogueJourney />
 
   <!-- 2 · What AUX makes -->
   <section class="section feat">
@@ -134,7 +139,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   <section class="section help duo duo--right duo--media-first">
     <div class="wrap help__grid">
       <div class="help__media rv" data-tilt="6">
-        <img class="help__a" src={U + '2026/10/aux-home-a1-classic-white-marble.jpg'} alt="کابینت کلاسیک سفید با بک‌اسپلش سنگ مرمر مشکی - آکس چوب" loading="lazy" data-depth="10" />
+        <img class="help__a" src={U + '2026/10/IMG_7627.webp'} alt="آشپزخانه سفید و مشکی پروژه AUX507 - آکس چوب" loading="lazy" data-depth="10" />
         <img class="help__b" src={U + '2026/10/aux-home-a2-classic-cream-island.jpg'} alt="کابینت کلاسیک کرم با جزیره چوبی - آکس چوب" loading="lazy" data-depth="40" />
       </div>
       <div class="help__copy">
@@ -374,10 +379,10 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .hero__stats { display: flex; gap: 32px; margin: 44px 0 0; padding-top: 26px; border-top: 1px solid var(--line); }
   .hero__stats dt { font-size: 26px; font-weight: 900; color: var(--ink); line-height: 1.2; }
   .hero__stats dd { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-  .hero__scene { position: relative; height: min(64vh, 600px); perspective: 1600px; perspective-origin: 50% 40%; }
-  /* phones and reduced motion: the cabinet as a still (the live 3D one takes over on large screens) */
-  @media (max-width: 999px) { .hero__scene { background: url('/hero/cabinet-workshop.webp') center / contain no-repeat; } }
-  @media (prefers-reduced-motion: reduce) { .hero__scene { background: url('/hero/cabinet-workshop.webp') center / contain no-repeat; } }
+  .hero__scene { position: relative; height: min(64vh, 600px); display: grid; place-items: center; }
+  .hero__film { position: relative; height: 100%; aspect-ratio: 3 / 4; max-width: 100%; border-radius: var(--radius); overflow: hidden; background: #2b2118; box-shadow: 0 50px 90px -40px rgb(40 28 16 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.5) inset; }
+  .hero__film video, .hero__film-after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero__film-after { opacity: 0; pointer-events: none; }
   .hero__stack { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(var(--ry, -16deg)) rotateX(var(--rx, 7deg)); transition: transform 0.9s var(--ease); }
   .c3d { position: absolute; border-radius: 26px; overflow: hidden; background: var(--sand); box-shadow: 0 50px 80px -40px rgb(16 17 20 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.6) inset; transform-style: preserve-3d; transition: transform 1s var(--ease); }
   .c3d img { width: 100%; height: 100%; object-fit: cover; }
@@ -390,7 +395,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   @media (max-width: 960px) {
     .hero { min-height: 0; padding-top: 110px; }
     .hero__grid { grid-template-columns: 1fr; gap: 24px; }
-    .hero__scene { height: 64vw; max-height: 440px; }
+    .hero__scene { height: min(116vw, 520px); }
     .hero__stats { gap: 18px; flex-wrap: wrap; }
     .hero__stats dt { font-size: 21px; }
   }
