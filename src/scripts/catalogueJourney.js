@@ -1,10 +1,10 @@
 // Home hero film (Mina 2026-11-26, after a pop-up catalogue reel; made in Google Flow): the black catalogue
 // «کاتالوگ پروژه‌های آکس چوب» opens and project AUX507's kitchen rises out of its pages. Scrolling, the kitchen's
 // upper-cabinet unit lifts out of the miniature (the film's last frame crossfades to the same frame without it),
-// grows on the stage at the top of section 2 where its doors open and the stocked shelves slide out like a
-// supermarket shelf, closes again and turns to the front (keyed frames in /home/unit/, played by scroll), passes
-// down the lane between the cards and lands on the empty wall of the same project's photo in section 3, which
-// then shows its cabinets again. One canvas, placed with a CSS matrix3d (a homography) every frame.
+// opens its doors on the way down to the short stage at the top of section 2 (the stocked shelves slide out like
+// a supermarket shelf), stays open in the middle of the screen while the cards pass under it, closes, turns to the
+// front (keyed frames in /home/unit/, played by scroll) and lands on the empty wall of the same project's photo in
+// section 3, which then shows its cabinets again. One canvas, placed with a CSS matrix3d (a homography) every frame.
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
@@ -37,7 +37,7 @@ const MINI = [[97, 448], [390, 428], [390, 537], [97, 582]];
 const SLOT = [[378, 222], [823, 222], [823, 362], [378, 362]];
 const rectPts = ([x0, y0, x1, y1]) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
-export function startCatalogue({ film, video, after, unit, empty, stage, lane, photo, travel }) {
+export function startCatalogue({ film, video, after, unit, empty, stage, photo, travel }) {
   const ctx = unit.getContext('2d');
   const pageRect = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY, w: r.width, h: r.height }; };
   const filmPoint = () => {
@@ -104,37 +104,33 @@ export function startCatalogue({ film, video, after, unit, empty, stage, lane, p
     const wide = meta.bbox.reduce((m, b) => Math.max(m, b[2] - b[0]), 0);
     // 1 hero: the unit sits exactly where the miniature's cabinets are
     const A = MINI.map(filmPoint());
-    // 2 the stage at the top of section 2 (tall): the unit's centre stays in the middle of the screen while it passes
+    // 2 the short stage at the top of section 2: the unit arrives there, then its centre stays in the middle of the
+    // screen while sections 2 and 3 pass under it (open, then closing)
     const st = pageRect(stage);
-    const top = st.y + 250, bot = Math.max(top + 1, st.y + st.h - 250);
-    const p0 = top - vh / 2, p1 = bot - vh / 2, R = p1 - p0;
-    const cx = st.x + st.w / 2, cy = clamp(sy + vh / 2, top, bot) - sy;
-    // 3 the lane between the cards; 4 the photo
-    const ln = pageRect(lane);
-    const sC = Math.max(ln.y + ln.h / 2 - vh / 2, p1 + vh * 0.4);
+    const mid = st.y + st.h / 2;
+    const p0 = mid - vh / 2, p1 = p0 + vh * 0.85;
+    const cx = st.x + st.w / 2, cy = Math.max(mid - sy, vh / 2);
+    // 3 the photo in section 3: it turns to the front on the way there
     const quad = photoQuad();
     const scy = (quad[0][1] + quad[2][1]) / 2;
-    const sD = Math.max(sC + 200, scy + sy - vh * 0.5);
+    const sD = Math.max(p1 + vh * 0.45, scy + sy - vh * 0.5);
 
-    // the frames: the doors open while it flies in, the shelves slide out as it arrives, it stays open for most of
-    // the stage, closes at the stage's end, then turns to the front slowly on the way down to the lane
+    // the frames: the doors open while it flies in, the shelves slide out as it arrives, it stays open while the
+    // cards pass under it, closes, then turns to the front slowly on the way down to the photo
     const f = at([
-      [p0 * 0.4, 0], [p0, M.doors], [p0 + R * 0.22, M.open1], [p0 + R * 0.64, M.open1],
-      [p1, M.close1], [p1 + vh * 0.04, M.turn0], [sC, M.turn1],
+      [p0 * 0.4, 0], [p0, M.doors], [p0 + vh * 0.15, M.open1], [p0 + vh * 0.55, M.open1],
+      [p1, M.close1], [p1 + vh * 0.03, M.turn0], [sD - vh * 0.04, M.turn1],
     ], sv);
     draw(f);
     // the anchor rectangle stays the closed unit's until the turn, then moves to the front-facing one
     const tt = clamp((f - M.turn0) / (M.turn1 - M.turn0));
     const ref = first.map((v, k) => lerp(v, last[k], tt)), rw = ref[2] - ref[0];
-    const ks = Math.min(st.w * 0.62, 760) / wide;               // frame px -> screen px on the stage
-    const kl = Math.min(ln.w * 0.95, 300) / (last[2] - last[0]); // in the lane the front-facing unit is 300 px wide
+    const ks = Math.min(st.w * 0.62, 760) / wide; // frame px -> screen px while it floats
     const S = fit(ref, cx, cy, rw * ks);
-    const L = fit(ref, ln.x + ln.w / 2, ln.y + ln.h / 2 - sy, rw * kl);
     let Q;
     if (sv <= p0) Q = mix(A, S, sv / p0);
     else if (sv <= p1) Q = S;
-    else if (sv <= sC) Q = mix(S, L, (sv - p1) / (sC - p1));
-    else Q = mix(L, quad, clamp((sv - sC) / (sD - sC)));
+    else Q = mix(S, quad, clamp((sv - p1) / (sD - p1)));
     unit.style.transform = homography(rectPts(ref), Q);
     // shows once the film is over and the page moves; melts into the photo when it lands
     const land = 1 - smooth((sv - (sD - 30)) / 70);
