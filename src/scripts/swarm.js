@@ -40,8 +40,9 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
     const box = (sel, pad) => { const r = document.querySelector(sel)?.getBoundingClientRect(); return r ? { l: r.left - ar.left - pad, r: r.right - ar.left + pad, t: r.top - ar.top - pad, b: r.bottom - ar.top + pad } : null; };
     const text = box(avoid, 24), film = box('.hero__film', 6);
     const inside = (b, x, y) => b && x > b.l && x < b.r && y > b.t && y < b.b;
-    const N = Math.round(clamp((ar.width * ar.height) / 21000, 32, 66));
-    const GAP = clamp(Math.sqrt((ar.width * ar.height) / N) * 0.42, 34, 70); // no two pieces closer than this
+    // a few only (Mina 2026-11-26: "far fewer"): about 25 on a 1440 x 900 hero
+    const N = Math.round(clamp((ar.width * ar.height) / 52000, 12, 28));
+    const GAP = clamp(Math.sqrt((ar.width * ar.height) / N) * 0.42, 34, 110); // no two pieces closer than this
     const r2 = mulberry(5);
     P = [];
     let tries = 0;
