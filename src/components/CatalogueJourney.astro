@@ -12,8 +12,9 @@
 <style is:global>
   .cj { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
   .cj__unit { position: absolute; left: 0; top: 0; transform-origin: 0 0; opacity: 0; will-change: transform, opacity; }
-  /* the stage at the top of section 2 where the unit opens (only when the travel runs) */
-  html.has-unit .feat__stage { display: block; }
+  /* the stage at the top of section 2 where the unit opens (only when the travel runs); tall, so the unit can stay
+     open in the middle of the screen for a good while before it closes */
+  html.has-unit .feat__stage { display: block; height: calc(500px + 95vh); }
   /* the shavings lie behind the hero's content: never over the film or the words */
   .hero__dust { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
   .hero .hero__grid { position: relative; z-index: 1; }

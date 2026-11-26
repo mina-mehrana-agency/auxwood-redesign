@@ -57,7 +57,17 @@ export function startCatalogue({ film, video, after, unit, empty, stage, lane, p
   };
   const mix = (P, R, t) => P.map((p, i) => [lerp(p[0], R[i][0], smooth(t)), lerp(p[1], R[i][1], smooth(t))]);
 
-  let meta = null, imgs = [], drawn = '', ended = false, raf = 0;
+  // scroll -> frame: [scroll, frame] stops, straight lines between them
+  const at = (stops, s) => {
+    if (s <= stops[0][0]) return stops[0][1];
+    for (let i = 1; i < stops.length; i++) {
+      const [s1, f1] = stops[i];
+      if (s <= s1) { const [s0, f0] = stops[i - 1]; return lerp(f0, f1, clamp((s - s0) / Math.max(1, s1 - s0))); }
+    }
+    return stops[stops.length - 1][1];
+  };
+
+  let meta = null, imgs = [], drawn = '', ended = false, raf = 0, sv = null, then = 0;
   const finishFilm = () => { if (ended) return; ended = true; if (video.duration && video.currentTime < video.duration - 0.05) { video.pause(); video.currentTime = video.duration; } request(); };
   video.addEventListener('ended', () => { ended = true; request(); });
 
@@ -77,45 +87,57 @@ export function startCatalogue({ film, video, after, unit, empty, stage, lane, p
     drawn = key;
   }
 
-  function update() {
+  function update(now = performance.now()) {
     raf = 0;
     const sy = scrollY, vh = innerHeight;
-    const lift = smooth(sy / 90);
+    // the journey follows the scroll with a little inertia (sv), so one wheel notch never jumps a run of frames;
+    // where things are on screen always comes from the real scroll
+    const dt = then ? Math.min(0.1, Math.max(0, now - then) / 1000) : 0.1; then = now;
+    if (sv === null || Math.abs(sy - sv) > vh * 1.5) sv = sy; else sv += (sy - sv) * (1 - Math.exp(-dt * 7));
+    if (Math.abs(sy - sv) < 0.5) sv = sy; else request();
+    const lift = smooth(sv / 90);
     if (sy > 4 && !ended) finishFilm();
     after.style.opacity = String(travel && ended ? lift : 0);
     if (!travel || !meta) return;
 
-    const first = meta.bbox[0], last = meta.bbox[meta.n - 1], wide = meta.bbox.reduce((m, b) => Math.max(m, b[2] - b[0]), 0);
+    const M = meta.marks, n = meta.n, first = meta.bbox[0], last = meta.bbox[n - 1];
+    const wide = meta.bbox.reduce((m, b) => Math.max(m, b[2] - b[0]), 0);
     // 1 hero: the unit sits exactly where the miniature's cabinets are
-    const A = (() => { const q = MINI.map(filmPoint()); return q; })();
-    // 2 the stage at the top of section 2: big, centred
+    const A = MINI.map(filmPoint());
+    // 2 the stage at the top of section 2 (tall): the unit's centre stays in the middle of the screen while it passes
     const st = pageRect(stage);
-    const sw = Math.min(st.w * 0.62, 760) * ((first[2] - first[0]) / wide);
-    const S = fit(first, st.x + st.w / 2, st.y + st.h / 2 - sy, sw);
-    const sB = st.y + st.h / 2 - vh / 2;
-    const play0 = sB - vh * 0.24, play1 = sB + vh * 0.36;
-    // 3 the lane between the cards, closed and facing front; 4 the photo
+    const top = st.y + 250, bot = Math.max(top + 1, st.y + st.h - 250);
+    const p0 = top - vh / 2, p1 = bot - vh / 2, R = p1 - p0;
+    const cx = st.x + st.w / 2, cy = clamp(sy + vh / 2, top, bot) - sy;
+    // 3 the lane between the cards; 4 the photo
     const ln = pageRect(lane);
-    const L = fit(last, ln.x + ln.w / 2, ln.y + ln.h / 2 - sy, Math.min(ln.w * 0.95, 300));
+    const sC = Math.max(ln.y + ln.h / 2 - vh / 2, p1 + vh * 0.4);
     const quad = photoQuad();
     const scy = (quad[0][1] + quad[2][1]) / 2;
-    const sC = Math.max(ln.y + ln.h / 2 - vh / 2, play1 + 120);
     const sD = Math.max(sC + 200, scy + sy - vh * 0.5);
 
-    // which frame: closed until the stage, then open / shelves out / close / turn front, then the last
-    const f = clamp((sy - play0) / (play1 - play0)) * (meta.n - 1);
+    // the frames: the doors open while it flies in, the shelves slide out as it arrives, it stays open for most of
+    // the stage, closes at the stage's end, then turns to the front slowly on the way down to the lane
+    const f = at([
+      [p0 * 0.4, 0], [p0, M.doors], [p0 + R * 0.22, M.open1], [p0 + R * 0.64, M.open1],
+      [p1, M.close1], [p1 + vh * 0.04, M.turn0], [sC, M.turn1],
+    ], sv);
     draw(f);
-    // the frame's reference rectangle follows its own frame: interpolate between the first and last bbox
-    const ref = f < meta.n - 1 ? first.map((v, k) => lerp(v, last[k], f / (meta.n - 1))) : last;
-    const SS = fit(ref, st.x + st.w / 2, st.y + st.h / 2 - sy, Math.min(st.w * 0.62, 760) * ((ref[2] - ref[0]) / wide));
+    // the anchor rectangle stays the closed unit's until the turn, then moves to the front-facing one
+    const tt = clamp((f - M.turn0) / (M.turn1 - M.turn0));
+    const ref = first.map((v, k) => lerp(v, last[k], tt)), rw = ref[2] - ref[0];
+    const ks = Math.min(st.w * 0.62, 760) / wide;               // frame px -> screen px on the stage
+    const kl = Math.min(ln.w * 0.95, 300) / (last[2] - last[0]); // in the lane the front-facing unit is 300 px wide
+    const S = fit(ref, cx, cy, rw * ks);
+    const L = fit(ref, ln.x + ln.w / 2, ln.y + ln.h / 2 - sy, rw * kl);
     let Q;
-    if (sy <= play0) Q = mix(A, S, sy / play0);
-    else if (sy <= play1) Q = SS;
-    else if (sy <= sC) Q = mix(SS, L, (sy - play1) / (sC - play1));
-    else Q = mix(L, quad, clamp((sy - sC) / (sD - sC)));
+    if (sv <= p0) Q = mix(A, S, sv / p0);
+    else if (sv <= p1) Q = S;
+    else if (sv <= sC) Q = mix(S, L, (sv - p1) / (sC - p1));
+    else Q = mix(L, quad, clamp((sv - sC) / (sD - sC)));
     unit.style.transform = homography(rectPts(ref), Q);
     // shows once the film is over and the page moves; melts into the photo when it lands
-    const land = 1 - smooth((sy - (sD - 30)) / 70);
+    const land = 1 - smooth((sv - (sD - 30)) / 70);
     unit.style.opacity = String(ended ? lift * land : 0);
     // the photo's wall is empty while the unit is away, its cabinets come back as it lands
     empty.style.opacity = String(ended ? lift * land : 0);
