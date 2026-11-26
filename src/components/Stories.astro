@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 // Home "stories": a row of circles under the hero, Instagram-style; a tap opens a full-screen viewer
 // with progress bars, auto-advance, hold to pause and swipe down to close.
 // For now three placeholder clips repeat to fill the row (Mina will send AUX's own videos).
-// The placeholder files (public/stories/reel-*) are third-party reels: git-ignored, never deploy them.
+// The three reels Mina sent for the row (2026-11-24, public/stories/reel-1..3) repeat to fill it until AUX's own clips come.
 const clips = [1, 2, 3].map((n) => ({ video: `/stories/reel-${n}.mp4`, poster: `/stories/reel-${n}.webp` }));
 // captions drawn from each clip (choosing a cabinet colour on samples / pull-down upper shelves /
 // cooking in a white kitchen with an island), three wordings each since the clips repeat for now
