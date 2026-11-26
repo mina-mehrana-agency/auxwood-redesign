@@ -279,8 +279,24 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
     </div>
   </section>
 
-  <!-- 10 · Team -->
-  <section class="section team duo duo--left duo--media-last pat">
+  <!-- 10 · Reviews (above the team, Mina 2026-11-26) -->
+  <section class="section--tight quotes pat">
+    <div class="wrap">
+      <div class="head head--center"><p class="eyebrow rv">رضایت مشتریان</p><p class="title title--s rv">مشتریان درباره آکس چوب چه میگویند</p></div>
+      <div class="grid grid--2">
+        {quotes.map(([q, by], i) => (
+          <figure class="quote rv" style={`--d:${i * 0.08}s`}>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 9c-4.4 1.6-7 5-7 9.6V23h7v-7H9.8c.3-2.6 1.7-4.4 4.2-5.4L13 9Zm13 0c-4.4 1.6-7 5-7 9.6V23h7v-7h-3.2c.3-2.6 1.7-4.4 4.2-5.4L26 9Z" fill="currentColor"/></svg>
+            <blockquote>"{q}"</blockquote>
+            <figcaption>-{by}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · Team -->
+  <section class="section team duo duo--left duo--media-last">
     <div class="wrap team__grid">
       <div>
         <p class="eyebrow rv">بهترین حرفه ای ها</p>
@@ -295,22 +311,6 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
             <div class="person__img"><img src={m.img} alt={m.name} loading="lazy" /></div>
             <div class="person__card glass" data-depth="30"><h4><a href={m.href}>{m.name}</a></h4><p>{m.role}</p></div>
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 11 · Reviews -->
-  <section class="section--tight quotes pat">
-    <div class="wrap">
-      <div class="head head--center"><p class="eyebrow rv">رضایت مشتریان</p><p class="title title--s rv">مشتریان درباره آکس چوب چه میگویند</p></div>
-      <div class="grid grid--2">
-        {quotes.map(([q, by], i) => (
-          <figure class="quote rv" style={`--d:${i * 0.08}s`}>
-            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 9c-4.4 1.6-7 5-7 9.6V23h7v-7H9.8c.3-2.6 1.7-4.4 4.2-5.4L13 9Zm13 0c-4.4 1.6-7 5-7 9.6V23h7v-7h-3.2c.3-2.6 1.7-4.4 4.2-5.4L26 9Z" fill="currentColor"/></svg>
-            <blockquote>"{q}"</blockquote>
-            <figcaption>-{by}</figcaption>
-          </figure>
         ))}
       </div>
     </div>
@@ -528,7 +528,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
      section's top and bottom */
   .ringsec::before, .process__pin::before, .pat::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5; background: url('/home/aux-pattern.svg') 50% 0 / 560px 420px repeat;
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
-  /* the same behind the FAQ, the team, the customers' words, the news and the articles (Mina 2026-11-26); on its
+  /* the same behind the FAQ, the customers' words, the news and the articles (Mina 2026-11-26); on its
      own ::after, below a charcoal half panel (.duo::before, z -1) */
   .pat { position: relative; isolation: isolate; }
   .pat::after { z-index: -2; }

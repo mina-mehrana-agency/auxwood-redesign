@@ -357,8 +357,9 @@ p { margin: 0; }
 .footer__map { margin-top: 48px; }
 .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 56px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / 0.1); font-size: 12.5px; }
 .footer__bottom img { height: 64px; width: auto; border-radius: 10px; background: #fff; padding: 4px; }
-/* the big outlined AUX sits behind the top of the footer (Mina: not as its own band at the bottom) */
-.footer__mark { position: absolute; z-index: -1; top: 34px; left: 0; right: 0; font-size: clamp(110px, 19vw, 290px); font-weight: 900; line-height: 0.8; letter-spacing: 0.04em; color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / 0.11); text-align: center; pointer-events: none; user-select: none; direction: ltr; }
+/* AUX's pattern, faint and light, behind the whole footer (Mina 2026-11-26: in place of the big outlined AUX,
+   which could not be seen); the dark-line pattern turned light */
+.footer::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('/home/aux-pattern.svg') 50% 0 / 560px 420px repeat; filter: invert(1); opacity: 0.55; }
 @media (max-width: 900px) { .footer__top { grid-template-columns: 1fr 1fr; } .footer__brand { grid-column: 1 / -1; } .footer { border-radius: 28px 28px 0 0; } }
 
 /* ---------- reveal on scroll ---------- */
