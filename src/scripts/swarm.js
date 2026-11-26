@@ -3,7 +3,8 @@
 // public/home/shavings.webp + .json) lie round the foot of the catalogue film like on a workshop desk. Moving the
 // pointer brushes them aside: the ones it touches slide away, lift and tumble (a flip about their own axis) and stay
 // where they come to rest. A click sends a strong wave; so does the moment the film's
-// kitchen has risen (burst). One 2D canvas behind the hero's content (it never covers the film or the words), drawn while the hero is on screen.
+// kitchen has risen (burst). Any move of the pointer sways them a little too (a soft parallax, each at its own depth).
+// One 2D canvas behind the hero's content (it never covers the film or the words), drawn while the hero is on screen.
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -39,7 +40,8 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
     const box = (sel, pad) => { const r = document.querySelector(sel)?.getBoundingClientRect(); return r ? { l: r.left - ar.left - pad, r: r.right - ar.left + pad, t: r.top - ar.top - pad, b: r.bottom - ar.top + pad } : null; };
     const text = box(avoid, 24), film = box('.hero__film', 6);
     const inside = (b, x, y) => b && x > b.l && x < b.r && y > b.t && y < b.b;
-    const N = Math.round(clamp((ar.width * ar.height) / 17000, 38, 80));
+    const N = Math.round(clamp((ar.width * ar.height) / 21000, 32, 66));
+    const GAP = clamp(Math.sqrt((ar.width * ar.height) / N) * 0.42, 34, 70); // no two pieces closer than this
     const r2 = mulberry(5);
     P = [];
     let tries = 0;
@@ -47,12 +49,15 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
       tries++;
       const x = r2() * ar.width, y = 60 + r2() * (ar.height - 60);
       if (inside(text, x, y) || inside(film, x, y)) continue;
-      // denser close to the film (spilled round the catalogue), thinning out across the hero
+      // scattered across the hero, a little denser near the film
       const d = Math.hypot(x - card.x, y - card.y) - card.r * 0.55;
-      if (r2() > Math.exp(-Math.max(0, d) / 180) * 0.85 + 0.04) continue;
-      // gathered above the film and to its right (toward the text); only a few below it and to its left
+      if (r2() > Math.exp(-Math.max(0, d) / 420) * 0.7 + 0.3) continue;
+      // still more above the film and to its right (toward the text) than below it and to its left
       const top = clamp((card.y - y) / ch * 0.5 + 0.5), right = clamp((x - card.x) / cw * 0.5 + 0.5);
-      if (r2() > 0.16 + 0.84 * Math.max(top, right) ** 1.5) continue;
+      if (r2() > 0.38 + 0.62 * Math.max(top, right) ** 1.2) continue;
+      // spread out: none right on top of another
+      const gap = tries < N * 30 ? GAP : GAP * 0.6;
+      if (P.some((q) => Math.hypot(q.x - x, q.y - y) < gap)) continue;
       const u = r2();
       const kind = u < 0.86 ? 'piece' : 'dust';
       const piece = atlas.map[Math.floor(r2() * atlas.map.length)];
@@ -61,6 +66,7 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
       P.push({
         x, y, rot: r2() * TAU, kind, piece, k: size / Math.max(piece[2], piece[3]), dust: 0.8 + r2() * 1.3,
         dc: WOOD[Math.floor(r2() * 3)], ox: 0, oy: 0, vx: 0, vy: 0, z: 0, vz: 0, ra: 0, va: 0, ph: r2() * TAU, tilt: 0, vt: 0,
+        dep: 0.35 + r2() * 0.9, px: 0, py: 0, // its depth for the pointer sway, and the sway itself
       });
     }
   }
@@ -75,13 +81,16 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
   // ---------- waves ----------
   const waves = [];
   let pointer = null, last = null, lastWave = null;
+  // where the pointer is over the hero, -1..1 from its middle (eased), and how fast it last moved
+  const aim = { x: 0, y: 0, tx: 0, ty: 0, sp: 0 };
   const SPEED = 620, WIDTH = 70;
   const wave = (x, y, strength) => { waves.push({ x, y, t: performance.now(), k: strength }); if (waves.length > 14) waves.shift(); };
   addEventListener('pointermove', (e) => {
     const ar = area.getBoundingClientRect();
     if (e.clientY > ar.bottom || e.clientY < ar.top) { pointer = null; return; }
     const x = e.clientX - ar.left, y = e.clientY - ar.top, now = performance.now();
-    if (last) { const dt = Math.max(8, now - last.t); pointer = { x, y, vx: ((x - last.x) / dt) * 1000, vy: ((y - last.y) / dt) * 1000 }; }
+    aim.tx = clamp((x / Math.max(1, ar.width)) * 2 - 1, -1, 1); aim.ty = clamp((y / Math.max(1, ar.height)) * 2 - 1, -1, 1);
+    if (last) { const dt = Math.max(8, now - last.t); pointer = { x, y, vx: ((x - last.x) / dt) * 1000, vy: ((y - last.y) / dt) * 1000 }; aim.sp = Math.min(1, Math.hypot(pointer.vx, pointer.vy) / 2500); }
     last = { x, y, t: now };
     // a moving pointer sends a wave every ~120 px, stronger when it moves fast
 
@@ -111,6 +120,8 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
     const ar = area.getBoundingClientRect();
     if (ar.bottom < -50 || ar.top > innerHeight + 50) { requestAnimationFrame(frame); return; }
     for (let i = waves.length - 1; i >= 0; i--) if (now - waves[i].t > 2600) waves.splice(i, 1);
+    const ease = 1 - Math.exp(-dt * 2.6);
+    aim.x += (aim.tx - aim.x) * ease; aim.y += (aim.ty - aim.y) * ease; aim.sp *= Math.exp(-dt * 2.5);
 
     for (const p of P) {
       let fx = 0, fy = 0, fz = 0, fa = 0;
@@ -126,7 +137,7 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
       // the pointer's wake: shavings near a moving pointer are swept along a little
       if (pointer) {
         // the pointer brushes them aside: pushed away from it (harder the faster it moves) and along its path
-        const dx = p.x + p.ox - pointer.x, dy = p.y + p.oy - pointer.y, d = Math.hypot(dx, dy) + 0.01, R = 46;
+        const dx = p.x + p.ox + p.px - pointer.x, dy = p.y + p.oy + p.py - pointer.y, d = Math.hypot(dx, dy) + 0.01, R = 46;
         if (d < R) {
           const f = (1 - d / R), sp = Math.hypot(pointer.vx, pointer.vy);
           fx += (dx / d) * f * (2600 + sp * 2.2) + pointer.vx * f * 2.4;
@@ -148,7 +159,11 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
       const breeze = Math.sin(time * 1.1 - p.x * 0.011 + p.ph * 0.3);
       const z = p.z + Math.max(0, breeze) * 0.05;
 
-      const x = p.x + p.ox, y = p.y + p.oy;
+      // the sway: every piece drifts a few px with the pointer (deeper ones further), and trembles while it moves
+      const tremble = aim.sp * p.dep * Math.sin(time * 9 + p.ph * 3);
+      p.px += (-aim.x * p.dep * 16 + tremble * 3 - p.px) * Math.min(1, dt * 5);
+      p.py += (-aim.y * p.dep * 10 + tremble * 2 - p.py) * Math.min(1, dt * 5);
+      const x = p.x + p.ox + p.px, y = p.y + p.oy + p.py;
       if (p.kind === 'dust') {
         ctx.globalAlpha = 0.6; ctx.fillStyle = p.dc;
         ctx.beginPath(); ctx.arc(x, y - z * 6, p.dust * (1 + z * 0.4), 0, TAU); ctx.fill();
@@ -156,7 +171,7 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
         continue;
       }
       const [sx, sy, sw, shh] = p.piece;
-      const sc = p.k * (1 + Math.min(z, 1.4) * 0.5), rot = p.rot + p.ra + breeze * 0.04;
+      const sc = p.k * (1 + Math.min(z, 1.4) * 0.5), rot = p.rot + p.ra + breeze * 0.04 + p.px * 0.012 + tremble * 0.08;
       const w = sw * sc, h = shh * sc, flip = 0.35 + 0.65 * Math.abs(Math.cos(p.tilt));
       // shadow: further and softer as it lifts
       ctx.save();
