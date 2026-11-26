@@ -6,11 +6,13 @@
 // behind the hero's content. The travel needs a large screen and motion; elsewhere the film just plays.
 ---
 <div class="cj" id="catalogueJourney" aria-hidden="true">
+  <canvas class="cj__fx"></canvas>
   <canvas class="cj__unit"></canvas>
 </div>
 
 <style is:global>
   .cj { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+  .cj__fx { position: absolute; inset: 0; width: 100%; height: 100%; }
   .cj__unit { position: absolute; left: 0; top: 0; transform-origin: 0 0; opacity: 0; will-change: transform, opacity; }
   /* the unit sits on the project photo: the photo keeps still under it (no pointer tilt) so the two stay aligned */
   html.has-unit .help__media, html.has-unit .help__media .help__a { transform: none !important; }
@@ -44,7 +46,7 @@
     }
     Promise.all([import('../scripts/catalogueJourney.js'), import('../scripts/swarm.js')]).then(([{ startCatalogue }, { startSwarm }]) => {
       if (wide && !still) document.documentElement.classList.add('has-unit');
-      const cj = startCatalogue({ film, video, after, unit: root.querySelector('.cj__unit'), empty, photo, travel: wide && !still });
+      const cj = startCatalogue({ film, video, after, unit: root.querySelector('.cj__unit'), fx: root.querySelector('.cj__fx'), empty, photo, travel: wide && !still });
       if (wide && !still && matchMedia('(hover: hover)').matches) {
         // sawdust swarms round the pointer over the hero; it puffs out when the kitchen has risen
         const canvas = document.createElement('canvas');

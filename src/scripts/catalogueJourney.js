@@ -37,7 +37,7 @@ const MINI = [[97, 448], [390, 428], [390, 537], [97, 582]];
 const SLOT = [[378, 222], [823, 222], [823, 362], [378, 362]];
 const rectPts = ([x0, y0, x1, y1]) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
-export function startCatalogue({ film, video, after, unit, empty, photo, travel }) {
+export function startCatalogue({ film, video, after, unit, fx, empty, photo, travel }) {
   const ctx = unit.getContext('2d');
   const filmPoint = () => {
     const r = film.getBoundingClientRect();
@@ -71,6 +71,85 @@ export function startCatalogue({ film, video, after, unit, empty, photo, travel 
 
   let meta = null, imgs = [], drawn = '', ended = false, raf = 0, sv = null, then = 0;
   let hv = 0, want = 0, px = -1, py = -1, box = null; // hover: progress 0..1, its target, the pointer, the unit's box
+
+  // Round the unit on its way (Mina 2026-11-26: "raw and empty mid-way"): a warm glow and a lift shadow behind it,
+  // a blueprint (dot grid, corner marks, dimension lines) drawn in round it and gone before it lands, wood shavings
+  // shed from the edge it leaves behind, and a light sweep across its doors (drawn into the unit's own canvas).
+  const fc = fx ? fx.getContext('2d') : null;
+  let fw = 0, fh = 0, sheenAt = -1, lastC = null, chips = null;
+  const parts = [];
+  fetch('/home/shavings.json').then((r) => r.json()).then((map) => { const im = new Image(); im.onload = () => (chips = { im, map }); im.src = '/home/shavings.webp'; }).catch(() => {});
+  const fxSize = () => { if (!fc) return; const d = Math.min(devicePixelRatio || 1, 2); fw = innerWidth; fh = innerHeight; fx.width = Math.round(fw * d); fx.height = Math.round(fh * d); fc.setTransform(d, 0, 0, d, 0, 0); };
+  fxSize();
+  addEventListener('resize', fxSize);
+  const line = (pts) => { fc.beginPath(); fc.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) fc.lineTo(pts[i], pts[i + 1]); fc.stroke(); };
+  function blueprint(b, a) {
+    const m = 14, l = b.l - m, r = b.r + m, tp = b.t - m, bt = b.b + m, w = r - l, h = bt - tp, cx = (l + r) / 2, cy = (tp + bt) / 2;
+    const ink = (al) => `rgba(84, 114, 49, ${al * a})`;
+    fc.save();
+    // blueprint paper: a dot grid round it, fading out at the edge
+    fc.fillStyle = ink(0.4);
+    for (let x = Math.round((l - 60) / 18) * 18; x <= r + 60; x += 18) {
+      for (let y = Math.round((tp - 44) / 18) * 18; y <= bt + 44; y += 18) {
+        if (Math.hypot((x - cx) / (w * 0.66), (y - cy) / (h * 0.8)) < 1) fc.fillRect(x - 0.8, y - 0.8, 1.6, 1.6);
+      }
+    }
+    fc.strokeStyle = ink(0.85); fc.lineWidth = 1.3; fc.lineCap = 'round'; fc.lineJoin = 'round';
+    const k = Math.min(20, w * 0.07);
+    line([l, tp + k, l, tp, l + k, tp]); line([r - k, tp, r, tp, r, tp + k]); line([r, bt - k, r, bt, r - k, bt]); line([l + k, bt, l, bt, l, bt - k]);
+    // dimension lines, drawn in: across under it and up its side, arrowheads once complete
+    const q = clamp(a * 1.3), y = bt + 16, x = l - 16, ah = 5;
+    line([l, bt + 4, l, y + 6]); line([r, bt + 4, r, y + 6]); line([l, y, l + w * q, y]);
+    line([l - 4, tp, x - 6, tp]); line([l - 4, bt, x - 6, bt]); line([x, bt, x, bt - h * q]);
+    if (q > 0.98) {
+      line([l + ah, y - ah * 0.6, l, y, l + ah, y + ah * 0.6]); line([r - ah, y - ah * 0.6, r, y, r - ah, y + ah * 0.6]);
+      line([x - ah * 0.6, bt - ah, x, bt, x + ah * 0.6, bt - ah]); line([x - ah * 0.6, tp + ah, x, tp, x + ah * 0.6, tp + ah]);
+    }
+    fc.setLineDash([4, 5]); fc.strokeStyle = ink(0.45); line([cx, tp - 12, cx, tp - 12 + (h + 24) * q]);
+    fc.restore();
+  }
+  function fxDraw(b, mid, t, dt) {
+    if (!fc) return;
+    fc.clearRect(0, 0, fw, fh);
+    if (!b) { parts.length = 0; lastC = null; return; }
+    const cx = (b.l + b.r) / 2, cy = (b.t + b.b) / 2, w = b.r - b.l, h = b.b - b.t;
+    if (mid > 0.01) {
+      const g = fc.createRadialGradient(cx, cy, 0, cx, cy, w * 0.8);
+      g.addColorStop(0, `rgba(244, 222, 180, ${0.5 * mid})`); g.addColorStop(0.55, `rgba(244, 222, 180, ${0.18 * mid})`); g.addColorStop(1, 'rgba(244, 222, 180, 0)');
+      fc.fillStyle = g; fc.fillRect(cx - w, cy - w, w * 2, w * 2);
+      fc.save(); fc.translate(cx, b.b + 12 + 30 * mid); fc.scale(1, 0.16);
+      const sg = fc.createRadialGradient(0, 0, 0, 0, 0, w * 0.5);
+      sg.addColorStop(0, `rgba(48, 36, 24, ${0.32 * mid})`); sg.addColorStop(1, 'rgba(48, 36, 24, 0)');
+      fc.fillStyle = sg; fc.fillRect(-w, -w, w * 2, w * 2); fc.restore();
+      const bp = smooth((t - 0.06) / 0.28) * (1 - smooth((t - 0.7) / 0.2));
+      if (bp > 0.01) blueprint(b, bp);
+    }
+    // the trail: a few shavings fall from the edge it leaves behind while it moves
+    if (chips && mid > 0.15 && lastC) {
+      const vx = cx - lastC.x, vy = cy - lastC.y, sp = Math.hypot(vx, vy) || 1;
+      let n = Math.min(3, Math.floor(sp / 9 + Math.random()));
+      while (n-- > 0 && parts.length < 60) {
+        const e = chips.map[Math.floor(Math.random() * chips.map.length)];
+        parts.push({
+          x: cx - (vx / sp) * w * 0.45 + (Math.random() - 0.5) * w * 0.5, y: cy - (vy / sp) * h * 0.45 + (Math.random() - 0.3) * h * 0.6,
+          vx: -vx * 6 + (Math.random() - 0.5) * 60, vy: -vy * 6 - 40 - Math.random() * 60, r: Math.random() * 6.3, vr: (Math.random() - 0.5) * 8,
+          s: 9 + Math.random() * 9, e, life: 0, max: 1.1 + Math.random() * 0.8,
+        });
+      }
+    }
+    lastC = mid > 0.01 ? { x: cx, y: cy } : null;
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const q = parts[i];
+      q.life += dt;
+      if (q.life > q.max) { parts.splice(i, 1); continue; }
+      q.vy += 520 * dt; q.vx *= 1 - dt * 1.2; q.x += q.vx * dt; q.y += q.vy * dt; q.r += q.vr * dt;
+      const [sx, sy, sw, sh] = q.e, k = q.s / Math.max(sw, sh);
+      fc.save(); fc.globalAlpha = 1 - smooth((q.life - q.max * 0.55) / (q.max * 0.45));
+      fc.translate(q.x, q.y); fc.rotate(q.r); fc.scale(1, 0.4 + 0.6 * Math.abs(Math.cos(q.life * 5 + q.r)));
+      fc.drawImage(chips.im, sx, sy, sw, sh, (-sw * k) / 2, (-sh * k) / 2, sw * k, sh * k);
+      fc.restore();
+    }
+  }
   const finishFilm = () => { if (ended) return; ended = true; if (video.duration && video.currentTime < video.duration - 0.05) { video.pause(); video.currentTime = video.duration; } request(); };
   video.addEventListener('ended', () => { ended = true; request(); });
 
@@ -81,11 +160,18 @@ export function startCatalogue({ film, video, after, unit, empty, photo, travel 
     if (!ok(i)) { i = near(i); }
     if (i < 0) return;
     if (!ok(j)) { j = i; t = 0; }
-    const key = i + ':' + j + ':' + t.toFixed(2);
+    const key = i + ':' + j + ':' + t.toFixed(2) + ':' + sheenAt.toFixed(2);
     if (key === drawn) return;
     ctx.clearRect(0, 0, unit.width, unit.height);
     ctx.globalAlpha = 1; ctx.drawImage(imgs[i], 0, 0);
     if (t > 0.01 && j !== i) { ctx.globalAlpha = t; ctx.drawImage(imgs[j], 0, 0); ctx.globalAlpha = 1; }
+    // a band of light sweeping across the doors, only on the unit itself
+    if (sheenAt >= 0 && sheenAt <= 1) {
+      const W = unit.width, H = unit.height, x = -0.4 * W + sheenAt * 1.8 * W;
+      const g = ctx.createLinearGradient(x - W * 0.12, 0, x + W * 0.12, H * 0.3);
+      g.addColorStop(0, 'rgba(255, 255, 255, 0)'); g.addColorStop(0.5, 'rgba(255, 255, 255, 0.55)'); g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
+    }
     drawn = key;
   }
   const draw = (f) => { const i = Math.floor(f); drawPair(i, Math.min(meta.n - 1, i + 1), f - i); };
@@ -119,8 +205,9 @@ export function startCatalogue({ film, video, after, unit, empty, photo, travel 
       request();
     }
 
-    let Q, ref, show, wall;
+    let Q, ref, show, wall, mid = 0, tr = 0;
     if (hv > 0) {
+      sheenAt = -1;
       // out of the wall: turn from the front back to the side (the travel's frames backwards), then the doors open
       const T = 0.32, X = 0.06; // the turn, then a short cross-fade between the two clips' closed poses, then the doors
       let tt;
@@ -136,6 +223,8 @@ export function startCatalogue({ film, video, after, unit, empty, photo, travel 
     } else {
       // the travel: closed, turning to the front on the way, lifted a little in the middle
       const t = clamp(sv / sD);
+      tr = t;
+      sheenAt = t > 0.3 && t < 0.62 ? (t - 0.3) / 0.32 : -1;
       const f = play(cum, M.turn0, M.turn1, (t - 0.12) / 0.8);
       draw(f);
       const tt = (cumAt(cum, f) - cum[M.turn0]) / (cum[M.turn1] - cum[M.turn0]);
@@ -144,6 +233,7 @@ export function startCatalogue({ film, video, after, unit, empty, photo, travel 
       // shows once the film is over and the page moves; melts into the photo when it lands
       show = ended ? lift * (1 - smooth((sv - (sD - 30)) / 30)) : 0;
       wall = show;
+      mid = ended ? Math.sin(Math.PI * smooth(t)) * show : 0;
     }
     unit.style.transform = homography(rectPts(ref), Q);
     unit.style.opacity = String(show);
@@ -151,6 +241,8 @@ export function startCatalogue({ film, video, after, unit, empty, photo, travel 
     empty.style.opacity = String(wall);
     const xs = Q.map((p) => p[0]), ys = Q.map((p) => p[1]);
     box = { l: Math.min(...xs), r: Math.max(...xs), t: Math.min(...ys), b: Math.max(...ys) };
+    fxDraw(hv > 0 || !show ? null : box, mid, tr, dt);
+    if (parts.length) request(); // the falling shavings keep moving after the page stops
     hit();
   }
   const request = () => { if (!raf) raf = requestAnimationFrame(update); };
