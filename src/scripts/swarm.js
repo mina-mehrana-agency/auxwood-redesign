@@ -1,8 +1,8 @@
 // Wood shavings on the hero (Mina 2026-11-26: the sawdust swarm felt like a beehive, then drawn curls looked like
 // light; she wants real 3D shavings). Real photographed shavings (Nano Banana Pro sheets on green, cut out into
 // public/home/shavings.webp + .json) lie round the foot of the catalogue film like on a workshop desk. Moving the
-// pointer sends waves through them: shavings in the wave lift (bigger, longer shadow), tumble (a flip about their
-// own axis), spin and roll outward, then settle back. A click sends a strong wave; so does the moment the film's
+// pointer brushes them aside: the ones it touches slide away, lift and tumble (a flip about their own axis) and stay
+// where they come to rest. A click sends a strong wave; so does the moment the film's
 // kitchen has risen (burst). One 2D canvas behind the hero's content (it never covers the film or the words), drawn while the hero is on screen.
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -39,7 +39,7 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
     const box = (sel, pad) => { const r = document.querySelector(sel)?.getBoundingClientRect(); return r ? { l: r.left - ar.left - pad, r: r.right - ar.left + pad, t: r.top - ar.top - pad, b: r.bottom - ar.top + pad } : null; };
     const text = box(avoid, 24), film = box('.hero__film', 6);
     const inside = (b, x, y) => b && x > b.l && x < b.r && y > b.t && y < b.b;
-    const N = Math.round(clamp((ar.width * ar.height) / 12000, 55, 110));
+    const N = Math.round(clamp((ar.width * ar.height) / 13000, 50, 105));
     const r2 = mulberry(5);
     P = [];
     let tries = 0;
@@ -57,7 +57,7 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
       const kind = u < 0.86 ? 'piece' : 'dust';
       const piece = atlas.map[Math.floor(r2() * atlas.map.length)];
       // a piece is drawn 30-66 px across (smaller ones further from the film), big enough to see it is wood
-      const size = (30 + r2() * 36) * (d < 140 ? 1.08 : 0.86);
+      const size = (17 + r2() * 19) * (d < 140 ? 1.06 : 0.9);
       P.push({
         x, y, rot: r2() * TAU, kind, piece, k: size / Math.max(piece[2], piece[3]), dust: 0.8 + r2() * 1.3,
         dc: WOOD[Math.floor(r2() * 3)], ox: 0, oy: 0, vx: 0, vy: 0, z: 0, vz: 0, ra: 0, va: 0, ph: r2() * TAU, tilt: 0, vt: 0,
@@ -84,11 +84,7 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
     if (last) { const dt = Math.max(8, now - last.t); pointer = { x, y, vx: ((x - last.x) / dt) * 1000, vy: ((y - last.y) / dt) * 1000 }; }
     last = { x, y, t: now };
     // a moving pointer sends a wave every ~120 px, stronger when it moves fast
-    if (!lastWave || Math.hypot(x - lastWave.x, y - lastWave.y) > 120) {
-      const sp = pointer ? Math.hypot(pointer.vx, pointer.vy) : 0;
-      wave(x, y, clamp(sp / 1600, 0.25, 1));
-      lastWave = { x, y };
-    }
+
   }, { passive: true });
   document.addEventListener('pointerleave', () => { pointer = null; last = null; });
   addEventListener('pointerdown', (e) => {
@@ -129,13 +125,23 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
       }
       // the pointer's wake: shavings near a moving pointer are swept along a little
       if (pointer) {
-        const dx = p.x - pointer.x, dy = p.y - pointer.y, d = Math.hypot(dx, dy);
-        if (d < 110) { const f = (1 - d / 110) ** 2; fx += pointer.vx * f * 1.6; fy += pointer.vy * f * 1.6; fz += f * 6; }
+        // the pointer brushes them aside: pushed away from it (harder the faster it moves) and along its path
+        const dx = p.x + p.ox - pointer.x, dy = p.y + p.oy - pointer.y, d = Math.hypot(dx, dy) + 0.01, R = 46;
+        if (d < R) {
+          const f = (1 - d / R), sp = Math.hypot(pointer.vx, pointer.vy);
+          fx += (dx / d) * f * (2600 + sp * 2.2) + pointer.vx * f * 2.4;
+          fy += (dy / d) * f * (2600 + sp * 2.2) + pointer.vy * f * 2.4;
+          fz += f * (8 + sp / 120); fa += f * (p.ph > Math.PI ? 1 : -1) * (6 + sp / 80);
+        }
       }
       // springs back to where it lay (a little bouncy, so the wave rolls)
-      p.vx += (fx - p.ox * 42 - p.vx * 7.5) * dt; p.vy += (fy - p.oy * 42 - p.vy * 7.5) * dt;
-      p.vz += (fz - p.z * 70 - p.vz * 9) * dt; p.va += (fa - p.ra * 30 - p.va * 6) * dt;
+      p.vx += (fx - p.vx * 4.2) * dt; p.vy += (fy - p.vy * 4.2) * dt;
+      p.vz += (fz - p.z * 70 - p.vz * 9) * dt; p.va += (fa - p.va * 3.5) * dt;
       p.ox += p.vx * dt; p.oy += p.vy * dt; p.z = Math.max(0, p.z + p.vz * dt); p.ra += p.va * dt;
+      // keep them on the hero
+      const px = p.x + p.ox, py = p.y + p.oy;
+      if (px < 6) { p.ox += 6 - px; p.vx = Math.abs(p.vx) * 0.4; } else if (px > vw - 6) { p.ox -= px - (vw - 6); p.vx = -Math.abs(p.vx) * 0.4; }
+      if (py < 70) { p.oy += 70 - py; p.vy = Math.abs(p.vy) * 0.4; } else if (py > vh - 6) { p.oy -= py - (vh - 6); p.vy = -Math.abs(p.vy) * 0.4; }
       // tumble: while lifted it turns over about its own axis, and lies flat again as it lands
       p.vt += (fz * 0.9 * (p.ph > Math.PI ? 1 : -1) - p.tilt * 24 - p.vt * 5) * dt; p.tilt += p.vt * dt;
       // a slow breeze across the desk

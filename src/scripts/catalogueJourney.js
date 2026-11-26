@@ -62,11 +62,15 @@ export function startCatalogue({ film, video, after, unit, empty, stage, lane, p
   video.addEventListener('ended', () => { ended = true; request(); });
 
   function draw(f) { // f: 0..n-1, fractional: cross-fade the two frames either side
-    const i = Math.floor(f), j = Math.min(meta.n - 1, i + 1), t = f - i;
+    const ok = (k) => k >= 0 && k < meta.n && imgs[k] && imgs[k].complete && imgs[k].naturalWidth > 0;
+    const near = (k) => { for (let d = 0; d < meta.n; d++) { if (ok(k - d)) return k - d; if (ok(k + d)) return k + d; } return -1; };
+    let i = Math.floor(f), j = Math.min(meta.n - 1, i + 1), t = f - i;
+    if (!ok(i)) { i = near(Math.round(f)); j = i; t = 0; }
+    if (i < 0) return;
+    if (!ok(j)) { j = i; t = 0; }
     const key = i + ':' + j + ':' + t.toFixed(2);
     if (key === drawn) return;
     const a = imgs[i], b = imgs[j];
-    if (!a || !a.complete) return;
     ctx.clearRect(0, 0, unit.width, unit.height);
     ctx.globalAlpha = 1; ctx.drawImage(a, 0, 0);
     if (t > 0.01 && b && b.complete && j !== i) { ctx.globalAlpha = t; ctx.drawImage(b, 0, 0); ctx.globalAlpha = 1; }
@@ -89,7 +93,7 @@ export function startCatalogue({ film, video, after, unit, empty, stage, lane, p
     const sw = Math.min(st.w * 0.62, 760) * ((first[2] - first[0]) / wide);
     const S = fit(first, st.x + st.w / 2, st.y + st.h / 2 - sy, sw);
     const sB = st.y + st.h / 2 - vh / 2;
-    const play0 = sB - vh * 0.16, play1 = sB + vh * 0.34;
+    const play0 = sB - vh * 0.24, play1 = sB + vh * 0.36;
     // 3 the lane between the cards, closed and facing front; 4 the photo
     const ln = pageRect(lane);
     const L = fit(last, ln.x + ln.w / 2, ln.y + ln.h / 2 - sy, Math.min(ln.w * 0.95, 300));
@@ -123,7 +127,21 @@ export function startCatalogue({ film, video, after, unit, empty, stage, lane, p
       meta = m;
       unit.width = m.w; unit.height = m.h;
       unit.style.width = `${m.w}px`; unit.style.height = `${m.h}px`;
-      for (let i = 0; i < m.n; i++) { const im = new Image(); im.decoding = 'async'; im.src = `/home/unit/u${String(i).padStart(3, '0')}.webp`; im.onload = () => { drawn = ''; request(); }; imgs[i] = im; }
+      const load = (i) => { if (imgs[i]) return; const im = new Image(); im.decoding = 'async'; im.src = `/home/unit/u${String(i).padStart(3, '0')}.webp`; im.onload = () => { drawn = ''; request(); }; imgs[i] = im; };
+      load(0); load(m.n - 1);
+      // the rest once the film has played (or the page moves): every 4th first, then the ones between
+      let started = false;
+      const rest = () => {
+        if (started) return; started = true;
+        const order = [];
+        for (const step of [4, 2, 1]) for (let i = 0; i < m.n; i += step) if (!order.includes(i)) order.push(i);
+        let k = 0;
+        const next = () => { for (let c = 0; c < 6 && k < order.length; c++) load(order[k++]); if (k < order.length) setTimeout(next, 120); };
+        next();
+      };
+      video.addEventListener('ended', rest, { once: true });
+      addEventListener('scroll', rest, { once: true, passive: true });
+      if (video.ended) rest();
       request();
     }).catch((e) => console.error('unit', e));
   }
