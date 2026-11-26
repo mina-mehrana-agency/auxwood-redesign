@@ -1,92 +1,32 @@
-// Wood shavings on the hero (Mina 2026-11-26: the old sawdust swarm felt like a beehive; she wants waves and
-// real shavings). Curled shavings, thin strips, chips and fine dust lie loose round the catalogue film like
-// on a workshop desk. Moving the pointer sends waves through them: the shavings in the wave lift (bigger, with a
-// longer shadow), spin and roll outward, then settle back where they lay. A click sends a strong wave; so does
-// the moment the film's kitchen has risen (burst). A slow breeze keeps them barely moving when nothing happens.
-// One fixed 2D canvas over the page, drawn only while the hero is on screen.
+// Wood shavings on the hero (Mina 2026-11-26: the sawdust swarm felt like a beehive, then drawn curls looked like
+// light; she wants real 3D shavings). Real photographed shavings (Nano Banana Pro sheets on green, cut out into
+// public/home/shavings.webp + .json) lie round the foot of the catalogue film like on a workshop desk. Moving the
+// pointer sends waves through them: shavings in the wave lift (bigger, longer shadow), tumble (a flip about their
+// own axis), spin and roll outward, then settle back. A click sends a strong wave; so does the moment the film's
+// kitchen has risen (burst). One fixed 2D canvas over the page, drawn only while the hero is on screen.
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-// ---------- the shavings, drawn once into small sprites (2x for sharp edges) ----------
-const WOOD = [['#f6ead3', '#e6cfa6', '#c9a476'], ['#f2e3c5', '#dfc293', '#bf9563'], ['#f8eedb', '#ead6b0', '#d0ad7e'], ['#efdcba', '#d9b986', '#b98d5a']];
-const S = 2;
-function sprite(w, h, draw) {
-  const c = document.createElement('canvas');
-  c.width = Math.ceil(w * S); c.height = Math.ceil(h * S);
-  const g = c.getContext('2d');
-  g.scale(S, S); g.translate(w / 2, h / 2);
-  draw(g);
-  // its shadow: the same shape, dark and soft
-  const sh = document.createElement('canvas');
-  sh.width = c.width + 16 * S; sh.height = c.height + 16 * S;
-  const sg = sh.getContext('2d');
-  sg.filter = `blur(${2.2 * S}px)`;
-  sg.drawImage(c, 8 * S, 8 * S);
-  sg.globalCompositeOperation = 'source-in';
-  sg.filter = 'none';
-  sg.fillStyle = 'rgb(60 38 18)';
-  sg.fillRect(0, 0, sh.width, sh.height);
-  return { img: c, shadow: sh, w, h };
-}
-function grain(g, rnd, len, width, color) {
-  g.strokeStyle = color; g.lineWidth = 0.35;
-  for (let i = 0; i < 4; i++) {
-    const y = (rnd() - 0.5) * width * 0.7;
-    g.beginPath(); g.moveTo(-len / 2, y); g.bezierCurveTo(-len / 6, y + (rnd() - 0.5) * 1.2, len / 6, y + (rnd() - 0.5) * 1.2, len / 2, y); g.stroke();
-  }
-}
-function makeCurl(rnd, [hi, mid, lo]) {
-  const R = 9 + rnd() * 16, sweep = (0.55 + rnd() * 0.45) * TAU, w = 3.2 + rnd() * 4.6, grow = 0.25 + rnd() * 0.5, flat = 0.55 + rnd() * 0.35;
-  const a0 = rnd() * TAU;
-  return sprite(R * 2.9 + 8, R * 2.9 + 8, (g) => {
-    // a thin plane shaving: an open curl that widens as it unrolls, thin at both ends, light shining through
-    const pts = [];
-    for (let i = 0; i <= 60; i++) { const t = i / 60, a = a0 + t * sweep, r = R * (1 - grow + grow * t * 1.4); pts.push([Math.cos(a) * r, Math.sin(a) * r * flat, t]); }
-    g.lineCap = 'round';
-    for (const [col, k, alpha] of [[lo, 1, 0.55], [mid, 0.78, 0.92], [hi, 0.38, 0.9]]) {
-      g.strokeStyle = col; g.globalAlpha = alpha;
-      for (let i = 1; i < pts.length; i++) {
-        const t = pts[i][2], taper = Math.pow(Math.sin(Math.PI * t), 0.55);
-        g.lineWidth = Math.max(0.4, w * k * taper);
-        g.beginPath(); g.moveTo(pts[i - 1][0], pts[i - 1][1]); g.lineTo(pts[i][0], pts[i][1]); g.stroke();
-      }
-    }
-    g.globalAlpha = 1;
-  });
-}
-function makeStrip(rnd, [hi, mid, lo]) {
-  const len = 16 + rnd() * 26, wid = 2.6 + rnd() * 3.2, bend = (rnd() - 0.5) * len * 0.35;
-  return sprite(len + 6, wid + Math.abs(bend) + 6, (g) => {
-    g.translate(0, -bend / 2);
-    g.beginPath(); g.moveTo(-len / 2, -wid / 2); g.quadraticCurveTo(0, -wid / 2 + bend, len / 2, -wid / 2);
-    g.lineTo(len / 2, wid / 2); g.quadraticCurveTo(0, wid / 2 + bend, -len / 2, wid / 2); g.closePath();
-    const gr = g.createLinearGradient(0, -wid / 2 + bend / 2, 0, wid / 2 + bend / 2);
-    gr.addColorStop(0, lo); gr.addColorStop(0.35, hi); gr.addColorStop(0.7, mid); gr.addColorStop(1, lo);
-    g.fillStyle = gr; g.fill();
-    g.save(); g.clip(); g.translate(0, bend / 2); grain(g, rnd, len, wid, 'rgb(120 80 40 / 0.35)'); g.restore();
-  });
-}
-function makeChip(rnd, [hi, mid, lo]) {
-  const r = 3 + rnd() * 5, n = 5 + Math.floor(rnd() * 3);
-  return sprite(r * 2.4 + 4, r * 2.4 + 4, (g) => {
-    g.beginPath();
-    for (let i = 0; i < n; i++) { const a = (i / n) * TAU + rnd() * 0.5, rr = r * (0.6 + rnd() * 0.5); const x = Math.cos(a) * rr * 1.2, y = Math.sin(a) * rr * 0.8; i ? g.lineTo(x, y) : g.moveTo(x, y); }
-    g.closePath();
-    const gr = g.createLinearGradient(-r, -r, r, r); gr.addColorStop(0, hi); gr.addColorStop(1, mid);
-    g.fillStyle = gr; g.fill(); g.strokeStyle = lo; g.lineWidth = 0.7; g.stroke();
+const WOOD = ['#e8d2ac', '#dcc196', '#cfae7e'];
+// the photographed shavings: one atlas + a soft dark silhouette of it for the shadows
+function loadAtlas() {
+  return Promise.all([
+    new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = '/home/shavings.webp'; }),
+    fetch('/home/shavings.json').then((r) => r.json()),
+  ]).then(([im, map]) => {
+    const sh = document.createElement('canvas');
+    sh.width = im.width; sh.height = im.height;
+    const g = sh.getContext('2d');
+    g.filter = 'blur(3px)'; g.drawImage(im, 0, 0); g.filter = 'none';
+    g.globalCompositeOperation = 'source-in'; g.fillStyle = 'rgb(58 36 16)'; g.fillRect(0, 0, sh.width, sh.height);
+    return { im, sh, map };
   });
 }
 
 export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = false }) {
   const ctx = canvas.getContext('2d');
-  const rnd = mulberry(11);
-  const kinds = [];
-  for (let i = 0; i < 10; i++) kinds.push({ t: 'curl', s: makeCurl(rnd, WOOD[i % 4]) });
-  for (let i = 0; i < 12; i++) kinds.push({ t: 'strip', s: makeStrip(rnd, WOOD[(i + 1) % 4]) });
-  for (let i = 0; i < 10; i++) kinds.push({ t: 'chip', s: makeChip(rnd, WOOD[(i + 2) % 4]) });
-  const pick = (t, r) => { const k = kinds.filter((x) => x.t === t); return k[Math.floor(r() * k.length)].s; };
-
+  let atlas = null;
   let vw = 1, vh = 1, dpr = 1;
   // ---------- where they lie: round the film, on the hero's open space, off the text ----------
   let P = [];
@@ -112,11 +52,13 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
       const low = (y - card.y) / Math.max(1, ar.height - card.y);
       if (r2() > clamp(0.25 + low * 1.1, 0.12, 1)) continue;
       const u = r2();
-      const kind = u < 0.42 ? 'curl' : u < 0.74 ? 'strip' : u < 0.86 ? 'chip' : 'dust';
+      const kind = u < 0.86 ? 'piece' : 'dust';
+      const piece = atlas.map[Math.floor(r2() * atlas.map.length)];
+      // a piece is drawn 18-46 px across (smaller ones further from the film)
+      const size = (22 + r2() * 34) * (d < 120 ? 1.1 : 0.85);
       P.push({
-        x, y, rot: r2() * TAU, kind, s: kind === 'dust' ? null : pick(kind, r2), dust: 0.8 + r2() * 1.4,
-        dc: WOOD[Math.floor(r2() * 4)][1], scale: 0.75 + r2() * 0.45,
-        ox: 0, oy: 0, vx: 0, vy: 0, z: 0, vz: 0, ra: 0, va: 0, ph: r2() * TAU,
+        x, y, rot: r2() * TAU, kind, piece, k: size / Math.max(piece[2], piece[3]), dust: 0.8 + r2() * 1.3,
+        dc: WOOD[Math.floor(r2() * 3)], ox: 0, oy: 0, vx: 0, vy: 0, z: 0, vz: 0, ra: 0, va: 0, ph: r2() * TAU, tilt: 0, vt: 0,
       });
     }
   }
@@ -154,10 +96,14 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
   });
   const burst = () => { const ar = area.getBoundingClientRect(), h = home(); wave(h.x - ar.left, h.y - scrollY - ar.top, 2); };
 
-  resize();
-  addEventListener('resize', resize);
-  // the film card settles its size a moment after load
-  setTimeout(layout, 600);
+  const ready = loadAtlas().then((a) => {
+    atlas = a;
+    resize();
+    addEventListener('resize', resize);
+    // the film card settles its size a moment after load
+    setTimeout(layout, 600);
+    requestAnimationFrame(frame);
+  }).catch((e) => console.error('shavings', e));
 
   let prev = performance.now(), time = 0;
   function frame(now) {
@@ -187,6 +133,8 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
       p.vx += (fx - p.ox * 42 - p.vx * 7.5) * dt; p.vy += (fy - p.oy * 42 - p.vy * 7.5) * dt;
       p.vz += (fz - p.z * 70 - p.vz * 9) * dt; p.va += (fa - p.ra * 30 - p.va * 6) * dt;
       p.ox += p.vx * dt; p.oy += p.vy * dt; p.z = Math.max(0, p.z + p.vz * dt); p.ra += p.va * dt;
+      // tumble: while lifted it turns over about its own axis, and lies flat again as it lands
+      p.vt += (fz * 0.9 * (p.ph > Math.PI ? 1 : -1) - p.tilt * 24 - p.vt * 5) * dt; p.tilt += p.vt * dt;
       // a slow breeze across the desk
       const breeze = Math.sin(time * 1.1 - p.x * 0.011 + p.ph * 0.3);
       const z = p.z + Math.max(0, breeze) * 0.05;
@@ -198,25 +146,24 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
         ctx.beginPath(); ctx.arc(x, y - z * 6, p.dust * (1 + z * 0.4), 0, TAU); ctx.fill();
         continue;
       }
-      const sc = p.scale * (1 + Math.min(z, 1.4) * 0.45), rot = p.rot + p.ra + breeze * 0.04;
-      const s = p.s, w = s.w * sc, h = s.h * sc;
+      const [sx, sy, sw, shh] = p.piece;
+      const sc = p.k * (1 + Math.min(z, 1.4) * 0.5), rot = p.rot + p.ra + breeze * 0.04;
+      const w = sw * sc, h = shh * sc, flip = 0.35 + 0.65 * Math.abs(Math.cos(p.tilt));
       // shadow: further and softer as it lifts
       ctx.save();
-      ctx.globalAlpha = 0.16 * (1 - Math.min(z, 1) * 0.5);
-      ctx.translate(x + 1.5 + z * 9, y + 2.5 + z * 13); ctx.rotate(rot);
-      ctx.drawImage(s.shadow, -w / 2 - 8 * sc, -h / 2 - 8 * sc, w + 16 * sc, h + 16 * sc);
+      ctx.globalAlpha = 0.3 * (1 - Math.min(z, 1) * 0.5);
+      ctx.translate(x + 1 + z * 9, y + 2 + z * 13); ctx.rotate(rot); ctx.scale(1, flip);
+      ctx.drawImage(atlas.sh, sx, sy, sw, shh, -w / 2, -h / 2, w, h);
       ctx.restore();
       ctx.save();
-      ctx.globalAlpha = 1;
-      ctx.translate(x, y - z * 8); ctx.rotate(rot);
-      ctx.drawImage(s.img, -w / 2, -h / 2, w, h);
+      ctx.translate(x, y - z * 9); ctx.rotate(rot); ctx.scale(1, flip);
+      ctx.drawImage(atlas.im, sx, sy, sw, shh, -w / 2, -h / 2, w, h);
       ctx.restore();
     }
     ctx.globalAlpha = 1;
     requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
   // while the film plays the desk is calm; when the kitchen has risen, a wave runs out of the catalogue
-  if (!wait) burst();
-  return { burst };
+  if (!wait) ready.then(burst);
+  return { burst: () => ready.then(burst) };
 }
