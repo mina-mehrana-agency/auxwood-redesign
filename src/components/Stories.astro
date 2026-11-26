@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 // Home "stories": a row of circles under the hero, Instagram-style; a tap opens a full-screen viewer
 // with progress bars, auto-advance, hold to pause and swipe down to close.
 // For now three placeholder clips repeat to fill the row (Mina will send AUX's own videos).
@@ -15,9 +17,12 @@ const labels = [
 const own = [
   { label: 'پنتری؛ همه‌چیز در دسترس', video: '/stories/aux-pantry.mp4', poster: '/stories/aux-pantry.webp' },
 ];
-const stories = [...own, ...labels.map((label, i) => ({ label, ...clips[i % clips.length] }))];
+// only the clips that are on this machine (the git-ignored files are not in a copy built elsewhere, e.g. the
+// GitHub Pages preview); with none, the row is left out
+const here = (p: string) => fs.existsSync(path.join(process.cwd(), 'public', p));
+const stories = [...own, ...labels.map((label, i) => ({ label, ...clips[i % clips.length] }))].filter((s) => here(s.video) && here(s.poster));
 ---
-<section class="stories" aria-label="ویدیوهای کوتاه آکس چوب">
+<section class="stories" aria-label="ویدیوهای کوتاه آکس چوب" style={stories.length ? undefined : 'display:none'}>
   <div class="wrap">
     <ul class="stories__row">
       {stories.map((s, i) => (
