@@ -1,8 +1,10 @@
 // Home hero film (Mina 2026-11-26, after a pop-up catalogue reel; made in Google Flow): the black catalogue
-// «کاتالوگ پروژه‌های آکس چوب» opens and project AUX507's kitchen rises out of its pages. Scrolling, the
-// kitchen's white upper cabinets lift out of the miniature (the film's last frame crossfades to the same frame
-// without them), travel down the lane between the cards of section 2 and land on the same cabinets in the
-// project photo of section 3 (one CSS matrix3d per frame, a homography onto the photo).
+// «کاتالوگ پروژه‌های آکس چوب» opens and project AUX507's kitchen rises out of its pages. Scrolling, the kitchen's
+// upper-cabinet unit lifts out of the miniature (the film's last frame crossfades to the same frame without it),
+// grows on the stage at the top of section 2 where its doors open and the stocked shelves slide out like a
+// supermarket shelf, closes again and turns to the front (keyed frames in /home/unit/, played by scroll), passes
+// down the lane between the cards and lands on the empty wall of the same project's photo in section 3, which
+// then shows its cabinets again. One canvas, placed with a CSS matrix3d (a homography) every frame.
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
@@ -29,15 +31,15 @@ function homography(src, dst) {
   return `matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,1)`;
 }
 
-// where the upper cabinets are: in the film's last frame (720x1280), in the cut-out (458x152), in the photo (1200x800)
+// where the upper cabinets are: in the film's last frame (720x1280) and in the project photo (1200x800)
 const FILM = [720, 1280];
 const MINI = [[97, 448], [390, 428], [390, 537], [97, 582]];
-const SPRITE = [[6, 8], [451, 8], [451, 148], [6, 148]];
 const SLOT = [[378, 222], [823, 222], [823, 362], [378, 362]];
+const rectPts = ([x0, y0, x1, y1]) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
-export function startCatalogue({ film, video, after, sprite, slot, hero, lane, photo, travel }) {
+export function startCatalogue({ film, video, after, unit, empty, stage, lane, photo, travel }) {
+  const ctx = unit.getContext('2d');
   const pageRect = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY, w: r.width, h: r.height }; };
-  // a point of the film (720x1280) on screen, through the card's object-fit: cover
   const filmPoint = () => {
     const r = film.getBoundingClientRect();
     const s = Math.max(r.width / FILM[0], r.height / FILM[1]);
@@ -49,54 +51,85 @@ export function startCatalogue({ film, video, after, sprite, slot, hero, lane, p
     const s = Math.max(r.width / nw, r.height / nh), dx = (r.width - nw * s) / 2, dy = (r.height - nh * s) / 2;
     return SLOT.map(([x, y]) => [r.left + dx + x * s, r.top + dy + y * s]);
   };
-  const similar = (quad, cx, cy, w) => { // the same shape, moved to (cx, cy) and scaled to width w
-    const mx = (quad[0][0] + quad[1][0] + quad[2][0] + quad[3][0]) / 4, my = (quad[0][1] + quad[1][1] + quad[2][1] + quad[3][1]) / 4;
-    const k = w / Math.max(1, quad[1][0] - quad[0][0]);
-    return quad.map(([x, y]) => [cx + (x - mx) * k, cy + (y - my) * k]);
+  const fit = (ref, cx, cy, w) => { // the frame's reference rectangle, centred at (cx, cy), w wide
+    const [x0, y0, x1, y1] = ref, k = w / (x1 - x0), h = (y1 - y0) * k;
+    return [[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]];
   };
+  const mix = (P, R, t) => P.map((p, i) => [lerp(p[0], R[i][0], smooth(t)), lerp(p[1], R[i][1], smooth(t))]);
 
-  let ended = false, raf = 0;
+  let meta = null, imgs = [], drawn = '', ended = false, raf = 0;
   const finishFilm = () => { if (ended) return; ended = true; if (video.duration && video.currentTime < video.duration - 0.05) { video.pause(); video.currentTime = video.duration; } request(); };
   video.addEventListener('ended', () => { ended = true; request(); });
+
+  function draw(f) { // f: 0..n-1, fractional: cross-fade the two frames either side
+    const i = Math.floor(f), j = Math.min(meta.n - 1, i + 1), t = f - i;
+    const key = i + ':' + j + ':' + t.toFixed(2);
+    if (key === drawn) return;
+    const a = imgs[i], b = imgs[j];
+    if (!a || !a.complete) return;
+    ctx.clearRect(0, 0, unit.width, unit.height);
+    ctx.globalAlpha = 1; ctx.drawImage(a, 0, 0);
+    if (t > 0.01 && b && b.complete && j !== i) { ctx.globalAlpha = t; ctx.drawImage(b, 0, 0); ctx.globalAlpha = 1; }
+    drawn = key;
+  }
 
   function update() {
     raf = 0;
     const sy = scrollY, vh = innerHeight;
-    // the cabinets start lifting out as soon as the page moves (the film jumps to its end if still playing)
     const lift = smooth(sy / 90);
     if (sy > 4 && !ended) finishFilm();
-    // (phones: the cabinets stay in the model, there is no travel)
     after.style.opacity = String(travel && ended ? lift : 0);
-    if (!travel) return;
+    if (!travel || !meta) return;
 
-    const toScreen = filmPoint();
-    const A = MINI.map(toScreen);
+    const first = meta.bbox[0], last = meta.bbox[meta.n - 1], wide = meta.bbox.reduce((m, b) => Math.max(m, b[2] - b[0]), 0);
+    // 1 hero: the unit sits exactly where the miniature's cabinets are
+    const A = (() => { const q = MINI.map(filmPoint()); return q; })();
+    // 2 the stage at the top of section 2: big, centred
+    const st = pageRect(stage);
+    const sw = Math.min(st.w * 0.62, 760) * ((first[2] - first[0]) / wide);
+    const S = fit(first, st.x + st.w / 2, st.y + st.h / 2 - sy, sw);
+    const sB = st.y + st.h / 2 - vh / 2;
+    const play0 = sB - vh * 0.16, play1 = sB + vh * 0.34;
+    // 3 the lane between the cards, closed and facing front; 4 the photo
     const ln = pageRect(lane);
-    const lw = Math.min(ln.w * 0.92, 300);
-    const B = similar(SLOT, ln.x + ln.w / 2, ln.y + ln.h / 2 - sy, lw);
+    const L = fit(last, ln.x + ln.w / 2, ln.y + ln.h / 2 - sy, Math.min(ln.w * 0.95, 300));
     const quad = photoQuad();
-    const scx = (quad[0][0] + quad[2][0]) / 2, scy = (quad[0][1] + quad[2][1]) / 2;
-    const C = similar(quad, lerp(ln.x + ln.w / 2, scx, 0.6), lerp(ln.y + ln.h / 2 - sy, scy, 0.55), (quad[1][0] - quad[0][0]) * 1.6);
-    const s1 = Math.max(160, ln.y + ln.h / 2 - vh / 2);
-    const s2 = Math.max(s1 + 240, scy + sy - vh * 0.5);
-    const sL = s1 + (s2 - s1) * 0.5;
+    const scy = (quad[0][1] + quad[2][1]) / 2;
+    const sC = Math.max(ln.y + ln.h / 2 - vh / 2, play1 + 120);
+    const sD = Math.max(sC + 200, scy + sy - vh * 0.5);
+
+    // which frame: closed until the stage, then open / shelves out / close / turn front, then the last
+    const f = clamp((sy - play0) / (play1 - play0)) * (meta.n - 1);
+    draw(f);
+    // the frame's reference rectangle follows its own frame: interpolate between the first and last bbox
+    const ref = f < meta.n - 1 ? first.map((v, k) => lerp(v, last[k], f / (meta.n - 1))) : last;
+    const SS = fit(ref, st.x + st.w / 2, st.y + st.h / 2 - sy, Math.min(st.w * 0.62, 760) * ((ref[2] - ref[0]) / wide));
     let Q;
-    const mix = (P, R, t) => P.map((p, i) => [lerp(p[0], R[i][0], smooth(t)), lerp(p[1], R[i][1], smooth(t))]);
-    if (sy <= s1) Q = mix(A, B, sy / s1);
-    else if (sy <= sL) Q = mix(B, C, (sy - s1) / (sL - s1));
-    else Q = mix(C, quad, clamp((sy - sL) / (s2 - sL)));
-    sprite.style.transform = homography(SPRITE, Q);
-    // it shows once the film is over and the page moves; it melts into the photo when it lands
-    const land = 1 - smooth((sy - (s2 - 30)) / 70);
-    sprite.style.opacity = String(ended ? lift * land : 0);
-    slot.style.opacity = String(ended ? lift * land : 0);
-    slot.querySelector('polygon').setAttribute('points', quad.map((q) => q.join(',')).join(' '));
+    if (sy <= play0) Q = mix(A, S, sy / play0);
+    else if (sy <= play1) Q = SS;
+    else if (sy <= sC) Q = mix(SS, L, (sy - play1) / (sC - play1));
+    else Q = mix(L, quad, clamp((sy - sC) / (sD - sC)));
+    unit.style.transform = homography(rectPts(ref), Q);
+    // shows once the film is over and the page moves; melts into the photo when it lands
+    const land = 1 - smooth((sy - (sD - 30)) / 70);
+    unit.style.opacity = String(ended ? lift * land : 0);
+    // the photo's wall is empty while the unit is away, its cabinets come back as it lands
+    empty.style.opacity = String(ended ? lift * land : 0);
   }
   const request = () => { if (!raf) raf = requestAnimationFrame(update); };
+
+  if (travel) {
+    fetch('/home/unit/unit.json').then((r) => r.json()).then((m) => {
+      meta = m;
+      unit.width = m.w; unit.height = m.h;
+      unit.style.width = `${m.w}px`; unit.style.height = `${m.h}px`;
+      for (let i = 0; i < m.n; i++) { const im = new Image(); im.decoding = 'async'; im.src = `/home/unit/u${String(i).padStart(3, '0')}.webp`; im.onload = () => { drawn = ''; request(); }; imgs[i] = im; }
+      request();
+    }).catch((e) => console.error('unit', e));
+  }
   addEventListener('scroll', request, { passive: true });
   addEventListener('resize', request);
   photo.addEventListener('load', request);
-  if (sprite.complete) request(); else sprite.addEventListener('load', request);
   request();
   return { request, home: () => { const r = film.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + scrollY + r.height * 0.55, r: Math.max(r.width, r.height) * 0.62 }; } };
 }

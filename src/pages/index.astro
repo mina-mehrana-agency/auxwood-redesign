@@ -117,6 +117,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   <!-- 2 · What AUX makes -->
   <section class="section feat">
     <div class="wrap">
+      <div class="feat__stage" aria-hidden="true"></div>
       <div class="grid grid--4">
         {features.map((f, i) => (
           <>
@@ -140,6 +141,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
     <div class="wrap help__grid">
       <div class="help__media rv" data-tilt="6">
         <img class="help__a" src={U + '2026/10/IMG_7627.webp'} alt="آشپزخانه سفید و مشکی پروژه AUX507 - آکس چوب" loading="lazy" data-depth="10" />
+        <img class="help__a help__empty" src="/home/aux507-noupper.webp" alt="" aria-hidden="true" loading="lazy" data-depth="10" />
         <img class="help__b" src={U + '2026/10/aux-home-a2-classic-cream-island.jpg'} alt="کابینت کلاسیک کرم با جزیره چوبی - آکس چوب" loading="lazy" data-depth="40" />
       </div>
       <div class="help__copy">
@@ -404,6 +406,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .feat { padding-top: 24px; }
   /* a lane in the middle of the four cards, where the travelling door passes (large screens) */
   .feat__lane { display: none; }
+  /* where the cabinet unit opens on its way down (large screens with motion: CatalogueJourney adds .has-unit) */
+  .feat__stage { display: none; height: 440px; }
   @media (min-width: 1000px) {
     .feat .grid--4 { grid-template-columns: minmax(0, 1fr) minmax(230px, 17vw) minmax(0, 1fr); row-gap: 20px; }
     .feat .grid--4 > :nth-child(1) { grid-area: 1 / 1; }
@@ -493,6 +497,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .help__media { position: relative; height: 520px; transform-style: preserve-3d; }
   .help__media img { position: absolute; border-radius: var(--radius); object-fit: cover; box-shadow: var(--shadow-lg); background: var(--sand); transition: transform 0.6s var(--ease); }
   .help__a { width: 72%; height: 78%; top: 0; right: 0; }
+  /* the same photo with its upper cabinets taken out: shown while the cabinets travel down from the hero */
+  .help__empty { opacity: 0; pointer-events: none; box-shadow: none; }
   .help__b { width: 52%; height: 56%; bottom: 0; left: 0; border: 8px solid var(--bg); }
   @media (max-width: 900px) { .help__grid { grid-template-columns: 1fr; gap: 40px; } .help__media { height: 380px; } }
 

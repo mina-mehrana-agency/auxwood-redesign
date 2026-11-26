@@ -1,19 +1,19 @@
 ---
 // The home hero's catalogue film (Mina 2026-11-26, Google Flow): «کاتالوگ پروژه‌های آکس چوب» opens and the
-// kitchen of project AUX507 rises out of it. Scrolling, its upper cabinets lift out and travel into the same
-// project's photo in section 3 (src/scripts/catalogueJourney.js). The sawdust swarm (swarm.js) stays round it.
+// kitchen of project AUX507 rises out of it. Scrolling, its upper-cabinet unit lifts out, opens on the stage at the
+// top of section 2 (stocked shelves slide out), closes, and lands on the empty wall of the same project's photo in
+// section 3 (src/scripts/catalogueJourney.js). Wood shavings (swarm.js) lie behind the hero's content.
 // The travel needs a large screen and motion; elsewhere the film just plays.
 ---
 <div class="cj" id="catalogueJourney" aria-hidden="true">
-  <svg class="cj__slot" width="100%" height="100%"><polygon points="" /></svg>
-  <img class="cj__sprite" src="/home/aux507-uppers.webp" alt="" width="458" height="152" decoding="async" />
+  <canvas class="cj__unit"></canvas>
 </div>
 
 <style is:global>
   .cj { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
-  .cj__sprite { position: absolute; left: 0; top: 0; width: 458px; height: 152px; transform-origin: 0 0; opacity: 0; will-change: transform, opacity; }
-  .cj__slot { position: absolute; inset: 0; overflow: visible; opacity: 0; }
-  .cj__slot polygon { fill: #141414; }
+  .cj__unit { position: absolute; left: 0; top: 0; transform-origin: 0 0; opacity: 0; will-change: transform, opacity; }
+  /* the stage at the top of section 2 where the unit opens (only when the travel runs) */
+  html.has-unit .feat__stage { display: block; }
   /* the shavings lie behind the hero's content: never over the film or the words */
   .hero__dust { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
   .hero .hero__grid { position: relative; z-index: 1; }
@@ -27,9 +27,11 @@
   const hero = document.querySelector('.hero') as HTMLElement | null;
   const lane = document.querySelector('.feat__lane') as HTMLElement | null;
   const photo = document.querySelector('.help__a') as HTMLImageElement | null;
+  const empty = document.querySelector('.help__empty') as HTMLElement | null;
+  const stage = document.querySelector('.feat__stage') as HTMLElement | null;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wide = matchMedia('(min-width: 1000px)').matches;
-  if (root && film && video && after && hero && lane && photo) {
+  if (root && film && video && after && hero && lane && photo && empty && stage) {
     if (still) {
       // no motion: the finished catalogue as a picture
       video.removeAttribute('autoplay'); video.pause();
@@ -38,7 +40,8 @@
       video.play().catch(() => {});
     }
     Promise.all([import('../scripts/catalogueJourney.js'), import('../scripts/swarm.js')]).then(([{ startCatalogue }, { startSwarm }]) => {
-      const cj = startCatalogue({ film, video, after, sprite: root.querySelector('.cj__sprite'), slot: root.querySelector('.cj__slot'), hero, lane, photo, travel: wide && !still });
+      if (wide && !still) document.documentElement.classList.add('has-unit');
+      const cj = startCatalogue({ film, video, after, unit: root.querySelector('.cj__unit'), empty, stage, lane, photo, travel: wide && !still });
       if (wide && !still && matchMedia('(hover: hover)').matches) {
         // sawdust swarms round the pointer over the hero; it puffs out when the kitchen has risen
         const canvas = document.createElement('canvas');
