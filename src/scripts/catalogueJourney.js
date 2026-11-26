@@ -134,12 +134,12 @@ export function startCatalogue({ film, video, after, unit, empty, stage, cards =
     const cx = st.x + st.w / 2, cy = Math.max(mid - sy, vh / 2);
 
     // the frames: the doors open as soon as it lifts off the film and it is fully open (shelves out) before it
-    // comes into the stage, stays open over the first row of cards, closes over the second, then turns to the front
-    // slowly above section 3 before it goes in
+    // comes into the stage, starts closing as the first row of cards comes under it and is closed when that row is
+    // in the middle, then turns to the front slowly above section 3 before it goes in
     const turnEnd = Math.max(sS - vh * 0.02, r2 + vh * 0.4);
     const f = at([
-      [Math.min(90, p0 * 0.1), 0], [p0 - vh * 0.34, M.doors], [p0 - vh * 0.16, M.open1], [r1 - vh * 0.04, M.open1],
-      [r2, M.close1], [r2 + vh * 0.03, M.turn0], [turnEnd, M.turn1],
+      [Math.min(90, p0 * 0.1), 0], [p0 - vh * 0.34, M.doors], [p0 - vh * 0.16, M.open1], [r1 - vh * 0.32, M.open1],
+      [r1, M.close1], [r2 + vh * 0.03, M.turn0], [turnEnd, M.turn1],
     ], sv, meta.cum);
     draw(f);
     // the anchor rectangle stays the closed unit's until the turn, then moves to the front-facing one

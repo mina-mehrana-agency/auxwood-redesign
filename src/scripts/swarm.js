@@ -39,7 +39,7 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
     const box = (sel, pad) => { const r = document.querySelector(sel)?.getBoundingClientRect(); return r ? { l: r.left - ar.left - pad, r: r.right - ar.left + pad, t: r.top - ar.top - pad, b: r.bottom - ar.top + pad } : null; };
     const text = box(avoid, 24), film = box('.hero__film', 6);
     const inside = (b, x, y) => b && x > b.l && x < b.r && y > b.t && y < b.b;
-    const N = Math.round(clamp((ar.width * ar.height) / 13000, 50, 105));
+    const N = Math.round(clamp((ar.width * ar.height) / 17000, 38, 80));
     const r2 = mulberry(5);
     P = [];
     let tries = 0;
