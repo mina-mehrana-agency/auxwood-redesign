@@ -166,12 +166,12 @@ input.addEventListener('keydown', (e) => {
     items.forEach((a, i) => a.classList.toggle('is-active', i === active));
     items[active]?.scrollIntoView({ block: 'nearest' });
   }
-  // Enter: an item picked with the arrow keys opens; otherwise the whole list on the results page (/blog/?s=…)
+  // Enter: an item picked with the arrow keys opens; otherwise the site-wide results page (/?s=…, as on the live site)
   if (e.key === 'Enter') {
     e.preventDefault();
     const q = input.value.trim();
     if (active >= 0 && items[active]) location.href = items[active].href;
-    else if (q) location.href = `/blog/?s=${encodeURIComponent(q)}`;
+    else if (q) location.href = `/?s=${encodeURIComponent(q)}`;
   }
 });
 document.addEventListener('keydown', (e) => {

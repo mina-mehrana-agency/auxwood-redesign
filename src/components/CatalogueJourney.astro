@@ -29,7 +29,10 @@
   const empty = document.querySelector('.help__empty') as HTMLElement | null;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wide = matchMedia('(min-width: 1000px)').matches;
-  if (root && film && video && after && hero && photo && empty) {
+  // search results (/?s=…) hide the home page: no film, no journey
+  const searching = document.documentElement.classList.contains('is-search');
+  if (searching && video) { video.removeAttribute('autoplay'); video.preload = 'none'; video.pause(); }
+  if (root && film && video && after && hero && photo && empty && !searching) {
     if (still) {
       // no motion: the finished catalogue as a picture
       video.removeAttribute('autoplay'); video.pause();

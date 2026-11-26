@@ -1,0 +1,114 @@
+---
+// Site-wide search results at /?s=… — the live site's WordPress search URL (Mina 2026-11-26: Enter in the header
+// search must not land on the blog). Like the live page: title «شما برای … جستجو کردید | آکس چوب», H1
+// «نتایج جستجو - …», an H2 per result, noindex. Every kind is searched (pages, cabinet and product categories,
+// cabinet models, products, projects, articles) from /search.json; chips filter by kind.
+// The home page's own content is hidden while searching; the H1 is only created then, so the home keeps one H1.
+---
+<script is:inline>if ((new URLSearchParams(location.search).get('s') || '').trim()) document.documentElement.classList.add('is-search');</script>
+<section class="section ssr" id="siteSearch" aria-labelledby="ssrHead">
+  <div class="wrap">
+    <div class="ssr__top">
+      <div id="ssrHead"></div>
+      <form class="ssr__form" action="/" method="get" role="search">
+        <input type="search" name="s" aria-label="جستجو" placeholder="جستجو در آکس چوب…" autocomplete="off" />
+        <button type="submit" aria-label="جستجو"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg></button>
+      </form>
+    </div>
+    <div class="ssr__chips" id="ssrChips"></div>
+    <div class="ssr__grid" id="ssrGrid"></div>
+    <div class="ssr__more"><button class="btn btn--ghost" type="button" id="ssrMore" hidden>نتایج بیشتر</button></div>
+  </div>
+</section>
+
+<style is:global>
+  html:not(.is-search) #siteSearch { display: none; }
+  html.is-search #main > :not(#siteSearch) { display: none !important; }
+  .ssr { padding-top: 120px; min-height: 70vh; }
+  .ssr__top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+  .ssr__top h1 { margin: 0; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.5; }
+  .ssr__top h1 small { display: block; margin-top: 4px; font-size: 14px; font-weight: 500; color: var(--muted); }
+  .ssr__form { position: relative; display: flex; align-items: center; width: min(100%, 360px); }
+  .ssr__form input { width: 100%; height: 46px; padding: 0 16px 0 50px; border: 0; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font: inherit; font-size: 14px; color: var(--ink); }
+  .ssr__form input:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--wood); }
+  .ssr__form button { position: absolute; left: 5px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; cursor: pointer; }
+  .ssr__form button:hover { background: var(--wood); }
+  .ssr__form svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .ssr__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .ssr__chips button { height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font: inherit; font-size: 13.5px; color: var(--ink-2); cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+  .ssr__chips button:hover { background: var(--bg); }
+  .ssr__chips button.is-on { background: var(--ink); color: #fff; box-shadow: none; }
+  .ssr__chips b { font-weight: 500; opacity: 0.6; margin-inline-start: 4px; }
+  .ssr__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+  .ssr__grid .card__media { aspect-ratio: 4 / 3; display: block; }
+  .ssr__grid .card__media--none { display: grid; place-items: center; color: var(--muted); font-size: 28px; font-weight: 700; letter-spacing: 0.08em; }
+  .ssr__grid .card__body { display: grid; gap: 6px; padding: 14px 16px 16px; }
+  .ssr__grid .card__chip { justify-self: start; padding: 2px 10px; border-radius: 999px; background: var(--wood-soft); color: var(--wood); font-size: 11.5px; }
+  .ssr__grid h2 { margin: 0; font-size: 15px; line-height: 1.8; font-weight: 600; }
+  .ssr__grid h2 a { color: inherit; }
+  .ssr__grid h2 a::after { content: ''; position: absolute; inset: 0; }
+  .ssr__empty { grid-column: 1 / -1; padding: 40px 0; color: var(--muted); text-align: center; }
+  .ssr__more { display: flex; justify-content: center; margin-top: 26px; }
+  @media (max-width: 620px) { .ssr { padding-top: 96px; } .ssr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+</style>
+
+<script>
+  const q = (new URLSearchParams(location.search).get('s') || '').trim();
+  if (q) {
+    type Row = { t: string; u: string; i: string; k: string; n?: string };
+    const norm = (s: string) => s.replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[‌\s]+/g, ' ').trim().toLowerCase();
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const fa = (n: number) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+    const ORDER = ['برگه', 'دسته کابینت', 'مدل کابینت', 'دسته محصول', 'محصول', 'پروژه', 'مقاله'];
+    const PAGE = 24;
+
+    // like the live search page
+    document.title = `شما برای ${q} جستجو کردید | آکس چوب`;
+    let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
+    robots.content = 'follow, noindex';
+    const form = document.querySelector<HTMLFormElement>('.ssr__form')!;
+    (form.querySelector('input') as HTMLInputElement).value = q;
+    const head = document.getElementById('ssrHead')!;
+    const h1 = document.createElement('h1');
+    h1.textContent = `نتایج جستجو - ${q}`;
+    head.appendChild(h1);
+    const chips = document.getElementById('ssrChips')!;
+    const grid = document.getElementById('ssrGrid')!;
+    const more = document.getElementById('ssrMore') as HTMLButtonElement;
+
+    fetch('/search.json').then((r) => r.json()).then((rows: Row[]) => {
+      const words = norm(q).split(' ').filter(Boolean);
+      const nq = norm(q);
+      const hits = rows.map((r) => ({ ...r, n: norm(r.t) }))
+        .filter((r) => words.every((w) => r.n.includes(w)))
+        // the exact title first, then titles that start with the words, then by kind
+        .sort((a, b) => Number(b.n === nq) - Number(a.n === nq) || Number(b.n.startsWith(nq)) - Number(a.n.startsWith(nq)) || ORDER.indexOf(a.k) - ORDER.indexOf(b.k));
+      h1.insertAdjacentHTML('beforeend', `<small>${hits.length ? `${fa(hits.length)} نتیجه` : 'نتیجه‌ای پیدا نشد؛ عبارت دیگری را جستجو کنید.'}</small>`);
+      const kinds = ORDER.filter((k) => hits.some((h) => h.k === k));
+      let kind = '', shown = 0;
+      const list = () => (kind ? hits.filter((h) => h.k === kind) : hits);
+      const card = (r: Row) => `<article class="card">${r.i ? `<span class="card__media"><img src="${esc(r.i)}" alt="" loading="lazy"></span>` : '<span class="card__media card__media--none" aria-hidden="true">AUX</span>'}<div class="card__body"><span class="card__chip">${esc(r.k)}</span><h2><a href="${esc(r.u)}">${esc(r.t)}</a></h2></div></article>`;
+      const draw = (reset: boolean) => {
+        const all = list();
+        if (reset) { grid.innerHTML = ''; shown = 0; }
+        grid.insertAdjacentHTML('beforeend', all.slice(shown, shown + PAGE).map(card).join(''));
+        shown = Math.min(all.length, shown + PAGE);
+        if (!all.length) grid.innerHTML = '<p class="ssr__empty">نتیجه‌ای پیدا نشد؛ عبارت دیگری را جستجو کنید.</p>';
+        more.hidden = shown >= all.length;
+      };
+      if (kinds.length > 1) {
+        chips.innerHTML = [`<button type="button" class="is-on" data-k="">همه<b>${fa(hits.length)}</b></button>`, ...kinds.map((k) => `<button type="button" data-k="${esc(k)}">${esc(k)}<b>${fa(hits.filter((h) => h.k === k).length)}</b></button>`)].join('');
+        chips.addEventListener('click', (e) => {
+          const b = (e.target as HTMLElement).closest('button');
+          if (!b) return;
+          kind = b.dataset.k || '';
+          chips.querySelectorAll('button').forEach((x) => x.classList.toggle('is-on', x === b));
+          draw(true);
+        });
+      }
+      more.addEventListener('click', () => draw(false));
+      draw(true);
+    }).catch(() => { grid.innerHTML = '<p class="ssr__empty">جستجو در دسترس نیست؛ دوباره تلاش کنید.</p>'; });
+  }
+</script>

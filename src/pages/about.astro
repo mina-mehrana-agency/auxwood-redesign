@@ -116,8 +116,12 @@ const num = (n: number) => fa(n.toLocaleString('en-US')).replace(/,/g, '٬');
   .ab-hero h1 { margin-top: 8px; font-size: clamp(34px, 4.4vw, 60px); font-weight: 900; }
   .ab-fan { position: relative; height: 420px; transform-style: preserve-3d; perspective: 1400px; }
   .ab-fan img { position: absolute; top: 50%; left: 50%; width: 46%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow-lg); background: var(--sand);
-    translate: calc(-50% + (var(--i) - 1) * 62%) calc(-50% + (var(--i) - 1) * 10%); rotate: calc((var(--i) - 1) * 6deg); transition: transform 0.6s var(--ease); }
+    translate: calc(-50% + (var(--i) - 1) * 62%) calc(-50% + (var(--i) - 1) * 10%); rotate: calc((var(--i) - 1) * 6deg);
+    transition: transform 0.6s var(--ease), translate 0.45s var(--ease), scale 0.45s var(--ease), box-shadow 0.45s ease; }
   .ab-fan img:nth-child(2) { z-index: 2; width: 52%; }
+  /* the photo under the pointer comes to the front (Mina 2026-11-26): lifted toward the viewer in the fan's 3D
+     space (the tilt's depth layers top out at 56 px), with a deeper shadow */
+  .ab-fan img:hover { z-index: 5; translate: calc(-50% + (var(--i) - 1) * 62%) calc(-50% + (var(--i) - 1) * 10%) 80px; scale: 1; box-shadow: 0 44px 80px -30px rgb(16 17 20 / 0.55); }
   .ab-story { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 64px; }
   .ab-story__head { position: sticky; top: 110px; align-self: start; display: grid; gap: 8px; }
   .ab-story__text { display: grid; gap: 16px; font-size: 16.5px; line-height: 2.1; color: var(--ink-2); text-align: justify; }

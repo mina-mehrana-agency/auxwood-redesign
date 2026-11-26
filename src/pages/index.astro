@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Stories from '../components/Stories.astro';
 import CatalogueJourney from '../components/CatalogueJourney.astro';
+import SiteSearch from '../components/SiteSearch.astro';
 import { home, posts, jdate, fa } from '../lib/site';
 
 const U = '/wp-content/uploads/';
@@ -81,6 +82,9 @@ const news = ['افزایش قیمت محصولات شرکت آکس چوب دی 
 const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
 <Base title={home.seoTitle} description={home.description} current="/">
+
+  <!-- /?s=… : the site-wide search results take the page's place (as on the live site) -->
+  <SiteSearch />
 
   <!-- 1 · Hero: real AUX projects floating in space, leaning toward the pointer -->
   <section class="hero">
@@ -402,9 +406,9 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
 
   /* Features */
   .feat { padding-top: 24px; }
-  /* Cards (after reactbits' Magic Bento + Chroma Grid): the category's photo in black and white; under the
-     cursor it turns to colour in a soft circle, the card's edge lights up green where the cursor is, the
-     card tilts in depth and a click sends a wave through it */
+  /* Cards (after reactbits' Magic Bento): the category's photo in colour (Mina 2026-11-26: not black and white),
+     the card's edge lights up green where the cursor is, the card tilts in depth and a click sends a wave
+     through it */
   .feat__card { --mx: 50%; --my: 50%; --pmx: 50%; --pmy: 50%; --ph: 176px; position: relative; display: grid; grid-template-columns: var(--ph) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 22px; row-gap: 6px; padding: 10px 10px 10px 14px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); transform-style: preserve-3d; min-height: 196px; transition: --spot 0.55s var(--ease), box-shadow 0.4s ease; }
   .feat__card:hover { --spot: 125px; box-shadow: var(--shadow-lg); }
   .feat__card::before { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0; transition: opacity 0.4s ease;
@@ -418,8 +422,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   @keyframes feat-wave { to { transform: scale(26); opacity: 0; } }
   .feat__media { position: relative; display: block; grid-row: 1 / -1; height: 100%; min-height: var(--ph); border-radius: calc(var(--radius) - 8px); overflow: hidden; background: var(--sand); }
   .feat__ph { position: absolute; inset: -4%; background: var(--img) center / cover no-repeat; transition: transform 0.9s var(--ease); }
-  .feat__ph--g { filter: grayscale(1) contrast(1.06) brightness(1.03); }
-  .feat__ph--c { -webkit-mask-image: radial-gradient(circle var(--spot) at var(--pmx) var(--pmy), #000 40%, transparent 100%); mask-image: radial-gradient(circle var(--spot) at var(--pmx) var(--pmy), #000 40%, transparent 100%); }
+  .feat__ph--c { display: none; } /* the colour spotlight layer is not needed now that the photo is in colour */
   .feat__card:hover .feat__ph { transform: scale(1.07); }
   .feat__icon { position: absolute; z-index: 1; top: 20px; right: calc(10px + var(--ph) - 27px); display: grid; place-items: center; width: 54px; height: 54px; border-radius: 18px; color: var(--wood);
     background: rgb(255 255 255 / 0.62); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 12px 28px -12px rgb(30 40 20 / 0.45); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5); transition: transform 0.6s var(--ease), background 0.3s ease, color 0.3s ease; }
@@ -430,8 +433,6 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .feat__go { position: relative; grid-column: 2; margin: 2px 0 6px; justify-self: end; align-self: end; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); transition: background 0.3s ease, color 0.3s ease, transform 0.4s var(--ease); }
   .feat__go :global(svg) { width: 14px; height: 14px; }
   .feat__card:hover .feat__go { background: var(--ink); color: #fff; transform: translateX(-4px); }
-  /* touch screens: no cursor, so the photos are in colour */
-  @media (hover: none) { .feat__ph--c { -webkit-mask-image: none; mask-image: none; } }
   @media (max-width: 860px) { .feat .grid--4 { grid-template-columns: 1fr; } }
   /* large screens: the four cards in one row (Mina 2026-11-26), the photo as a short band on top */
   @media (min-width: 1000px) {
