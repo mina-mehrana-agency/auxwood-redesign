@@ -1,11 +1,10 @@
 // Home hero film (Mina 2026-11-26, after a pop-up catalogue reel; made in Google Flow): the black catalogue
 // «کاتالوگ پروژه‌های آکس چوب» opens and project AUX507's kitchen rises out of its pages. Scrolling, the kitchen's
 // upper-cabinet unit lifts out of the miniature (the film's last frame crossfades to the same frame without it),
-// opens fully as it comes down into the short stage at the top of section 2 (the stocked shelves slide out like
-// a supermarket shelf), stays open in the middle of the screen over the first row of cards, closes over the second,
-// turns to the front slowly above section 3 (keyed frames in /home/unit/, played by scroll) and lands on the empty
-// wall of the same project's photo, which then shows its cabinets again. One canvas, placed with a CSS matrix3d
-// (a homography) every frame.
+// travels closed down to section 2, turning to the front on the way, and lands on the empty wall of the same
+// project's photo, which then shows its cabinets again. Pointing at the cabinets there brings the unit out of the
+// wall: it grows, turns and opens its doors, and the stocked shelves slide out like a supermarket shelf; it goes
+// back in when the pointer leaves. Keyed frames in /home/unit/; one canvas, placed with a CSS matrix3d (a homography).
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
@@ -38,9 +37,8 @@ const MINI = [[97, 448], [390, 428], [390, 537], [97, 582]];
 const SLOT = [[378, 222], [823, 222], [823, 362], [378, 362]];
 const rectPts = ([x0, y0, x1, y1]) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
-export function startCatalogue({ film, video, after, unit, empty, stage, cards = [], photo, travel }) {
+export function startCatalogue({ film, video, after, unit, empty, photo, travel }) {
   const ctx = unit.getContext('2d');
-  const pageRect = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + scrollY, w: r.width, h: r.height }; };
   const filmPoint = () => {
     const r = film.getBoundingClientRect();
     const s = Math.max(r.width / FILM[0], r.height / FILM[1]);
@@ -57,49 +55,40 @@ export function startCatalogue({ film, video, after, unit, empty, stage, cards =
     return [[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]];
   };
   const mix = (P, R, t) => P.map((p, i) => [lerp(p[0], R[i][0], smooth(t)), lerp(p[1], R[i][1], smooth(t))]);
-
-  // scroll -> frame: [scroll, frame] stops; between two stops the frames play at an even visible speed (cum is the
-  // frames' cumulative visible change, from unit.json), so a slow turn stays slow and still stretches are skipped
-  const cumAt = (cum, f) => { const i = Math.floor(f), j = Math.min(cum.length - 1, i + 1); return lerp(cum[i], cum[j], f - i); };
-  const frameAt = (cum, c, a, b) => {
-    for (let i = Math.floor(a); i < Math.ceil(b); i++) {
-      if (cum[i + 1] >= c) return clamp(i + (c - cum[i]) / Math.max(1e-6, cum[i + 1] - cum[i]), a, b);
-    }
-    return b;
+  const grow = (P, k) => { // scale a quad about its centre
+    const cx = P.reduce((s, p) => s + p[0], 0) / 4, cy = P.reduce((s, p) => s + p[1], 0) / 4;
+    return P.map(([x, y]) => [cx + (x - cx) * k, cy + (y - cy) * k]);
   };
-  const at = (stops, s, cum) => {
-    for (let i = 1; i < stops.length; i++) stops[i][0] = Math.max(stops[i][0], stops[i - 1][0] + 1);
-    if (s <= stops[0][0]) return stops[0][1];
-    for (let i = 1; i < stops.length; i++) {
-      const [s1, f1] = stops[i];
-      if (s > s1) continue;
-      const [s0, f0] = stops[i - 1];
-      if (f0 === f1) return f0;
-      const c = lerp(cumAt(cum, f0), cumAt(cum, f1), clamp((s - s0) / (s1 - s0)));
-      return frameAt(cum, c, f0, f1);
+  // frames between a and b at an even visible speed (cum: the frames' cumulative visible change, from unit.json)
+  const cumAt = (cum, f) => { const i = Math.floor(f), j = Math.min(cum.length - 1, i + 1); return lerp(cum[i], cum[j], f - i); };
+  const play = (cum, a, b, t) => {
+    const c = lerp(cumAt(cum, a), cumAt(cum, b), clamp(t)), lo = Math.min(a, b), hi = Math.max(a, b);
+    for (let i = lo; i < hi; i++) {
+      if ((cum[i + 1] - c) * (cum[i] - c) <= 0) return clamp(i + (c - cum[i]) / Math.max(1e-6, cum[i + 1] - cum[i]), lo, hi);
     }
-    return stops[stops.length - 1][1];
+    return t < 0.5 ? a : b;
   };
 
   let meta = null, imgs = [], drawn = '', ended = false, raf = 0, sv = null, then = 0;
+  let hv = 0, want = 0, px = -1, py = -1, box = null; // hover: progress 0..1, its target, the pointer, the unit's box
   const finishFilm = () => { if (ended) return; ended = true; if (video.duration && video.currentTime < video.duration - 0.05) { video.pause(); video.currentTime = video.duration; } request(); };
   video.addEventListener('ended', () => { ended = true; request(); });
 
-  function draw(f) { // f: 0..n-1, fractional: cross-fade the two frames either side
+  // draw frame i, cross-faded toward frame j by t (adjacent frames, or the two closed poses of the two clips)
+  function drawPair(i, j, t) {
     const ok = (k) => k >= 0 && k < meta.n && imgs[k] && imgs[k].complete && imgs[k].naturalWidth > 0;
     const near = (k) => { for (let d = 0; d < meta.n; d++) { if (ok(k - d)) return k - d; if (ok(k + d)) return k + d; } return -1; };
-    let i = Math.floor(f), j = Math.min(meta.n - 1, i + 1), t = f - i;
-    if (!ok(i)) { i = near(Math.round(f)); j = i; t = 0; }
+    if (!ok(i)) { i = near(i); }
     if (i < 0) return;
     if (!ok(j)) { j = i; t = 0; }
     const key = i + ':' + j + ':' + t.toFixed(2);
     if (key === drawn) return;
-    const a = imgs[i], b = imgs[j];
     ctx.clearRect(0, 0, unit.width, unit.height);
-    ctx.globalAlpha = 1; ctx.drawImage(a, 0, 0);
-    if (t > 0.01 && b && b.complete && j !== i) { ctx.globalAlpha = t; ctx.drawImage(b, 0, 0); ctx.globalAlpha = 1; }
+    ctx.globalAlpha = 1; ctx.drawImage(imgs[i], 0, 0);
+    if (t > 0.01 && j !== i) { ctx.globalAlpha = t; ctx.drawImage(imgs[j], 0, 0); ctx.globalAlpha = 1; }
     drawn = key;
   }
+  const draw = (f) => { const i = Math.floor(f); drawPair(i, Math.min(meta.n - 1, i + 1), f - i); };
 
   function update(now = performance.now()) {
     raf = 0;
@@ -114,53 +103,67 @@ export function startCatalogue({ film, video, after, unit, empty, stage, cards =
     after.style.opacity = String(travel && ended ? lift : 0);
     if (!travel || !meta) return;
 
-    const M = meta.marks, n = meta.n, first = meta.bbox[0], last = meta.bbox[n - 1];
+    const M = meta.marks, cum = meta.cum, first = meta.bbox[0], last = meta.bbox[meta.n - 1];
     const wide = meta.bbox.reduce((m, b) => Math.max(m, b[2] - b[0]), 0);
-    // 1 hero: the unit sits exactly where the miniature's cabinets are
     const A = MINI.map(filmPoint());
-    // where things are, as the scroll that brings them to the middle of the screen:
-    // the short stage at the top of section 2, the first and the last row of cards, the top of section 3, the photo
-    const centred = (y) => y - vh / 2;
-    const st = pageRect(stage);
-    const mid = st.y + st.h / 2;
-    const p0 = centred(mid);
-    const rows = cards.map((c) => pageRect(c)).sort((a, b) => a.y - b.y);
-    const r1 = rows.length ? centred(rows[0].y + rows[0].h / 2) : p0 + vh * 0.4;
-    const r2 = rows.length ? centred(rows[rows.length - 1].y + rows[rows.length - 1].h / 2) : r1 + vh * 0.3;
     const quad = photoQuad();
     const scy = (quad[0][1] + quad[2][1]) / 2;
-    const sS = centred(scy + sy);
-    // it arrives at the stage, then its centre stays in the middle of the screen while the cards pass under it
-    const cx = st.x + st.w / 2, cy = Math.max(mid - sy, vh / 2);
+    // it lands when the photo's wall is a little above the middle of the screen
+    const sD = Math.max(260, scy + sy - vh * 0.42);
+    const landed = ended && sv >= sD - 2;
 
-    // the frames: the doors open as soon as it lifts off the film and it is fully open (shelves out) before it
-    // comes into the stage, starts closing as the first row of cards comes under it and is closed when that row is
-    // in the middle, then turns to the front slowly above section 3 before it goes in
-    const turnEnd = Math.max(sS - vh * 0.02, r2 + vh * 0.4);
-    const f = at([
-      [Math.min(90, p0 * 0.1), 0], [p0 - vh * 0.34, M.doors], [p0 - vh * 0.16, M.open1], [r1 - vh * 0.32, M.open1],
-      [r1, M.close1], [r2 + vh * 0.03, M.turn0], [turnEnd, M.turn1],
-    ], sv, meta.cum);
-    draw(f);
-    // the anchor rectangle stays the closed unit's until the turn, then moves to the front-facing one
-    const tt = f <= M.turn0 ? 0 : (cumAt(meta.cum, f) - meta.cum[M.turn0]) / (meta.cum[M.turn1] - meta.cum[M.turn0]);
-    const ref = first.map((v, k) => lerp(v, last[k], clamp(tt))), rw = ref[2] - ref[0];
-    const ks = Math.min(st.w * 0.62, 760) / wide; // frame px -> screen px while it floats
-    const S = fit(ref, cx, cy, rw * ks);
-    // it starts for the photo a little after it has closed and lands as the turn ends
-    const go = r2 + vh * 0.15, sD = Math.max(turnEnd + vh * 0.05, go + 200);
-    let Q;
-    if (sv <= p0) Q = mix(A, S, sv / p0);
-    else if (sv <= go) Q = S;
-    else Q = mix(S, quad, clamp((sv - go) / (sD - go)));
+    // hover: only once it has landed; eases out of the wall in ~1.4 s, back in ~0.9 s
+    if (!landed) { want = 0; hv = 0; }
+    else if (hv !== want) {
+      hv = want > hv ? Math.min(want, hv + dt / 1.4) : Math.max(want, hv - dt / 0.9);
+      request();
+    }
+
+    let Q, ref, show, wall;
+    if (hv > 0) {
+      // out of the wall: turn from the front back to the side (the travel's frames backwards), then the doors open
+      const T = 0.32, X = 0.06; // the turn, then a short cross-fade between the two clips' closed poses, then the doors
+      let tt;
+      if (hv < T) { const f = play(cum, M.turn1, M.turn0, hv / T); draw(f); tt = (cumAt(cum, f) - cum[M.turn0]) / (cum[M.turn1] - cum[M.turn0]); }
+      else if (hv < T + X) { drawPair(M.turn0, 0, (hv - T) / X); tt = 0; }
+      else { draw(play(cum, 0, M.open1, (hv - T - X) / (1 - T - X))); tt = 0; }
+      ref = first.map((v, k) => lerp(v, last[k], clamp(tt)));
+      const pr = photo.getBoundingClientRect();
+      const k = Math.min(pr.width * 1.15, 460) / wide; // the open unit about as wide as the photo
+      const P = fit(ref, (quad[0][0] + quad[1][0]) / 2, scy - 6, (ref[2] - ref[0]) * k);
+      Q = mix(quad, P, hv / T);
+      show = 1; wall = 1;
+    } else {
+      // the travel: closed, turning to the front on the way, lifted a little in the middle
+      const t = clamp(sv / sD);
+      const f = play(cum, M.turn0, M.turn1, (t - 0.12) / 0.8);
+      draw(f);
+      const tt = (cumAt(cum, f) - cum[M.turn0]) / (cum[M.turn1] - cum[M.turn0]);
+      ref = first.map((v, k) => lerp(v, last[k], clamp(tt)));
+      Q = grow(mix(A, quad, t), 1 + 0.45 * Math.sin(Math.PI * smooth(t)));
+      // shows once the film is over and the page moves; melts into the photo when it lands
+      show = ended ? lift * (1 - smooth((sv - (sD - 30)) / 30)) : 0;
+      wall = show;
+    }
     unit.style.transform = homography(rectPts(ref), Q);
-    // shows once the film is over and the page moves; melts into the photo when it lands
-    const land = 1 - smooth((sv - (sD - 30)) / 70);
-    unit.style.opacity = String(ended ? lift * land : 0);
-    // the photo's wall is empty while the unit is away, its cabinets come back as it lands
-    empty.style.opacity = String(ended ? lift * land : 0);
+    unit.style.opacity = String(show);
+    // the photo's wall is empty while the unit is away from it
+    empty.style.opacity = String(wall);
+    const xs = Q.map((p) => p[0]), ys = Q.map((p) => p[1]);
+    box = { l: Math.min(...xs), r: Math.max(...xs), t: Math.min(...ys), b: Math.max(...ys) };
+    hit();
   }
   const request = () => { if (!raf) raf = requestAnimationFrame(update); };
+
+  // is the pointer on the cabinets in the photo (or on the unit while it is out)?
+  function hit() {
+    if (px < 0 || !meta) return;
+    const q = photoQuad(), pad = 14;
+    const onSlot = px > q[0][0] - pad && px < q[1][0] + pad && py > q[0][1] - pad && py < q[2][1] + pad;
+    const onUnit = hv > 0 && box && px > box.l && px < box.r && py > box.t && py < box.b;
+    const w = onSlot || onUnit ? 1 : 0;
+    if (w !== want) { want = w; request(); }
+  }
 
   if (travel) {
     fetch('/home/unit/unit.json').then((r) => r.json()).then((m) => {
@@ -168,15 +171,14 @@ export function startCatalogue({ film, video, after, unit, empty, stage, cards =
       unit.width = m.w; unit.height = m.h;
       unit.style.width = `${m.w}px`; unit.style.height = `${m.h}px`;
       const load = (i) => { if (imgs[i]) return; const im = new Image(); im.decoding = 'async'; im.src = `/home/unit/u${String(i).padStart(3, '0')}.webp`; im.onload = () => { drawn = ''; request(); }; imgs[i] = im; };
-      load(0); load(m.n - 1);
-      // the rest while the film plays (or as soon as the page moves): the opening first, in order, since it plays
-      // right after the lift-off; then every 4th of the others, then the ones between
+      load(m.marks.turn0); load(m.n - 1);
+      // the rest while the film plays (or as soon as the page moves): the travel's turn first, then the doors
       let started = false;
       const rest = () => {
         if (started) return; started = true;
         const order = [];
+        for (let i = m.marks.turn0; i < m.n; i++) order.push(i);
         for (let i = 0; i <= m.marks.open1; i++) order.push(i);
-        for (const step of [4, 2, 1]) for (let i = 0; i < m.n; i += step) if (!order.includes(i)) order.push(i);
         let k = 0;
         const next = () => { for (let c = 0; c < 6 && k < order.length; c++) load(order[k++]); if (k < order.length) setTimeout(next, 80); };
         next();
@@ -187,8 +189,10 @@ export function startCatalogue({ film, video, after, unit, empty, stage, cards =
       if (video.ended) rest();
       request();
     }).catch((e) => console.error('unit', e));
+    addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; hit(); }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { px = py = -1; if (want) { want = 0; request(); } });
   }
-  addEventListener('scroll', request, { passive: true });
+  addEventListener('scroll', () => { request(); }, { passive: true });
   addEventListener('resize', request);
   photo.addEventListener('load', request);
   request();

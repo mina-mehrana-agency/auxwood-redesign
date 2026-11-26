@@ -1,9 +1,9 @@
 ---
 // The home hero's catalogue film (Mina 2026-11-26, Google Flow): «کاتالوگ پروژه‌های آکس چوب» opens and the
-// kitchen of project AUX507 rises out of it. Scrolling, its upper-cabinet unit lifts out, opens on the stage at the
-// top of section 2 (stocked shelves slide out), closes, and lands on the empty wall of the same project's photo in
-// section 3 (src/scripts/catalogueJourney.js). Wood shavings (swarm.js) lie behind the hero's content.
-// The travel needs a large screen and motion; elsewhere the film just plays.
+// kitchen of project AUX507 rises out of it. Scrolling, its upper-cabinet unit lifts out closed, turns to the front
+// on the way and lands on the empty wall of the same project's photo in section 2; pointing at it there makes it
+// come out of the wall, turn and open its doors (src/scripts/catalogueJourney.js). Wood shavings (swarm.js) lie
+// behind the hero's content. The travel needs a large screen and motion; elsewhere the film just plays.
 ---
 <div class="cj" id="catalogueJourney" aria-hidden="true">
   <canvas class="cj__unit"></canvas>
@@ -12,9 +12,8 @@
 <style is:global>
   .cj { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
   .cj__unit { position: absolute; left: 0; top: 0; transform-origin: 0 0; opacity: 0; will-change: transform, opacity; }
-  /* the stage at the top of section 2 where the unit arrives (only when the travel runs); it then stays open in the
-     middle of the screen while sections 2 and 3 pass under it */
-  html.has-unit .feat__stage { display: block; }
+  /* the unit sits on the project photo: the photo keeps still under it (no pointer tilt) so the two stay aligned */
+  html.has-unit .help__media, html.has-unit .help__media .help__a { transform: none !important; }
   /* the shavings lie behind the hero's content: never over the film or the words */
   .hero__dust { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
   .hero .hero__grid { position: relative; z-index: 1; }
@@ -28,20 +27,21 @@
   const hero = document.querySelector('.hero') as HTMLElement | null;
   const photo = document.querySelector('.help__a') as HTMLImageElement | null;
   const empty = document.querySelector('.help__empty') as HTMLElement | null;
-  const stage = document.querySelector('.feat__stage') as HTMLElement | null;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wide = matchMedia('(min-width: 1000px)').matches;
-  if (root && film && video && after && hero && photo && empty && stage) {
+  if (root && film && video && after && hero && photo && empty) {
     if (still) {
       // no motion: the finished catalogue as a picture
       video.removeAttribute('autoplay'); video.pause();
       video.poster = '/home/catalogue-last.webp';
     } else {
+      // the 8 s film plays at double speed, so the catalogue is open in about 4 s
+      video.defaultPlaybackRate = 2; video.playbackRate = 2;
       video.play().catch(() => {});
     }
     Promise.all([import('../scripts/catalogueJourney.js'), import('../scripts/swarm.js')]).then(([{ startCatalogue }, { startSwarm }]) => {
       if (wide && !still) document.documentElement.classList.add('has-unit');
-      const cj = startCatalogue({ film, video, after, unit: root.querySelector('.cj__unit'), empty, stage, cards: [...document.querySelectorAll('.feat__card')], photo, travel: wide && !still });
+      const cj = startCatalogue({ film, video, after, unit: root.querySelector('.cj__unit'), empty, photo, travel: wide && !still });
       if (wide && !still && matchMedia('(hover: hover)').matches) {
         // sawdust swarms round the pointer over the hero; it puffs out when the kitchen has risen
         const canvas = document.createElement('canvas');

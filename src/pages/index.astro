@@ -111,32 +111,10 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
 
   <!-- 1b · Stories: short clips in circles, Instagram-style -->
   <Stories />
-  <!-- the kitchen's upper cabinets lift out of the catalogue and travel into section 3's photo of the same project -->
+  <!-- the kitchen's upper cabinets lift out of the catalogue and travel into section 2's photo of the same project -->
   <CatalogueJourney />
 
-  <!-- 2 · What AUX makes -->
-  <section class="section feat">
-    <div class="wrap">
-      <div class="feat__stage" aria-hidden="true"></div>
-      <div class="grid grid--4">
-        {features.map((f, i) => (
-          <>
-          {i === 2 && <div class="feat__lane" aria-hidden="true"></div>}
-          <a class="feat__card rv" href={f.href} style={`--d:${i * 0.06}s;--img:url('${f.img.startsWith('/') ? f.img : U + f.img}')`} data-tilt="8">
-            <span class="feat__fx" aria-hidden="true"></span>
-            <span class="feat__media" data-depth="16" aria-hidden="true"><span class="feat__ph feat__ph--g"></span><span class="feat__ph feat__ph--c"></span></span>
-            <span class="feat__icon" data-depth="34"><svg viewBox="0 0 48 48" aria-hidden="true"><Fragment set:html={icons[f.icon]} /></svg></span>
-            <p class="feat__t" data-depth="14">{f.t}</p>
-            <p class="feat__d">{f.d}</p>
-            <span class="feat__go" set:html={arrow} />
-          </a>
-          </>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 3 · We are here to help -->
+  <!-- 2 · We are here to help (the cabinet unit from the hero lands on its photo) -->
   <section class="section help duo duo--right duo--media-first">
     <div class="wrap help__grid">
       <div class="help__media rv" data-tilt="6">
@@ -151,6 +129,27 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
         <p class="lead rv" style="--d:.12s;text-align:justify">شما میتوانید از مشاوران ما برای انتخاب کابینت خود راهنمایی بخواهید .متخصصین آکس شما را برای انتخابی بهتر با توجه به بودجه ، فضا ، سلیقه و حال و هوای دکوراسیون منزلتان راهنمایی می کنند.</p>
         <p class="lead rv" style="--d:.14s;text-align:justify">آشپزخانه قلب خانه شماست پس به زیبا شدنش بیاندیشید.</p>
         <a class="btn rv" style="--d:.16s;margin-top:24px;align-self:start" href="/contact-us/">تماس با ما</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · What AUX makes -->
+  <section class="section feat">
+    <div class="wrap">
+      <div class="grid grid--4">
+        {features.map((f, i) => (
+          <>
+          {i === 2 && <div class="feat__lane" aria-hidden="true"></div>}
+          <a class="feat__card rv" href={f.href} style={`--d:${i * 0.06}s;--img:url('${f.img.startsWith('/') ? f.img : U + f.img}')`} data-tilt="8">
+            <span class="feat__fx" aria-hidden="true"></span>
+            <span class="feat__media" data-depth="16" aria-hidden="true"><span class="feat__ph feat__ph--g"></span><span class="feat__ph feat__ph--c"></span></span>
+            <span class="feat__icon" data-depth="34"><svg viewBox="0 0 48 48" aria-hidden="true"><Fragment set:html={icons[f.icon]} /></svg></span>
+            <p class="feat__t" data-depth="14">{f.t}</p>
+            <p class="feat__d">{f.d}</p>
+            <span class="feat__go" set:html={arrow} />
+          </a>
+          </>
+        ))}
       </div>
     </div>
   </section>
@@ -406,8 +405,6 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .feat { padding-top: 24px; }
   /* a lane in the middle of the four cards, where the travelling door passes (large screens) */
   .feat__lane { display: none; }
-  /* where the cabinet unit arrives on its way down (large screens with motion: CatalogueJourney adds .has-unit) */
-  .feat__stage { display: none; height: 440px; }
   @media (min-width: 1000px) {
     .feat .grid--4 { grid-template-columns: minmax(0, 1fr) minmax(230px, 17vw) minmax(0, 1fr); row-gap: 20px; }
     .feat .grid--4 > :nth-child(1) { grid-area: 1 / 1; }
