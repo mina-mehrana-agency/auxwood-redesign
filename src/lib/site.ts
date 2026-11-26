@@ -110,6 +110,9 @@ export const CONTACT = {
   phoneHref: chrome.footer.phoneHref,
   email: 'info@auxwood.com',
   bale: 'https://ble.ir/auxwood', // Bale channel «کانال آکس چوب» (@auxwood)
+  // the contact page's messenger links (live site), also in the footer beside Bale
+  whatsapp: 'https://api.whatsapp.com/send?phone=989128507005',
+  telegram: 'http://t.me/auxchoob_admin',
 };
 
 // Head office: the pin of the Google place «Aux Choob» (the embed's centre sits ~400 m off it)

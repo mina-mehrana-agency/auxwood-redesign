@@ -524,8 +524,9 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   /* Ring */
   .ringsec { position: relative; isolation: isolate; padding: 72px 0 40px; overflow: clip; }
   /* AUX's brand pattern (the double-line AUX mark in thin outline, as on AUX's own product photos) behind the
-     projects ring and the order steps (Mina 2026-11-26); it fades out at the section's top and bottom */
-  .ringsec::before, .process__pin::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('/home/aux-pattern.svg') 50% 0 / 560px 420px repeat;
+     projects ring and the order steps (Mina 2026-11-26), faint (half strength, Mina: fainter); it fades out at the
+     section's top and bottom */
+  .ringsec::before, .process__pin::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5; background: url('/home/aux-pattern.svg') 50% 0 / 560px 420px repeat;
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
   .ringsec .head { margin-bottom: 8px; }
   .ring { --w: clamp(200px, 23vw, 330px); position: relative; height: calc(var(--w) * 1.5); perspective: 1500px; perspective-origin: 50% 30%; cursor: grab; touch-action: pan-y; user-select: none; }

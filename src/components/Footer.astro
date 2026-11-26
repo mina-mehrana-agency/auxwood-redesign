@@ -9,11 +9,16 @@ const icons: Record<string, string> = {
   instagram: '<path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.8 15.6 2.7c-1.5-.1-6-.1-7.5 0-1.5.1-2.8.4-3.9 1.5S2.8 6.6 2.7 8.1c-.1 1.5-.1 6 0 7.5.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 6 .1 7.5 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-6 0-7.5Zm-2 9.1a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5 17.2c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 6.7 5c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4A3 3 0 0 1 19 6.7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.2Z"/>',
   // Bale (بله): its speech bubble with the check cut out
   bale: '<path fill-rule="evenodd" d="M2.5 2.5h10a9.5 9.5 0 1 1-9.5 9.5L2.5 2.5Zm6.27 8.8 2.17 2.1 4.63-5.04 2.06 1.89-6.57 7.16-4.24-4.1Z"/>',
+  // WhatsApp: the round bubble with its tail and the handset
+  whatsapp: '<path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.26A9.5 9.5 0 1 0 12 2.5Zm0 17.3a7.8 7.8 0 0 1-4.2-1.22l-.3-.18-2.85.75.76-2.78-.2-.3A7.8 7.8 0 1 1 12 19.8Z"/><path d="M16.3 14.2c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.54.12l-.74.93c-.14.16-.28.18-.52.06a6.4 6.4 0 0 1-3.2-2.8c-.24-.41.24-.38.69-1.27.08-.16.04-.3-.02-.42l-.73-1.76c-.19-.46-.39-.4-.54-.4h-.46a.88.88 0 0 0-.64.3 2.7 2.7 0 0 0-.84 2c0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.12 3.64 1.53.66 2.13.72 2.9.6.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/>',
+  // Telegram: the paper plane
+  telegram: '<path d="M21.4 4.3 18.3 19.2c-.23 1.03-.85 1.29-1.72.8l-4.75-3.5-2.29 2.2c-.25.26-.47.47-.96.47l.34-4.87 8.86-8c.39-.34-.08-.53-.6-.19L6.23 13.03 1.52 11.56c-1.02-.32-1.04-1.02.22-1.52L20.15 2.95c.85-.31 1.6.2 1.25 1.35Z"/>',
 };
-const iconOf = (u: string) => (u.includes('ble.ir') ? 'bale' : Object.keys(icons).find((k) => u.includes(k)) || '');
-// the Bale channel sits right after Instagram
-const social = f.social.flatMap((s) => (iconOf(s) === 'instagram' ? [s, CONTACT.bale] : [s]));
-if (!social.includes(CONTACT.bale)) social.push(CONTACT.bale);
+const iconOf = (u: string) => (u.includes('ble.ir') ? 'bale' : u.includes('t.me') ? 'telegram' : Object.keys(icons).find((k) => u.includes(k)) || '');
+// the Bale channel sits right after Instagram, with WhatsApp and Telegram beside it (Mina 2026-11-26)
+const messengers = [CONTACT.bale, CONTACT.whatsapp, CONTACT.telegram];
+const social = f.social.filter((s) => !messengers.includes(s)).flatMap((s) => (iconOf(s) === 'instagram' ? [s, ...messengers] : [s]));
+for (const m of messengers) if (!social.includes(m)) social.push(m);
 // «محاسبه قیمت» under «ارتباط با ما» in the AUX column (Mina 2026-11-26)
 const columns = f.columns.map((c) => {
   const i = c.links.findIndex((l) => l.href === '/contact-us/');
