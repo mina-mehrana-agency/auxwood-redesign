@@ -107,7 +107,7 @@ export function startCatalogue({ film, video, after, unit, empty, stage, cards =
     // the journey follows the scroll with a little inertia (sv), so one wheel notch never jumps a run of frames;
     // where things are on screen always comes from the real scroll
     const dt = then ? Math.min(0.1, Math.max(0, now - then) / 1000) : 0.1; then = now;
-    if (sv === null || Math.abs(sy - sv) > vh * 1.5) sv = sy; else sv += (sy - sv) * (1 - Math.exp(-dt * 7));
+    if (sv === null || Math.abs(sy - sv) > vh * 1.5) sv = sy; else sv += (sy - sv) * (1 - Math.exp(-dt * 12));
     if (Math.abs(sy - sv) < 0.5) sv = sy; else request();
     const lift = smooth(sv / 90);
     if (sy > 4 && !ended) finishFilm();
@@ -133,11 +133,12 @@ export function startCatalogue({ film, video, after, unit, empty, stage, cards =
     // it arrives at the stage, then its centre stays in the middle of the screen while the cards pass under it
     const cx = st.x + st.w / 2, cy = Math.max(mid - sy, vh / 2);
 
-    // the frames: the doors open as it comes down into the stage and it is fully open there, it stays open over the
-    // first row of cards, closes over the second, then turns to the front slowly above section 3 before it goes in
+    // the frames: the doors open as soon as it lifts off the film and it is fully open (shelves out) before it
+    // comes into the stage, stays open over the first row of cards, closes over the second, then turns to the front
+    // slowly above section 3 before it goes in
     const turnEnd = Math.max(sS - vh * 0.02, r2 + vh * 0.4);
     const f = at([
-      [p0 * 0.45, 0], [p0 - vh * 0.1, M.doors], [p0 + vh * 0.04, M.open1], [r1 - vh * 0.04, M.open1],
+      [Math.min(90, p0 * 0.1), 0], [p0 - vh * 0.34, M.doors], [p0 - vh * 0.16, M.open1], [r1 - vh * 0.04, M.open1],
       [r2, M.close1], [r2 + vh * 0.03, M.turn0], [turnEnd, M.turn1],
     ], sv, meta.cum);
     draw(f);
@@ -168,18 +169,21 @@ export function startCatalogue({ film, video, after, unit, empty, stage, cards =
       unit.style.width = `${m.w}px`; unit.style.height = `${m.h}px`;
       const load = (i) => { if (imgs[i]) return; const im = new Image(); im.decoding = 'async'; im.src = `/home/unit/u${String(i).padStart(3, '0')}.webp`; im.onload = () => { drawn = ''; request(); }; imgs[i] = im; };
       load(0); load(m.n - 1);
-      // the rest once the film has played (or the page moves): every 4th first, then the ones between
+      // the rest while the film plays (or as soon as the page moves): the opening first, in order, since it plays
+      // right after the lift-off; then every 4th of the others, then the ones between
       let started = false;
       const rest = () => {
         if (started) return; started = true;
         const order = [];
+        for (let i = 0; i <= m.marks.open1; i++) order.push(i);
         for (const step of [4, 2, 1]) for (let i = 0; i < m.n; i += step) if (!order.includes(i)) order.push(i);
         let k = 0;
-        const next = () => { for (let c = 0; c < 6 && k < order.length; c++) load(order[k++]); if (k < order.length) setTimeout(next, 120); };
+        const next = () => { for (let c = 0; c < 6 && k < order.length; c++) load(order[k++]); if (k < order.length) setTimeout(next, 80); };
         next();
       };
       video.addEventListener('ended', rest, { once: true });
       addEventListener('scroll', rest, { once: true, passive: true });
+      setTimeout(rest, 1500);
       if (video.ended) rest();
       request();
     }).catch((e) => console.error('unit', e));
