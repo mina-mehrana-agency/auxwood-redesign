@@ -3,7 +3,7 @@
 // public/home/shavings.webp + .json) lie round the foot of the catalogue film like on a workshop desk. Moving the
 // pointer sends waves through them: shavings in the wave lift (bigger, longer shadow), tumble (a flip about their
 // own axis), spin and roll outward, then settle back. A click sends a strong wave; so does the moment the film's
-// kitchen has risen (burst). One fixed 2D canvas over the page, drawn only while the hero is on screen.
+// kitchen has risen (burst). One 2D canvas behind the hero's content (it never covers the film or the words), drawn while the hero is on screen.
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -34,10 +34,12 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
     const ar = area.getBoundingClientRect();
     const h = home();
     const card = { x: h.x - ar.left, y: h.y - scrollY - ar.top, r: h.r };
+    const fb = document.querySelector('.hero__film')?.getBoundingClientRect();
+    const cw = fb ? fb.width / 2 : card.r, ch = fb ? fb.height / 2 : card.r;
     const box = (sel, pad) => { const r = document.querySelector(sel)?.getBoundingClientRect(); return r ? { l: r.left - ar.left - pad, r: r.right - ar.left + pad, t: r.top - ar.top - pad, b: r.bottom - ar.top + pad } : null; };
     const text = box(avoid, 24), film = box('.hero__film', 6);
     const inside = (b, x, y) => b && x > b.l && x < b.r && y > b.t && y < b.b;
-    const N = Math.round(clamp((ar.width * ar.height) / 11000, 60, 120));
+    const N = Math.round(clamp((ar.width * ar.height) / 12000, 55, 110));
     const r2 = mulberry(5);
     P = [];
     let tries = 0;
@@ -48,14 +50,14 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
       // denser close to the film (spilled round the catalogue), thinning out across the hero
       const d = Math.hypot(x - card.x, y - card.y) - card.r * 0.55;
       if (r2() > Math.exp(-Math.max(0, d) / 180) * 0.85 + 0.04) continue;
-      // they lie on the desk: mostly low in the hero, round the foot of the film, a few drifts
-      const low = (y - card.y) / Math.max(1, ar.height - card.y);
-      if (r2() > clamp(0.25 + low * 1.1, 0.12, 1)) continue;
+      // gathered above the film and to its right (toward the text); only a few below it and to its left
+      const top = clamp((card.y - y) / ch * 0.5 + 0.5), right = clamp((x - card.x) / cw * 0.5 + 0.5);
+      if (r2() > 0.16 + 0.84 * Math.max(top, right) ** 1.5) continue;
       const u = r2();
       const kind = u < 0.86 ? 'piece' : 'dust';
       const piece = atlas.map[Math.floor(r2() * atlas.map.length)];
-      // a piece is drawn 18-46 px across (smaller ones further from the film)
-      const size = (22 + r2() * 34) * (d < 120 ? 1.1 : 0.85);
+      // a piece is drawn 30-66 px across (smaller ones further from the film), big enough to see it is wood
+      const size = (30 + r2() * 36) * (d < 140 ? 1.08 : 0.86);
       P.push({
         x, y, rot: r2() * TAU, kind, piece, k: size / Math.max(piece[2], piece[3]), dust: 0.8 + r2() * 1.3,
         dc: WOOD[Math.floor(r2() * 3)], ox: 0, oy: 0, vx: 0, vy: 0, z: 0, vz: 0, ra: 0, va: 0, ph: r2() * TAU, tilt: 0, vt: 0,
@@ -64,7 +66,7 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
   }
   const resize = () => {
     dpr = Math.min(devicePixelRatio || 1, 2);
-    vw = innerWidth; vh = innerHeight;
+    vw = area.clientWidth; vh = area.clientHeight;
     canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     layout();
@@ -100,6 +102,7 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
     atlas = a;
     resize();
     addEventListener('resize', resize);
+    if ('ResizeObserver' in window) new ResizeObserver(() => resize()).observe(area);
     // the film card settles its size a moment after load
     setTimeout(layout, 600);
     requestAnimationFrame(frame);
@@ -110,7 +113,7 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
     const dt = Math.min(0.05, (now - prev) / 1000) || 0.016; prev = now; time += dt;
     ctx.clearRect(0, 0, vw, vh);
     const ar = area.getBoundingClientRect();
-    if (ar.bottom < -50 || ar.top > vh + 50) { requestAnimationFrame(frame); return; }
+    if (ar.bottom < -50 || ar.top > innerHeight + 50) { requestAnimationFrame(frame); return; }
     for (let i = waves.length - 1; i >= 0; i--) if (now - waves[i].t > 2600) waves.splice(i, 1);
 
     for (const p of P) {
@@ -139,11 +142,11 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
       const breeze = Math.sin(time * 1.1 - p.x * 0.011 + p.ph * 0.3);
       const z = p.z + Math.max(0, breeze) * 0.05;
 
-      const x = ar.left + p.x + p.ox, y = ar.top + p.y + p.oy;
-      if (y < -40 || y > vh + 40) continue;
+      const x = p.x + p.ox, y = p.y + p.oy;
       if (p.kind === 'dust') {
-        ctx.globalAlpha = 0.55; ctx.fillStyle = p.dc;
+        ctx.globalAlpha = 0.6; ctx.fillStyle = p.dc;
         ctx.beginPath(); ctx.arc(x, y - z * 6, p.dust * (1 + z * 0.4), 0, TAU); ctx.fill();
+        ctx.globalAlpha = 1;
         continue;
       }
       const [sx, sy, sw, shh] = p.piece;
@@ -151,11 +154,12 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
       const w = sw * sc, h = shh * sc, flip = 0.35 + 0.65 * Math.abs(Math.cos(p.tilt));
       // shadow: further and softer as it lifts
       ctx.save();
-      ctx.globalAlpha = 0.3 * (1 - Math.min(z, 1) * 0.5);
-      ctx.translate(x + 1 + z * 9, y + 2 + z * 13); ctx.rotate(rot); ctx.scale(1, flip);
+      ctx.globalAlpha = 0.42 * (1 - Math.min(z, 1) * 0.5);
+      ctx.translate(x + 1.5 + z * 9, y + 3 + z * 13); ctx.rotate(rot); ctx.scale(1, flip);
       ctx.drawImage(atlas.sh, sx, sy, sw, shh, -w / 2, -h / 2, w, h);
       ctx.restore();
       ctx.save();
+      ctx.globalAlpha = 1;
       ctx.translate(x, y - z * 9); ctx.rotate(rot); ctx.scale(1, flip);
       ctx.drawImage(atlas.im, sx, sy, sw, shh, -w / 2, -h / 2, w, h);
       ctx.restore();
