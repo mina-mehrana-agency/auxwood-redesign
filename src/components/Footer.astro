@@ -19,10 +19,14 @@ const iconOf = (u: string) => (u.includes('ble.ir') ? 'bale' : u.includes('t.me'
 const messengers = [CONTACT.bale, CONTACT.whatsapp, CONTACT.telegram];
 const social = f.social.filter((s) => !messengers.includes(s)).flatMap((s) => (iconOf(s) === 'instagram' ? [s, ...messengers] : [s]));
 for (const m of messengers) if (!social.includes(m)) social.push(m);
-// «محاسبه قیمت» under «ارتباط با ما» in the AUX column (Mina 2026-11-26)
+// «محاسبه قیمت» under «ارتباط با ما» in the AUX column (Mina 2026-11-26), and under it «لیست طراحان و مجریان آکس»
+// (the /branch/ page, Mina 2026-11-29)
+const added = [{ label: 'محاسبه قیمت', href: '/price-calc/' }, { label: 'لیست طراحان و مجریان آکس', href: '/branch/' }];
 const columns = f.columns.map((c) => {
   const i = c.links.findIndex((l) => l.href === '/contact-us/');
-  return i < 0 || c.links.some((l) => l.href === '/price-calc/') ? c : { ...c, links: [...c.links.slice(0, i + 1), { label: 'محاسبه قیمت', href: '/price-calc/' }, ...c.links.slice(i + 1)] };
+  if (i < 0) return c;
+  const extra = added.filter((x) => !c.links.some((l) => l.href === x.href));
+  return { ...c, links: [...c.links.slice(0, i + 1), ...extra, ...c.links.slice(i + 1)] };
 });
 ---
 <footer class="footer" data-dark>
