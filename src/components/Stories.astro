@@ -225,9 +225,10 @@ const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.len
 
 <script>
   // The leftmost story's 3D cover comes to life with scroll (Mina 2026-11-29, after a reel she sent): it lifts out
-  // of its circle (left empty), drops down to the cards below and lands on the first card from the left, on its
-  // right side, standing on the card's icon. Scroll up and it flies back. Large screens only (the cards are one
-  // row there); with reduced motion the cover stays in its circle.
+  // of its circle, drops down to the cards below and lands on the first card from the left, on its right side,
+  // standing on the card's icon. As in the reel, its place in the row then closes and the whole row moves one place
+  // to the left. Scroll up and it all goes back. Large screens only (the cards are one row there); with reduced
+  // motion the cover stays in its circle.
   const btn = document.querySelector<HTMLElement>('.story[data-fly]');
   if (btn && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const disc = btn.querySelector<HTMLElement>('.story__disc')!;
@@ -249,6 +250,17 @@ const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.len
     const ease = (t: number) => t * t * (3 - 2 * t);
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
     let p = 0, goal = 0, raf = 0, last = 0;
+    // its place in the row: closing it moves the centred row half a place, the row's own shift adds the other half
+    const li = btn.closest('li') as HTMLElement;
+    const row = li.parentElement as HTMLElement;
+    let home: { cx: number; cy: number; w: number; top: number } | null = null; // the circle where it was, page coords
+    const close = (c: number) => {
+      if (c <= 0) { li.style.cssText = ''; row.style.transform = ''; li.inert = false; return; }
+      const W = btn.offsetWidth, g = parseFloat(getComputedStyle(row).columnGap) || 0;
+      li.style.cssText = `width:${W * (1 - c)}px;margin-inline-start:${-g * c}px;opacity:${1 - c};overflow:hidden`;
+      row.style.transform = `translateX(${(-(W + g) / 2) * c}px)`;
+      li.inert = c > 0.98;
+    };
 
     // the first card from the left and its icon (the landing pad)
     const pad = () => {
@@ -265,14 +277,22 @@ const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.len
       if (!icon || p <= 0.001) {
         fly.style.display = shadow.style.display = 'none';
         btn.classList.remove('is-out');
+        close(0); home = null;
         return;
       }
-      const d = disc.getBoundingClientRect(), c = icon.getBoundingClientRect();
       const sx = scrollX, sy = scrollY;
+      if (!home) {
+        close(0);
+        const d = disc.getBoundingClientRect();
+        home = { cx: d.left + d.width / 2 + sx, cy: d.top + d.height / 2 + sy, w: d.width, top: d.top + sy };
+      }
+      // once the cover is out, its empty place closes
+      close(ease(clamp((p - 0.2) / 0.32)));
+      const c = icon.getBoundingClientRect();
       // start: the cover in its circle; pop: lifted above it, bigger; land: standing on the icon
-      const d0 = d.width * 0.82;
-      const S = { x: d.left + d.width / 2 + sx, y: d.top + d.height / 2 + d0 / 2 + sy, s: d0 / B };
-      const P = { x: S.x + 14, y: d.top + sy - 6, s: 1 };
+      const d0 = home.w * 0.82;
+      const S = { x: home.cx, y: home.cy + d0 / 2, s: d0 / B };
+      const P = { x: S.x + 14, y: home.top - 6, s: 1 };
       const E = { x: c.left + c.width / 2 + sx, y: c.top + sy + 4, s: 0.9 };
       let x, y, s, rz, ry, sq = 1;
       if (p < 0.22) {
@@ -321,7 +341,7 @@ const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.len
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
     addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', kick);
+    addEventListener('resize', () => { home = null; kick(); });
     addEventListener('load', kick);
     kick();
   }
