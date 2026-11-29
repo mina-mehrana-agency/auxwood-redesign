@@ -82,7 +82,8 @@ const excerptHead: Record<string, string> = {
   'کابینت طوسی': 'مدل‌های مختلف کابینت طوسی برای آشپزخانه',
   'کاربرد های ام دی اف': 'ام دی اف چیست و چه کاربردهایی دارد؟',
 };
-const articles = ['درب کمد دیواری', 'دکوراسیون آشپزخانه در‌سبک‌های متنوع', 'کابینت طوسی', 'کاربرد های ام دی اف'].map(pick).filter(Boolean) as typeof posts;
+// «درب کمد دیواری» gave its place to the newest full article (Mina 2026-11-29: that one is not complete)
+const articles = ['مقایسه کابینت کلاسیک و مدرن: کدام سبک برای شما مناسب‌تر است؟', 'دکوراسیون آشپزخانه در‌سبک‌های متنوع', 'کابینت طوسی', 'کاربرد های ام دی اف'].map(pick).filter(Boolean) as typeof posts;
 const news = ['افزایش قیمت محصولات شرکت آکس چوب دی ماه ۱۴۰۱', 'اطلاعیه تعطیلی شرکت آکس چوب آبان ماه ۱۴۰۱'].map(pick).filter(Boolean) as typeof posts;
 const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ---
