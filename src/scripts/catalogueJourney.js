@@ -221,12 +221,13 @@ export function startCatalogue({ film, video, after, unit, fx, empty, photo, tra
       Q = mix(quad, P, hv / T);
       show = 1; wall = 1;
     } else {
-      // the travel (Mina 2026-11-29): its doors open as it leaves the film (fully open over the desk), close again
-      // by the time it is over the stories, then it turns to the front on the way down; lifted a little in the middle
+      // the travel (Mina 2026-11-29): its doors open as it leaves the film (fully open over the desk), stay open past
+      // the stories, close just above the project photo, then it turns to the front as it goes in; lifted a little in
+      // the middle
       const t = clamp(sv / sD);
       tr = t;
       sheenAt = t > 0.3 && t < 0.62 ? (t - 0.3) / 0.32 : -1;
-      const O0 = 0.1, O1 = 0.3, H1 = 0.36, C1 = 0.52, X = 0.03, T1 = 0.92;
+      const O0 = 0.1, O1 = 0.3, H1 = 0.58, C1 = 0.75, X = 0.02, T1 = 0.97; // open over the desk, closed just above the photo (Mina 2026-11-29)
       let tt = 0;
       if (t < O1) draw(play(cum, 0, M.open1, (t - O0) / (O1 - O0)));
       else if (t < H1) draw(M.open1);
