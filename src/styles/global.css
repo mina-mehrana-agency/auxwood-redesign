@@ -273,7 +273,7 @@ p { margin: 0; }
 .prose a { color: var(--wood); text-decoration: underline; text-decoration-color: rgb(84 114 49 / 0.35); text-underline-offset: 5px; transition: text-decoration-color 0.2s ease; }
 .prose a:hover { text-decoration-color: currentColor; }
 .prose a.imglink { display: block; text-decoration: none; }
-.prose a.btn { color: var(--ink); text-decoration: none; } /* a button inside article text keeps the button look (Mina 2026-11-29) */
+.prose a.btn { color: var(--ink); text-decoration: none; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease; } /* a button inside article text keeps the button look and the site's button hover (Mina 2026-11-29) */
 /* phone numbers inside Persian text read left to right and keep a gap from the word before them */
 .prose a[href^="tel:"] { unicode-bidi: isolate; direction: ltr; display: inline-block; margin-inline: 0.3em; }
 .prose strong { color: var(--ink); font-weight: 700; }
