@@ -221,13 +221,22 @@ export function startCatalogue({ film, video, after, unit, fx, empty, photo, tra
       Q = mix(quad, P, hv / T);
       show = 1; wall = 1;
     } else {
-      // the travel: closed, turning to the front on the way, lifted a little in the middle
+      // the travel (Mina 2026-11-29): its doors open as it leaves the film (fully open over the desk), close again
+      // by the time it is over the stories, then it turns to the front on the way down; lifted a little in the middle
       const t = clamp(sv / sD);
       tr = t;
       sheenAt = t > 0.3 && t < 0.62 ? (t - 0.3) / 0.32 : -1;
-      const f = play(cum, M.turn0, M.turn1, (t - 0.12) / 0.8);
-      draw(f);
-      const tt = (cumAt(cum, f) - cum[M.turn0]) / (cum[M.turn1] - cum[M.turn0]);
+      const O0 = 0.1, O1 = 0.3, H1 = 0.36, C1 = 0.52, X = 0.03, T1 = 0.92;
+      let tt = 0;
+      if (t < O1) draw(play(cum, 0, M.open1, (t - O0) / (O1 - O0)));
+      else if (t < H1) draw(M.open1);
+      else if (t < C1) draw(play(cum, M.open1, 0, (t - H1) / (C1 - H1)));
+      else if (t < C1 + X) drawPair(0, M.turn0, (t - C1) / X); // the two clips' closed poses, cross-faded
+      else {
+        const f = play(cum, M.turn0, M.turn1, (t - C1 - X) / (T1 - C1 - X));
+        draw(f);
+        tt = (cumAt(cum, f) - cum[M.turn0]) / (cum[M.turn1] - cum[M.turn0]);
+      }
       ref = first.map((v, k) => lerp(v, last[k], clamp(tt)));
       Q = grow(mix(A, quad, t), 1 + 0.45 * Math.sin(Math.PI * smooth(t)));
       // shows once the film is over and the page moves; melts into the photo when it lands
@@ -263,14 +272,15 @@ export function startCatalogue({ film, video, after, unit, fx, empty, photo, tra
       unit.width = m.w; unit.height = m.h;
       unit.style.width = `${m.w}px`; unit.style.height = `${m.h}px`;
       const load = (i) => { if (imgs[i]) return; const im = new Image(); im.decoding = 'async'; im.src = `/home/unit/u${String(i).padStart(3, '0')}.webp`; im.onload = () => { drawn = ''; request(); }; imgs[i] = im; };
-      load(m.marks.turn0); load(m.n - 1);
-      // the rest while the film plays (or as soon as the page moves): the travel's turn first, then the doors
+      load(0); load(m.marks.turn0); load(m.n - 1);
+      // the rest while the film plays (or as soon as the page moves): the doors first (they open as it leaves the
+      // film), then the turn
       let started = false;
       const rest = () => {
         if (started) return; started = true;
         const order = [];
-        for (let i = m.marks.turn0; i < m.n; i++) order.push(i);
         for (let i = 0; i <= m.marks.open1; i++) order.push(i);
+        for (let i = m.marks.turn0; i < m.n; i++) order.push(i);
         let k = 0;
         const next = () => { for (let c = 0; c < 6 && k < order.length; c++) load(order[k++]); if (k < order.length) setTimeout(next, 80); };
         next();
