@@ -9,14 +9,19 @@ import { fileURLToPath } from 'node:url';
 const clips = [1, 2, 3].map((n) => ({ video: `/stories/reel-${n}.mp4`, poster: `/stories/reel-${n}.webp` }));
 // captions drawn from each clip (choosing a cabinet colour on samples / pull-down upper shelves /
 // cooking in a white kitchen with an island), three wordings each since the clips repeat for now
+// (two of the repeats gave their places to AUX's own door clips, Mina 2026-11-29)
 const labels = [
   'رنگ کابینتت رو پیدا کن', 'قفسه‌ی بالابر هوشمند', 'آشپزی با حال خوب',
   'تست رنگ روی طرح', 'کابینتی که پایین میاد', 'آشپزخونه‌ی سفید و جزیره',
-  'چوبی یا روشن؟', 'دسترسی آسون به بالا', 'ریتم یه آشپزخونه‌ی شاد',
+  'چوبی یا روشن؟',
 ];
-// AUX's own clips first (from @auxchoob), then the placeholders
+// AUX's own clips first (from @auxchoob), then the placeholders. Titles from each reel's caption: the pantry;
+// a classic door's gold lines drawn by hand («اجرای این درب حاصل دقت، ظرافت و هنر…»); the leather door's making
+// («مسیر تولید درب چرمی آکس چوب»).
 const own = [
   { label: 'پنتری؛ همه‌چیز در دسترس', video: '/stories/aux-pantry.mp4', poster: '/stories/aux-pantry.webp' },
+  { label: 'هنر دست روی درب', video: '/stories/aux-door-art.mp4', poster: '/stories/aux-door-art.webp' },
+  { label: 'ساخت درب چرمی', video: '/stories/aux-leather-door.mp4', poster: '/stories/aux-leather-door.webp' },
 ];
 // only the clips that are on this machine (the git-ignored files are not in a copy built elsewhere, e.g. the
 // GitHub Pages preview); with none, the row is left out

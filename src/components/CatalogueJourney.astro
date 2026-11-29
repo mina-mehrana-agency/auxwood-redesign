@@ -44,6 +44,26 @@
       video.defaultPlaybackRate = 2; video.playbackRate = 2;
       video.play().catch(() => {});
     }
+    // the hero's backdrop: the film itself, small (blurred big by CSS), repainted while it plays
+    const amb = hero.querySelector('.hero__amb') as HTMLCanvasElement | null;
+    if (amb) {
+      const ac = amb.getContext('2d');
+      const paint = (src: CanvasImageSource, sw: number, sh: number) => {
+        if (!ac || !sw || !sh) return;
+        const W = amb.width, H = amb.height, s = Math.max(W / sw, H / sh);
+        ac.drawImage(src, (W - sw * s) / 2, (H - sh * s) * 0.32, sw * s, sh * s);
+      };
+      const first = new Image();
+      first.onload = () => { if (video.paused) paint(first, first.naturalWidth, first.naturalHeight); };
+      first.src = still ? '/home/catalogue-last.webp' : '/home/catalogue-first.webp';
+      let on = false;
+      const loop = () => { if (video.readyState >= 2) paint(video, video.videoWidth, video.videoHeight); if (on) requestAnimationFrame(loop); };
+      video.addEventListener('play', () => { if (!on) { on = true; loop(); } });
+      const stop = () => { on = false; if (video.readyState >= 2) paint(video, video.videoWidth, video.videoHeight); };
+      video.addEventListener('pause', stop);
+      video.addEventListener('ended', stop);
+      if (!video.paused) { on = true; loop(); }
+    }
     Promise.all([import('../scripts/catalogueJourney.js'), import('../scripts/swarm.js')]).then(([{ startCatalogue }, { startSwarm }]) => {
       if (wide && !still) document.documentElement.classList.add('has-unit');
       const cj = startCatalogue({ film, video, after, unit: root.querySelector('.cj__unit'), fx: root.querySelector('.cj__fx'), empty, photo, travel: wide && !still });
