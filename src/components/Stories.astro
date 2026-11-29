@@ -292,7 +292,8 @@ const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.len
       // start: the cover in its circle; pop: lifted above it, bigger; land: standing on the icon
       const d0 = home.w * 0.82;
       const S = { x: home.cx, y: home.cy + d0 / 2, s: d0 / B };
-      const P = { x: S.x + 14, y: home.top - 6, s: 1 };
+      // (Mina 2026-11-29: it jumped far too high) it only rises a little out of its circle before it drops
+      const P = { x: S.x + 10, y: home.cy + 6, s: 0.8 };
       const E = { x: c.left + c.width / 2 + sx, y: c.top + sy + 4, s: 0.9 };
       let x, y, s, rz, ry, sq = 1;
       if (p < 0.22) {
@@ -302,7 +303,7 @@ const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.len
       } else {
         const t = ease(clamp((p - 0.22) / 0.68));
         // an arc: out to the side a little, then down onto the card
-        const cx = lerp(P.x, E.x, 0.75), cy = P.y - 40;
+        const cx = lerp(P.x, E.x, 0.75), cy = P.y - 8;
         x = (1 - t) * (1 - t) * P.x + 2 * (1 - t) * t * cx + t * t * E.x;
         y = (1 - t) * (1 - t) * P.y + 2 * (1 - t) * t * cy + t * t * E.y;
         s = lerp(P.s, E.s, t);
