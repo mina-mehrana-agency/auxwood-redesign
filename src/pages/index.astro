@@ -363,11 +363,12 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
           <article class="card card--edge rv" style={`--d:${i * 0.06}s`}>
             <a class="card__media" href={p.path} tabindex="-1"><img src={p.card} alt={p.imageAlt || p.title} loading="lazy" /></a>
             <div class="card__body">
-              <span class="card__meta">{jdate(p.date)}{(p as any).authorBox && <> · <a href={(p as any).authorBox.href}>{(p as any).authorBox.name}</a></>}</span>
-              <h4 class="card__title"><a href={p.path}>{p.title}</a></h4>
+              <span class="card__meta">{jdate(p.date)}</span><!-- the date only, no author (Mina 2026-11-29) -->
+              <h4 class="card__title"><a class="card__link" href={p.path}>{p.title}</a></h4>
               {excerptHead[p.title] && <h2 class="card__sub">{excerptHead[p.title]}</h2>}
               <p class="card__text">{p.excerpt}</p>
-              <a class="link-arrow" style="margin-top:auto;font-size:14px" href={p.path}>ادامه مطلب...</a>
+              <!-- «مشاهده» with a small left arrow; the whole card is the article's link (Mina 2026-11-29) -->
+              <span class="card__go" aria-hidden="true">مشاهده<svg viewBox="0 0 16 16"><path d="M13 8H3.5M7 4.5 3.5 8 7 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
             </div>
           </article>
         ))}
@@ -713,6 +714,12 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .newsrow { display: grid; grid-template-columns: 140px 1fr; gap: 18px; align-items: center; padding: 12px; border-radius: 24px; background: var(--surface); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); transition: opacity 0.9s var(--ease) var(--d, 0s), transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
   .card--edge { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); }
   .card--edge:hover { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
+  /* the whole article card opens the article: the title's link covers the card */
+  .card--edge .card__link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  .card--edge .card__text { -webkit-line-clamp: 2; } /* desktop: at most two lines (Mina 2026-11-29); phones: one */
+  .card__go { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; font-size: 14px; font-weight: 500; color: var(--wood); }
+  .card__go svg { width: 14px; height: 14px; transition: transform 0.5s var(--ease); }
+  .card--edge:hover .card__go svg { transform: translateX(-4px); }
   /* exactly the news cards' hover (Mina 2026-11-29): the card lifts, its photo stays still */
   .card--edge:hover :global(.card__media img) { transform: none; }
   .newsrow:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
