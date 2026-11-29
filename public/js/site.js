@@ -33,6 +33,8 @@ if (lb) {
   document.addEventListener('click', (e) => {
     const t = e.target.closest('.prose .gallery img, .prose figure.solo img, [data-lb] img');
     if (!t) return;
+    // a product page's small pictures only change the big one (Mina 2026-11-29: they must not open)
+    if (t.closest('.pd__thumb')) return;
     e.preventDefault();
     const group = t.closest('[data-lb], .gallery') || t.closest('.prose');
     list = [...group.querySelectorAll('img')];

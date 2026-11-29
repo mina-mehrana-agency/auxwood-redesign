@@ -49,7 +49,7 @@ const productOf = (href: string) => products.find((x) => x.path === href) as any
             <div class="pd__thumbs">
               {p.images.map((im, i) => (
                 <button type="button" class:list={['pd__thumb', { 'is-on': i === 0 }]} data-src={im.src} aria-label={`تصویر ${i + 1}`}>
-                  <img src={im.thumb} alt={im.alt} loading="lazy" />
+                  <img src={im.thumb} alt={im.alt} loading="lazy" data-full={im.src} />
                 </button>
               ))}
             </div>
