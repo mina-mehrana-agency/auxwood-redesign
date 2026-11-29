@@ -735,8 +735,9 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .newsrow img { width: 140px; height: 140px; border-radius: 16px; object-fit: cover; background: var(--sand); }
   .newsrow h4 { font-size: 15.5px; line-height: 1.8; margin: 4px 0; }
   .card__sub { font-size: 13px; font-weight: 500; color: var(--wood); }
-  /* phones: the article title in one line, the excerpt in two at most, the rest as «...» (Mina 2026-11-29) */
-  @media (max-width: 700px) { .card--edge .card__title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+  /* the article cards everywhere: the title in one line, the green H2 line in one line, the excerpt in two at most,
+     the rest as «...» (Mina 2026-11-29) */
+  .card--edge .card__title, .card--edge .card__sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .card__title a:hover { color: var(--wood); }
   .person__card h4 a:hover { color: var(--wood); }
   .divider { width: 80px; height: auto; opacity: 0.6; }
