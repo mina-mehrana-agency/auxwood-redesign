@@ -381,6 +381,12 @@ p { margin: 0; }
 .rv { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: var(--d, 0s); }
 .rv.is-in { opacity: 1; transform: none; }
 html:not(.js) .rv { opacity: 1; transform: none; }
+/* while a button or card still carries the reveal classes (site.js takes them off a second after it shows, but an
+   old cached site.js does not), its hover still lifts, on its own timing (Mina 2026-11-29) */
+.btn.rv.is-in { transition: opacity 0.9s var(--ease) var(--d, 0s), transform 0.5s var(--ease), box-shadow 0.5s var(--ease), background 0.4s ease; }
+.btn.rv.is-in:hover { transform: translateY(-2px); }
+.card.rv.is-in { transition: opacity 0.9s var(--ease) var(--d, 0s), transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.card.rv.is-in:hover { transform: translateY(-4px); }
 
 /* lightbox */
 .lb { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background: rgb(10 10 12 / 0.86); opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s linear 0.3s; }

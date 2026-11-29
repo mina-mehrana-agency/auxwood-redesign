@@ -4,10 +4,19 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ConsultDialog from '../components/ConsultDialog.astro';
 import { liveHead, liveBodyLd } from '../lib/seo';
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 const { title = 'آکس چوب', description = '', current = Astro.url.pathname } = Astro.props as { title?: string; description?: string; current?: string };
 // The live page's own SEO tags, verbatim; the fallback only runs for a URL the crawl never saw.
 const seoHead = liveHead(Astro.url.pathname);
 const seoBody = liveBodyLd(Astro.url.pathname);
+// the two plain scripts carry their content's hash, so a browser never keeps an old copy after a change
+// (the project folder: up from this module until package.json + public/, in dev and in the built copy alike)
+let root = path.dirname(fileURLToPath(import.meta.url));
+while (!(existsSync(path.join(root, 'package.json')) && existsSync(path.join(root, 'public'))) && path.dirname(root) !== root) root = path.dirname(root);
+const ver = (f: string) => { try { return createHash('md5').update(readFileSync(path.join(root, 'public', 'js', f))).digest('hex').slice(0, 8); } catch { return '1'; } };
 ---
 <!doctype html>
 <html lang="fa" dir="rtl">
@@ -41,8 +50,8 @@ const seoBody = liveBodyLd(Astro.url.pathname);
     <img alt="" />
     <button class="icon-btn glass glass--dark lb__btn lb__next" type="button" aria-label="بعدی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <script src="/js/glass.js" type="module"></script>
-  <script src="/js/site.js" type="module"></script>
+  <script src={`/js/glass.js?v=${ver('glass.js')}`} type="module"></script>
+  <script src={`/js/site.js?v=${ver('site.js')}`} type="module"></script>
   <slot name="scripts" />
   {seoBody && <Fragment set:html={seoBody} />}
 </body>

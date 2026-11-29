@@ -662,6 +662,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .newsrow { display: grid; grid-template-columns: 140px 1fr; gap: 18px; align-items: center; padding: 12px; border-radius: 24px; background: var(--surface); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); transition: opacity 0.9s var(--ease) var(--d, 0s), transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
   .card--edge { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); }
   .card--edge:hover { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
+  /* exactly the news cards' hover (Mina 2026-11-29): the card lifts, its photo stays still */
+  .card--edge:hover :global(.card__media img) { transform: none; }
   .newsrow:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
   .newsrow img { width: 140px; height: 140px; border-radius: 16px; object-fit: cover; background: var(--sand); }
   .newsrow h4 { font-size: 15.5px; line-height: 1.8; margin: 4px 0; }
