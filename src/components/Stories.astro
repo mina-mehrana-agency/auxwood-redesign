@@ -31,10 +31,22 @@ const here = (p: string) => fs.existsSync(path.join(root, 'public', p));
 const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.length] }))]
   .filter((s) => here(s.video) && here(s.poster))
   .map((s) => ({ ...s, cover: here(`/stories/covers/${s.cover}.webp`) ? `/stories/covers/${s.cover}.webp` : s.poster }));
+// As the leftmost cover flies off and the row moves one place left, a story slides in on the right to fill it
+// (Mina 2026-11-29). For now it repeats one of the row (Mina will send its own clip); it plays that story.
+const inIdx = Math.max(0, stories.findIndex((s) => s.cover.includes('white-kitchen')));
+const incoming = stories.length > 2 ? stories[inIdx] : null;
 ---
 <section class="stories" aria-label="ویدیوهای کوتاه آکس چوب" style={stories.length ? undefined : 'display:none'}>
   <div class="wrap">
     <ul class="stories__row">
+      {incoming && (
+        <li class="stories__in" inert>
+          <button type="button" class="story" data-story={inIdx} data-incoming aria-haspopup="dialog" aria-label={`پخش ${incoming.label}`}>
+            <span class="story__ring"><span class="story__disc"><img class="story__obj" src={incoming.cover} alt="" width="96" height="96" loading="lazy" decoding="async" /></span></span>
+            <span class="story__label">{incoming.label}</span>
+          </button>
+        </li>
+      )}
       {stories.map((s, i) => (
         <li>
           <button type="button" class="story" data-story={i} data-fly={i === stories.length - 1 ? '' : undefined} aria-haspopup="dialog" aria-label={`پخش ${s.label}`}>
@@ -67,9 +79,11 @@ const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.len
 
 <style>
   .stories { padding: 8px 0 8px; }
-  .stories__row { list-style: none; margin: 0; padding: 6px 4px 10px; display: flex; gap: clamp(14px, 2.2vw, 28px); justify-content: center; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .stories__row { --gap: clamp(14px, 2.2vw, 28px); list-style: none; margin: 0; padding: 6px 4px 10px; display: flex; gap: var(--gap); justify-content: center; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
   .stories__row::-webkit-scrollbar { display: none; }
   .stories__row li { flex: none; scroll-snap-align: start; }
+  /* the story that slides in on the right while the leftmost one flies off (opened by the script, large screens) */
+  .stories__row .stories__in { width: 0; margin-inline-end: calc(-1 * var(--gap)); opacity: 0; overflow: hidden; }
   .story { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
   .story__ring { position: relative; display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: conic-gradient(from 210deg, #c3dfa4, #547231, #9cc270, #c3dfa4); transition: transform 0.35s var(--ease); }
   .story__ring::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--bg); }
@@ -135,17 +149,18 @@ const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.len
     const bars = [...dlg.querySelectorAll<HTMLElement>('.sv__bars i')];
     const whoImg = dlg.querySelector('.sv__who img') as HTMLImageElement;
     const whoName = dlg.querySelector('.sv__who b') as HTMLElement;
-    const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-story]')];
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-story]:not([data-incoming])')];
+    const allOf = (i: number) => document.querySelectorAll(`[data-story="${i}"]`);
     const SEEN = 'aux-stories-seen';
     const keyOf = (i: number) => list[i] ? `${list[i].video}|${list[i].label}` : '';
     let seen: string[] = [];
     try { seen = JSON.parse(localStorage.getItem(SEEN) || '[]').filter((x: unknown) => typeof x === 'string'); } catch { seen = []; }
     const markSeen = (i: number) => {
       if (!seen.includes(keyOf(i))) seen.push(keyOf(i));
-      buttons[i]?.classList.add('is-seen');
+      allOf(i).forEach((b) => b.classList.add('is-seen'));
       try { localStorage.setItem(SEEN, JSON.stringify(seen)); } catch { /* private mode */ }
     };
-    list.forEach((_, i) => { if (seen.includes(keyOf(i))) buttons[i]?.classList.add('is-seen'); });
+    list.forEach((_, i) => { if (seen.includes(keyOf(i))) allOf(i).forEach((b) => b.classList.add('is-seen')); });
 
     let cur = 0, raf = 0, muted = false, held = false;
     const paint = () => {
@@ -185,7 +200,7 @@ const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.len
       buttons[cur]?.focus();
     };
 
-    buttons.forEach((b) => b.addEventListener('click', () => open(Number(b.dataset.story))));
+    document.querySelectorAll<HTMLButtonElement>('[data-story]').forEach((b) => b.addEventListener('click', () => open(Number(b.dataset.story))));
     video.addEventListener('ended', () => show(cur + 1));
     dlg.addEventListener('close', () => { cancelAnimationFrame(raf); document.documentElement.style.overflow = ''; video.pause(); });
     dlg.addEventListener('click', (e) => {
@@ -224,11 +239,11 @@ const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.len
 </script>
 
 <script>
-  // The leftmost story's 3D cover comes to life with scroll (Mina 2026-11-29, after a reel she sent): it lifts out
-  // of its circle, drops down to the cards below and lands on the first card from the left, on its right side,
-  // standing on the card's icon. As in the reel, its place in the row then closes and the whole row moves one place
-  // to the left. Scroll up and it all goes back. Large screens only (the cards are one row there); with reduced
-  // motion the cover stays in its circle.
+  // The leftmost story's 3D cover comes to life with scroll (Mina 2026-11-29, after a reel she sent): it lifts a
+  // little out of its circle, drops down to the cards below and settles into the icon chip of the PVC door card,
+  // which waits empty until it arrives. As in the reel, its place in the row closes, the whole row moves one place
+  // to the left and a story slides in on the right. Scroll up and it all goes back. Large screens only (the cards
+  // are one row there); elsewhere, and with reduced motion, the cover stays in its circle and the chip is full.
   const btn = document.querySelector<HTMLElement>('.story[data-fly]');
   if (btn && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const disc = btn.querySelector<HTMLElement>('.story__disc')!;
@@ -241,9 +256,7 @@ const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.len
     img.alt = ''; img.decoding = 'async'; img.src = src.getAttribute('src') || '';
     img.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 14px rgb(40 28 16 / 0.28))';
     fly.append(img);
-    const shadow = document.createElement('i');
-    shadow.style.cssText = 'position:absolute;left:0;top:0;z-index:19;width:90px;height:14px;margin:-7px 0 0 -45px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side, rgb(20 14 8 / 0.42), transparent);opacity:0;display:none';
-    document.body.append(shadow, fly);
+    document.body.append(fly);
 
     const wide = matchMedia('(min-width: 1000px)');
     const clamp = (x: number) => Math.min(1, Math.max(0, x));
@@ -253,31 +266,37 @@ const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.len
     // its place in the row: closing it moves the centred row half a place, the row's own shift adds the other half
     const li = btn.closest('li') as HTMLElement;
     const row = li.parentElement as HTMLElement;
+    const inc = row.querySelector<HTMLElement>('.stories__in');
     let home: { cx: number; cy: number; w: number; top: number } | null = null; // the circle where it was, page coords
     const close = (c: number) => {
-      if (c <= 0) { li.style.cssText = ''; row.style.transform = ''; li.inert = false; return; }
+      if (c <= 0) { li.style.cssText = ''; li.inert = false; if (inc) { inc.style.cssText = ''; inc.inert = true; } return; }
       const W = btn.offsetWidth, g = parseFloat(getComputedStyle(row).columnGap) || 0;
       li.style.cssText = `width:${W * (1 - c)}px;margin-inline-start:${-g * c}px;opacity:${1 - c};overflow:hidden`;
-      row.style.transform = `translateX(${(-(W + g) / 2) * c}px)`;
       li.inert = c > 0.98;
+      if (inc) {
+        inc.style.cssText = `width:${W * c}px;margin-inline-end:${-g * (1 - c)}px;opacity:${c}`;
+        inc.inert = c < 0.98;
+      } else row.style.transform = `translateX(${(-(W + g) / 2) * c}px)`;
     };
 
-    // the first card from the left and its icon (the landing pad)
+    // the landing pad: the PVC door card's icon chip (only while the cards are one row)
+    const dock = document.querySelector<HTMLElement>('.feat__icon[data-dock]');
+    const dockImg = dock?.querySelector<HTMLElement>('.feat__ico3d') ?? null;
     const pad = () => {
       const cards = [...document.querySelectorAll<HTMLElement>('.feat__card')];
-      if (cards.length < 2) return null;
+      if (!dockImg || cards.length < 2) return null;
       const r = cards.map((c) => c.getBoundingClientRect());
       if (Math.abs(r[0].top - r[1].top) > 4) return null; // not one row
-      const k = r.reduce((m, x, i) => (x.left < r[m].left ? i : m), 0);
-      return cards[k].querySelector<HTMLElement>('.feat__icon');
+      return dockImg;
     };
 
     const draw = () => {
       const icon = wide.matches ? pad() : null;
       if (!icon || p <= 0.001) {
-        fly.style.display = shadow.style.display = 'none';
+        fly.style.display = 'none';
         btn.classList.remove('is-out');
         close(0); home = null;
+        dock?.classList.toggle('is-empty', !!icon); // empty while the doors are still in their story
         return;
       }
       const sx = scrollX, sy = scrollY;
@@ -294,7 +313,8 @@ const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.len
       const S = { x: home.cx, y: home.cy + d0 / 2, s: d0 / B };
       // (Mina 2026-11-29: it jumped far too high) it only rises a little out of its circle before it drops
       const P = { x: S.x + 10, y: home.cy + 6, s: 0.8 };
-      const E = { x: c.left + c.width / 2 + sx, y: c.top + sy + 4, s: 0.9 };
+      // the doors end exactly where the chip's own picture sits (same file, same size), then hand over to it
+      const E = { x: c.left + c.width / 2 + sx, y: c.bottom + sy, s: c.width / B };
       let x, y, s, rz, ry, sq = 1;
       if (p < 0.22) {
         const t = ease(p / 0.22);
@@ -310,17 +330,14 @@ const stories = [...own, ...labels.map((l, i) => ({ ...l, ...clips[i % clips.len
         rz = lerp(-9, 0, t) + Math.sin(t * Math.PI) * 7;
         ry = lerp(-28, 0, t);
         // the landing: a small squash, then upright
-        const l = clamp((p - 0.9) / 0.1);
+        const l = clamp((p - 0.9) / 0.08); // done before the hand-over to the chip's picture
         sq = 1 - Math.sin(l * Math.PI) * 0.07;
       }
-      fly.style.display = 'block';
+      const landed = p >= 0.985;
+      dock?.classList.toggle('is-empty', !landed);
+      fly.style.display = landed ? 'none' : 'block';
       btn.classList.add('is-out');
       fly.style.transform = `translate3d(${x - B / 2}px, ${y - B}px, 0) perspective(700px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s * (2 - sq)}, ${s * sq})`;
-      // its shadow waits on the card and darkens as it comes down
-      const near = clamp((p - 0.5) / 0.5);
-      shadow.style.display = 'block';
-      shadow.style.opacity = String(near * near * 0.9);
-      shadow.style.transform = `translate3d(${E.x}px, ${E.y - 2}px, 0) scale(${0.45 + 0.55 * near}, 1)`;
     };
 
     const target = () => {
