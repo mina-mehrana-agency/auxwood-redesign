@@ -122,7 +122,7 @@ const topics = ['کابینت آشپزخانه', 'کمد دیواری', 'محص�
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
-            kind: 'consult', name: n, phone: p, note: note.value.trim(), page: location.href,
+            kind: form.dataset.kind === 'quote' ? 'quote' : 'consult', name: n, phone: p, note: note.value.trim(), page: location.href,
             items: topic ? [{ k: 'موضوع مشاوره', v: topic }] : [],
             website: (form.elements.namedItem('website') as HTMLInputElement).value,
           }),

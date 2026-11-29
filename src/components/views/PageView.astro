@@ -7,6 +7,14 @@ const { page, crumbs = [] } = Astro.props as { page: Page; crumbs?: { label: str
 
 // Lift the opening picture and paragraph into the hero (same words, shown once, same alt).
 let body = enhance(page.html || '');
+// the designers list (/branch/): its closing line in Mina's words, with two buttons under it that send a request
+// to the Bale bot, in the price page's style (Mina 2026-11-29)
+if (page.path === '/branch/') {
+  body = body.replace(/<p>برای مشاوره و قیمت گیری رایگان[\s\S]*?<\/p>/, `<div class="ask">
+<p class="ask__text">جهت دریافت مشاوره رایگان و استعلام قیمت همین حالا با متخصصان ما تماس بگیرید یا <b>فرم درخواست قیمت دقیق</b> را پر کنید.</p>
+<div class="ask__actions"><button class="btn btn--ghost" type="button" data-consult="call" data-consult-title="تماس با ما" aria-haspopup="dialog">تماس با ما</button><button class="btn btn--wood" type="button" data-consult="quote" data-consult-title="درخواست قیمت دقیق" aria-haspopup="dialog">درخواست قیمت دقیق</button></div>
+</div>`);
+}
 let heroImage = '';
 let heroAlt: string | undefined;
 let lead = '';

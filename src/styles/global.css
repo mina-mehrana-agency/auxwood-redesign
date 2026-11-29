@@ -299,6 +299,11 @@ p { margin: 0; }
 .prose .tilegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-block: 28px; }
 .prose .tilegrid__item { display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 16px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
 .prose .tilegrid__item:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+/* a request box at the end of a page (the designers list, Mina 2026-11-29): the price page's note and buttons */
+.prose .ask { display: grid; gap: 14px; justify-items: center; margin: 32px 0 8px; text-align: center; }
+.prose .ask__text { margin: 0; padding: 12px 18px; border-radius: 16px; background: rgb(84 114 49 / 0.1); color: var(--ink-2); font-size: 14.5px; line-height: 1.9; }
+.prose .ask__text b { font-weight: 700; color: var(--ink); }
+.prose .ask__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .prose .tilegrid__item figure.solo { margin: 0; }
 .prose .tilegrid__item figure.solo img { width: 100%; max-height: none; aspect-ratio: 1; object-fit: cover; border-radius: 16px; box-shadow: none; }
 .prose .tilegrid__item > :not(figure) { margin: 0; padding: 0 4px; font-size: 15px; font-weight: 700; color: var(--ink); text-align: center; }

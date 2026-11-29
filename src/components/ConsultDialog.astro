@@ -1,6 +1,8 @@
 ---
 // «درخواست مشاوره»: one dialog on every page; any [data-consult] button opens it.
 // The form itself (fields, checks, sending to the Bale bot) is ConsultForm, also used in place on the contact page.
+// A button may name its request: data-consult="quote" goes to Bale as a price request («فرم درخواست قیمت»),
+// anything else as a consultation; data-consult-title is the dialog's title (default «درخواست مشاوره»).
 import ConsultForm from './ConsultForm.astro';
 ---
 <dialog class="cdlg" id="consultDlg" aria-labelledby="consultTitle">
@@ -16,14 +18,17 @@ import ConsultForm from './ConsultForm.astro';
   const dlg = document.getElementById('consultDlg') as HTMLDialogElement | null;
   const form = document.getElementById('consult') as HTMLFormElement | null;
   if (dlg && form) {
-    const open = () => {
+    const title = form.querySelector('.cdlg__title') as HTMLElement;
+    const open = (b: HTMLElement) => {
+      form.dataset.kind = b.dataset.consult === 'quote' ? 'quote' : 'consult';
+      title.textContent = b.dataset.consultTitle || 'درخواست مشاوره';
       form.dispatchEvent(new CustomEvent('consult:reset'));
       dlg.showModal();
       setTimeout(() => (form.elements.namedItem('name') as HTMLInputElement).focus(), 60);
     };
     document.addEventListener('click', (e) => {
-      const b = (e.target as HTMLElement).closest('[data-consult]');
-      if (b) { e.preventDefault(); open(); }
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-consult]');
+      if (b) { e.preventDefault(); open(b); }
     });
     form.querySelector('[data-consult-cancel]')?.addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
