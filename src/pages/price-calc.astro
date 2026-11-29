@@ -116,6 +116,7 @@ const numbers = [
   </section>
 
   <dialog class="pc-dlg" id="saveDlg" aria-labelledby="saveTitle">
+    <button type="button" class="dlg-x" data-dlg-close aria-label="بستن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
     <form class="pc-dlg__box" id="saveForm" novalidate>
       <img class="pc-dlg__thumb" id="saveThumb" alt="" />
       <p class="pc-dlg__title" id="saveTitle">ذخیره تصویر طرح</p>
@@ -131,6 +132,7 @@ const numbers = [
   </dialog>
 
   <dialog class="pc-dlg" id="quoteDlg" aria-labelledby="quoteTitle">
+    <button type="button" class="dlg-x" data-dlg-close aria-label="بستن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
     <form class="pc-dlg__box" id="quoteForm" novalidate>
       <p class="pc-dlg__title" id="quoteTitle">فرم درخواست قیمت</p>
       <p class="pc-dlg__text">برای دریافت مبلغ نهایی، نام و شماره موبایل خود را وارد کنید. انتخاب‌های شما و مبلغ حدودی همراه درخواست فرستاده می‌شود.</p>
@@ -152,7 +154,7 @@ const numbers = [
 
 <style>
   .pc-hero { padding: 130px 0 0; }
-  .pc-hero h1 { font-size: clamp(32px, 4vw, 54px); font-weight: 900; }
+  .pc-hero h1 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.35; } /* the same size as the other pages' titles (Mina 2026-11-29) */
   .pc-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 32px; align-items: start; }
   .pc-form { display: grid; gap: 14px; }
   .pc-step { margin: 0; padding: 22px 24px 24px; border: 0; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); transition: opacity 0.3s ease; }

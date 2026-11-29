@@ -16,6 +16,9 @@ if (page.path === '/branch/') {
 </div>`);
   // the table: no «لینک» column; each person's name is the link and the whole row opens it (Mina 2026-11-29)
   body = body.replace('<th>لینک</th>', '');
+  // even columns, «کد همکار» with its space (Mina 2026-11-29)
+  body = body.replace('<th>کدهمکار</th>', '<th>کد همکار</th>');
+  body = body.replace(/<table>(?=<tr><th><\/th><th>تصویر<\/th>)/, '<table class="tbl-even">');
   body = body.replace(/<tr>((?:(?!<\/tr>)[\s\S])*?)<td><a href="(\/branch\/[^"?]+\/)">نمایش اطلاعات بیشتر<\/a><\/td><\/tr>/g, (_m, cells: string, href: string) =>
     `<tr class="tr-link">${cells.replace(/(<td><img[^>]*><\/td><td>)([^<]+)(<\/td>)/, `$1<a class="tr-link__a" href="${href}">$2</a>$3`)}</tr>`);
 }

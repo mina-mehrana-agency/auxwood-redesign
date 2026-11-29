@@ -32,6 +32,12 @@ if (fine && !reduce) {
   });
 }
 
+// Every form dialog's close button (✕ in the corner)
+document.addEventListener('click', (e) => {
+  const x = e.target.closest('[data-dlg-close]');
+  if (x) x.closest('dialog')?.close();
+});
+
 // Lightbox for galleries
 const lb = document.getElementById('lb');
 if (lb) {
