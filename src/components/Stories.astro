@@ -56,6 +56,8 @@ const incoming = stories.length > 2 ? stories[inIdx] : null;
         </li>
       ))}
     </ul>
+    <!-- phones: a slim scroll indicator, so it is clear there are more stories (Mina 2026-11-29) -->
+    <div class="stories__bar" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
@@ -83,6 +85,7 @@ const incoming = stories.length > 2 ? stories[inIdx] : null;
   .stories__row::-webkit-scrollbar { display: none; }
   .stories__row li { flex: none; scroll-snap-align: start; }
   /* the story that slides in on the right while the leftmost one flies off (opened by the script, large screens) */
+  .stories__bar { display: none; }
   .stories__row .stories__in { width: 0; margin-inline-end: calc(-1 * var(--gap)); opacity: 0; overflow: hidden; }
   .story { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
   .story__ring { position: relative; display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: conic-gradient(from 210deg, #c3dfa4, #547231, #9cc270, #c3dfa4); transition: transform 0.35s var(--ease); }
@@ -98,7 +101,13 @@ const incoming = stories.length > 2 ? stories[inIdx] : null;
   .story.is-seen .story__ring { background: #cfd2cb; }
   .story__label { font-size: 12.5px; font-weight: 500; line-height: 1.5; text-align: center; white-space: nowrap; }
   @media (max-width: 700px) {
-    .stories__row { justify-content: flex-start; padding-inline: 2px; }
+    .stories__row { justify-content: flex-start; padding-inline: 2px;
+      /* a soft fade on whichever side has more to scroll to (set by the script) */
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%); }
+    .stories__bar { display: block; position: relative; width: 76px; height: 4px; margin: 4px auto 0; border-radius: 4px; background: rgb(84 114 49 / 0.16); overflow: hidden; }
+    .stories__bar i { position: absolute; top: 0; right: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9cc270, var(--wood)); transition: width 0.2s ease; }
+    .stories__bar.is-none { visibility: hidden; }
     .story { width: 78px; }
     .story__ring { width: 68px; height: 68px; }
     .story__disc { width: 59px; height: 59px; }
@@ -360,6 +369,34 @@ const incoming = stories.length > 2 ? stories[inIdx] : null;
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
     addEventListener('scroll', kick, { passive: true });
     addEventListener('resize', () => { home = null; kick(); });
+    addEventListener('load', kick);
+    kick();
+  }
+</script>
+
+<script>
+  // the phone scroll indicator: the green part is the share of the row in view and moves with it (right to left,
+  // as the row reads); the row fades out on the side that has more
+  const row = document.querySelector<HTMLElement>('.stories__row');
+  const bar = document.querySelector<HTMLElement>('.stories__bar');
+  if (row && bar) {
+    const thumb = bar.querySelector('i') as HTMLElement;
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const max = row.scrollWidth - row.clientWidth;
+      bar.classList.toggle('is-none', max < 4);
+      if (max < 4) { row.style.removeProperty('--fl'); row.style.removeProperty('--fr'); return; }
+      const t = Math.min(1, Math.abs(row.scrollLeft) / max); // 0 at the first story (right), 1 at the last
+      const W = bar.clientWidth, w = Math.max(18, W * (row.clientWidth / row.scrollWidth));
+      thumb.style.width = `${w}px`;
+      thumb.style.transform = `translateX(${-(W - w) * t}px)`;
+      row.style.setProperty('--fl', t < 0.99 ? '28px' : '0px');
+      row.style.setProperty('--fr', t > 0.01 ? '28px' : '0px');
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    row.addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', kick);
     addEventListener('load', kick);
     kick();
   }
