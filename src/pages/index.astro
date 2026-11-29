@@ -590,8 +590,10 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
     .process__grid { grid-template-columns: 1fr; gap: 18px; }
     .process__copy .title { font-size: 21px; }
     .steps { margin-top: 12px; display: block; position: relative; min-height: 120px; }
-    .step { position: absolute; inset: 0 0 auto; opacity: 0; pointer-events: none; }
-    .step.is-on { opacity: 1; pointer-events: auto; }
+    /* one step at a time in the same place: the finished ones go too (the desktop rule kept them at 70% under the
+       current one, Mina 2026-11-29), and the current card is solid so nothing shows through while they swap */
+    .step, .step.is-done { position: absolute; inset: 0 0 auto; opacity: 0; pointer-events: none; }
+    .step.is-on { opacity: 1; pointer-events: auto; background: #fbfaf7; }
     .process__frame { padding: 6px; border-radius: 24px; }
   }
 
@@ -675,6 +677,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .newsrow img { width: 140px; height: 140px; border-radius: 16px; object-fit: cover; background: var(--sand); }
   .newsrow h4 { font-size: 15.5px; line-height: 1.8; margin: 4px 0; }
   .card__sub { font-size: 13px; font-weight: 500; color: var(--wood); }
+  /* phones: the article cards' excerpt in one line, the rest as «...» (Mina 2026-11-29) */
+  @media (max-width: 700px) { .card--edge .card__text { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; } }
   .card__title a:hover { color: var(--wood); }
   .person__card h4 a:hover { color: var(--wood); }
   .divider { width: 80px; height: auto; opacity: 0.6; }
