@@ -304,7 +304,7 @@ qPhone.addEventListener('input', () => {
   if (!qErr.hidden) qBad(null, '');
 });
 // the link in the note and the «درخواست قیمت دقیق» button under it open the same form
-document.querySelectorAll('#pcQuote, [data-quote]').forEach((b) => b.addEventListener('click', () => {
+document.querySelectorAll('[data-quote]').forEach((b) => b.addEventListener('click', () => {
   if (qForm.classList.contains('is-sent')) { qForm.classList.remove('is-sent'); qDone.remove(); qNote.value = ''; }
   qBad(null, ''); qGo.disabled = false; qGo.textContent = 'ارسال درخواست';
   qDlg.showModal();
