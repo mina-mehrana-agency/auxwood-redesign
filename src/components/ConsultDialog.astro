@@ -2,7 +2,8 @@
 // «درخواست مشاوره»: one dialog on every page; any [data-consult] button opens it.
 // The form itself (fields, checks, sending to the Bale bot) is ConsultForm, also used in place on the contact page.
 // A button may name its request: data-consult="quote" goes to Bale as a price request («فرم درخواست قیمت»),
-// anything else as a consultation; data-consult-title is the dialog's title (default «درخواست مشاوره»).
+// anything else as a consultation; data-consult-title is the dialog's title (default «درخواست مشاوره»);
+// data-consult-item names the product it is about (it goes along in the Bale message).
 import ConsultForm from './ConsultForm.astro';
 ---
 <dialog class="cdlg" id="consultDlg" aria-labelledby="consultTitle">
@@ -21,6 +22,7 @@ import ConsultForm from './ConsultForm.astro';
     const title = form.querySelector('.cdlg__title') as HTMLElement;
     const open = (b: HTMLElement) => {
       form.dataset.kind = b.dataset.consult === 'quote' ? 'quote' : 'consult';
+      form.dataset.item = b.dataset.consultItem || '';
       title.textContent = b.dataset.consultTitle || 'درخواست مشاوره';
       form.dispatchEvent(new CustomEvent('consult:reset'));
       dlg.showModal();

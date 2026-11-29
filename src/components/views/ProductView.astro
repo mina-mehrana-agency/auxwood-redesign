@@ -68,7 +68,9 @@ const productOf = (href: string) => products.find((x) => x.path === href) as any
           )}
           <div class="pd__actions">
             <a class="btn" href="tel:021720390000">تماس بگیرید</a>
-            <a class="btn btn--ghost" href="/contact-us/">تماس با ما</a>
+            <!-- a price request for this product, through the request form to the Bale bot (Mina 2026-11-29: the two
+                 buttons were alike) -->
+            <button class="btn btn--ghost" type="button" data-consult="quote" data-consult-title="درخواست قیمت" data-consult-item={p.name} aria-haspopup="dialog">درخواست قیمت</button>
           </div>
           {catInfo && <p class="pd__meta">دسته: <a href={catInfo.path} rel="tag">{catInfo.name}</a></p>}
           {p.sku && <p class="muted" style="margin-top:16px;font-size:13px">کد: {p.sku}</p>}

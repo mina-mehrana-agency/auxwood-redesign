@@ -123,7 +123,7 @@ const topics = ['کابینت آشپزخانه', 'کمد دیواری', 'محص�
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
             kind: form.dataset.kind === 'quote' ? 'quote' : 'consult', name: n, phone: p, note: note.value.trim(), page: location.href,
-            items: topic ? [{ k: 'موضوع مشاوره', v: topic }] : [],
+            items: [...(form.dataset.item ? [{ k: 'محصول', v: form.dataset.item }] : []), ...(topic ? [{ k: 'موضوع مشاوره', v: topic }] : [])],
             website: (form.elements.namedItem('website') as HTMLInputElement).value,
           }),
         });

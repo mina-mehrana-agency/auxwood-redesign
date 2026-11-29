@@ -12,8 +12,12 @@ let body = enhance(page.html || '');
 if (page.path === '/branch/') {
   body = body.replace(/<p>برای مشاوره و قیمت گیری رایگان[\s\S]*?<\/p>/, `<div class="ask">
 <p class="ask__text">جهت دریافت مشاوره رایگان و استعلام قیمت همین حالا با متخصصان ما تماس بگیرید یا <b>فرم درخواست قیمت دقیق</b> را پر کنید.</p>
-<div class="ask__actions"><button class="btn btn--ghost" type="button" data-consult="call" data-consult-title="تماس با ما" aria-haspopup="dialog">تماس با ما</button><button class="btn btn--wood" type="button" data-consult="quote" data-consult-title="درخواست قیمت دقیق" aria-haspopup="dialog">درخواست قیمت دقیق</button></div>
+<div class="ask__actions"><a class="btn btn--ghost" href="/contact-us/">تماس با ما</a><button class="btn btn--wood" type="button" data-consult="quote" data-consult-title="درخواست قیمت دقیق" aria-haspopup="dialog">درخواست قیمت دقیق</button></div>
 </div>`);
+  // the table: no «لینک» column; each person's name is the link and the whole row opens it (Mina 2026-11-29)
+  body = body.replace('<th>لینک</th>', '');
+  body = body.replace(/<tr>((?:(?!<\/tr>)[\s\S])*?)<td><a href="(\/branch\/[^"?]+\/)">نمایش اطلاعات بیشتر<\/a><\/td><\/tr>/g, (_m, cells: string, href: string) =>
+    `<tr class="tr-link">${cells.replace(/(<td><img[^>]*><\/td><td>)([^<]+)(<\/td>)/, `$1<a class="tr-link__a" href="${href}">$2</a>$3`)}</tr>`);
 }
 let heroImage = '';
 let heroAlt: string | undefined;
@@ -59,4 +63,14 @@ const side = showToc;
     </div>
   </section>
   <Cta />
+  {page.path === '/branch/' && (
+    <script is:inline>
+      // a click anywhere on a designer's row opens their page (their own phone link still works on its own)
+      document.querySelectorAll('tr.tr-link').forEach(function (tr) {
+        var a = tr.querySelector('a.tr-link__a');
+        if (!a) return;
+        tr.addEventListener('click', function (e) { if (!e.target.closest('a')) location.href = a.href; });
+      });
+    </script>
+  )}
 </Base>

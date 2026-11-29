@@ -287,6 +287,13 @@ p { margin: 0; }
 .prose th { background: var(--wood-soft); color: var(--ink); font-weight: 700; }
 .prose tr:last-child td { border-bottom: 0; }
 .prose td img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; }
+/* a table row that is a link (the designers list): the whole row reacts (Mina 2026-11-29) */
+.prose tr.tr-link { cursor: pointer; transition: background 0.4s var(--ease); }
+.prose tr.tr-link:hover { background: rgb(84 114 49 / 0.07); }
+.prose tr.tr-link td img { transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.prose tr.tr-link:hover td img { transform: scale(1.06); box-shadow: 0 10px 18px -10px rgb(16 17 20 / 0.35); }
+.prose a.tr-link__a { color: var(--ink); font-weight: 700; text-decoration: none; transition: color 0.3s ease; }
+.prose tr.tr-link:hover a.tr-link__a { color: var(--wood); }
 .prose figure.solo { margin-inline: 0; margin-block: 28px; }
 .prose figure.solo img { width: auto; max-width: 100%; max-height: 560px; margin-inline: auto; border-radius: 22px; box-shadow: var(--shadow); background: var(--sand); }
 /* in articles a picture in the text is as wide as the text (Mina 2026-11-29) */
