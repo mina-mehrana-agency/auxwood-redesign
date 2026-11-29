@@ -142,9 +142,9 @@ const productOf = (href: string) => products.find((x) => x.path === href) as any
   /* the whole small picture with room around it, on white (Mina 2026-11-29: they were zoomed in, touching the edge) */
   .pd__thumb { flex: none; width: 76px; height: 76px; padding: 4px; border: 0; border-radius: 16px; overflow: hidden; background: #fff; cursor: pointer; box-shadow: 0 0 0 1px var(--line); transition: box-shadow 0.2s ease; }
   .pd__thumb.is-on { box-shadow: 0 0 0 2px var(--wood); }
-  /* the photos' own white margin trimmed a little; their faint grey backdrop (~238) lifted to white (Mina 2026-11-29:
-     a white background) */
-  .pd__thumb img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(1.22); filter: brightness(1.06) contrast(1.08); }
+  /* the photos' own white margin trimmed a little; true colours, no lightening (Mina 2026-11-29: the brightening that
+     whitened some photos' faint grey backdrop washed out pale products) */
+  .pd__thumb img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(1.22); }
   .pd__cat { background: var(--wood-soft); color: var(--wood); margin-bottom: 14px; }
   .pd__top { margin-bottom: 18px; }
   .pd__meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
