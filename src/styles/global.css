@@ -250,7 +250,7 @@ p { margin: 0; }
 .card__meta { font-size: 12.5px; color: var(--muted); }
 .card__text { font-size: 14px; color: var(--ink-2); line-height: 1.95; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .card__chip { position: absolute; top: 12px; right: 12px; z-index: 1; }
-.card--tall .card__media { aspect-ratio: 3 / 4; background: radial-gradient(110% 100% at 50% 15%, #fff, var(--sand)); }
+.card--tall .card__media { aspect-ratio: 3 / 4; background: #fff; } /* plain white behind product photos (Mina 2026-11-29) */
 /* product category grids: the whole product photo, not a zoomed crop (Mina 2026-11-29) */
 .card--tall .card__media img { object-fit: contain; padding: 14px; }
 .card--sq .card__media { aspect-ratio: 1; }

@@ -131,9 +131,10 @@ const productOf = (href: string) => products.find((x) => x.path === href) as any
   .pd { padding: 112px 0 40px; }
   .pd__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: start; }
   .pd__gallery { position: sticky; top: 96px; perspective: 1400px; }
-  .pd__stage { position: relative; border-radius: 32px; background: radial-gradient(120% 90% at 50% 20%, #fff, var(--sand)); box-shadow: var(--shadow-lg); aspect-ratio: 1; overflow: hidden; }
-  /* the whole photo fits in the square, tall ones too (Mina 2026-11-29: tall door photos were cut in half) */
-  .pd__main { position: absolute; inset: 28px; width: calc(100% - 56px); height: calc(100% - 56px); object-fit: contain; transition: opacity 0.2s ease; filter: drop-shadow(0 30px 30px rgb(16 17 20 / 0.18)); cursor: zoom-in; }
+  .pd__stage { position: relative; border-radius: 32px; background: #fff; box-shadow: var(--shadow-lg); aspect-ratio: 1; overflow: hidden; }
+  /* the whole photo fits in the square, tall ones too (Mina 2026-11-29: tall door photos were cut in half); plain
+     white behind it, no shading or photo shadow (Mina 2026-11-29) */
+  .pd__main { position: absolute; inset: 28px; width: calc(100% - 56px); height: calc(100% - 56px); object-fit: contain; transition: opacity 0.2s ease; cursor: zoom-in; }
   .pd__thumbs { display: flex; gap: 10px; margin-top: 14px; overflow-x: auto; padding-bottom: 4px; }
   .pd__thumb { flex: none; width: 76px; height: 76px; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: var(--sand); cursor: pointer; box-shadow: 0 0 0 1px var(--line); transition: box-shadow 0.2s ease; }
   .pd__thumb.is-on { box-shadow: 0 0 0 2px var(--wood); }
@@ -153,7 +154,7 @@ const productOf = (href: string) => products.find((x) => x.path === href) as any
   .pd__specs table { width: 100%; margin-top: 14px; border-collapse: separate; border-spacing: 0; border-radius: 18px; overflow: hidden; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
   .pd__specs th, .pd__specs td { padding: 12px 16px; text-align: start; border-bottom: 1px solid var(--line); }
   .pd__specs th { width: 30%; background: var(--wood-soft); }
-  .pd__tile { background: radial-gradient(100% 100% at 50% 20%, #fff, var(--sand)); }
+  .pd__tile { background: #fff; }
   .pd__tile img { object-fit: contain !important; padding: 12px; }
   .pd__price { margin-top: 14px; font-size: 22px; }
   .pd__short { margin-top: 18px; }
