@@ -9,7 +9,7 @@ import { home, posts, jdate, fa } from '../lib/site';
 const U = '/wp-content/uploads/';
 // Steps of the AUX493 home walk (the rooms of the approved demo) and where each starts, as share of the scroll.
 const walkSteps: [string, number][] = [
-  ['میز ناهارخوری', 0],
+  ['جزیره', 0], // «میز ناهارخوری» before (Mina 2026-11-29)
   ['کابینت تمام‌قد', 0.127],
   ['کافی‌بار', 0.293],
   ['بوفه', 0.458],
@@ -287,7 +287,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
     <div class="walk__stage" data-dark>
       <canvas class="walk__amb" width="64" height="36" aria-hidden="true"></canvas>
       <img class="walk__poster" src="/walk/poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" />
-      <video class="walk__film" id="walkFilm" muted playsinline preload="none" tabindex="-1" data-src="/walk/film-start.mp4?v=2" data-lite="/walk/film-lite.mp4?v=2" data-full="/walk/film.mp4?v=2" aria-label="حرکت دوربین از میز ناهارخوری تا کافی‌بار، بوفه، آشپزخانه، اتاق خواب و کمد دیواری"></video>
+      <video class="walk__film" id="walkFilm" muted playsinline preload="none" tabindex="-1" data-src="/walk/film-start.mp4?v=2" data-lite="/walk/film-lite.mp4?v=2" data-full="/walk/film.mp4?v=2" aria-label="حرکت دوربین از جزیره تا کافی‌بار، بوفه، آشپزخانه، اتاق خواب و کمد دیواری"></video>
       <div class="walk__shade" aria-hidden="true"></div>
       <nav class="walk__rail" aria-label="مراحل گشت در خانه">
         <button class="walk__arrow" type="button" data-walk-skip="prev" aria-label="رفتن به بخش قبل" title="بخش قبل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6" /></svg><span aria-hidden="true">قبل</span></button>
@@ -667,7 +667,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .walk__steps button:focus-visible b { box-shadow: 0 0 0 3px #c3dfa4; }
   @media (max-width: 700px) {
     /* one fixed, narrow width (Mina 2026-11-29: it was wide and changed with every name): smaller names in a 49px
-       box, so «میز ناهارخوری» and «کابینت تمام‌قد» take two lines and the rest one (longest word: ناهارخوری, 44px) */
+       box, so «کابینت تمام‌قد» takes two lines and the rest one */
     .walk__rail { width: 106px; padding: 6px; gap: 6px; }
     .walk__steps button { gap: 6px; }
     .walk__steps li:not(.is-on) span { display: none; }
