@@ -56,7 +56,9 @@ const topics = ['کابینت آشپزخانه', 'کمد دیواری', 'محص�
 </style>
 
 <script>
-  const ENDPOINT = '/wp-json/aux-bale/v1/lead';
+  // the form endpoint: this site's own (WordPress plugin, or the local dev server); the GitHub Pages preview has no
+  // server, so its build sets PUBLIC_LEADS_BASE=https://auxwood.com and the forms go to the plugin there (2026-11-29)
+  const ENDPOINT = (import.meta.env.PUBLIC_LEADS_BASE || '') + '/wp-json/aux-bale/v1/lead';
   const latin = (s: string) => s.replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
   // Iranian mobile only: 09 and 9 more digits (+98 / 0098 are turned into 0)
   const mobileDigits = (raw: string) => {

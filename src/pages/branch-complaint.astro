@@ -88,7 +88,9 @@ const after: F[] = [
 </Base>
 
 <script>
-  const ENDPOINT = '/wp-json/aux-bale/v1/complaint';
+  // the form endpoint: this site's own (WordPress plugin, or the local dev server); the GitHub Pages preview has no
+  // server, so its build sets PUBLIC_LEADS_BASE=https://auxwood.com and the forms go to the plugin there (2026-11-29)
+  const ENDPOINT = (import.meta.env.PUBLIC_LEADS_BASE || '') + '/wp-json/aux-bale/v1/complaint';
   const form = document.getElementById('cf') as HTMLFormElement;
   const MSG: Record<string, string> = {
     empty: 'این فیلد را پر کنید.',

@@ -30,6 +30,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+        env:
+          PUBLIC_LEADS_BASE: https://auxwood.com # the preview has no server: its forms go to the AUX Bale Leads plugin on auxwood.com
       - run: node tools/gh-pages.mjs dist ${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v3
         with:

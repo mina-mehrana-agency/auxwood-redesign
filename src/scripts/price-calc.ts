@@ -4,7 +4,9 @@ import { createKitchen } from './kitchen3d.js';
 
 // Where the phone number + design go: the AUX Bale Leads WordPress plugin route.
 // The local dev server answers the same route (astro.config.mjs) so it can be tested here.
-const ENDPOINT = '/wp-json/aux-bale/v1/lead';
+// the form endpoint: this site's own (WordPress plugin, or the local dev server); the GitHub Pages preview has no
+// server, so its build sets PUBLIC_LEADS_BASE=https://auxwood.com and the forms go to the plugin there (2026-11-29)
+const ENDPOINT = (import.meta.env.PUBLIC_LEADS_BASE || '') + '/wp-json/aux-bale/v1/lead';
 
 const f = document.getElementById('pc') as HTMLFormElement;
 const val = (n: string) => (f.querySelector(`[name="${n}"]:checked`) as HTMLInputElement | null)?.value || '';
