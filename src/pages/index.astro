@@ -164,7 +164,9 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   <!-- 4 · Brands -->
   <section class="logos" aria-label="برندها">
     <div class="logos__track">
-      {[...logos, ...logos].map((l, i) => <img src={l} alt="" loading="lazy" aria-hidden={i >= logos.length ? 'true' : undefined} />)}
+      {/* one lap = the six logos three times (wider than any screen, Mina 2026-11-29: half the strip was empty on a
+          wide screen), and the lap twice for the seamless loop; loaded up front so the strip is full from the start */}
+      {[...logos, ...logos, ...logos, ...logos, ...logos, ...logos].map((l, i) => <img src={l} alt="" loading="eager" decoding="async" aria-hidden={i >= logos.length ? 'true' : undefined} />)}
     </div>
   </section>
 
@@ -511,7 +513,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
 
   /* Logos */
   .logos { overflow: hidden; padding: 18px 0; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-  .logos__track { display: flex; gap: 64px; width: max-content; animation: marquee 34s linear infinite; }
+  .logos__track { display: flex; gap: 64px; width: max-content; animation: marquee 102s linear infinite; } /* the same speed as before: one lap is three times longer */
   .logos__track img { height: 44px; width: auto; filter: grayscale(1); opacity: 0.55; transition: opacity 0.3s ease, filter 0.3s ease; }
   .logos__track img:hover { opacity: 1; filter: none; }
   .logos:hover .logos__track { animation-play-state: paused; }
@@ -520,8 +522,11 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   /* Pillars */
   .pillars__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
   .pillars__list { display: grid; gap: 14px; }
-  .pillar { display: flex; gap: 22px; align-items: start; padding: 24px 26px; border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); }
-  .pillar__n { font-size: 34px; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px var(--wood); min-width: 52px; }
+  .pillar { display: flex; gap: 22px; align-items: start; padding: 24px 26px; border-radius: 24px; background: var(--surface); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); transition: opacity 0.9s var(--ease) var(--d, 0s), transform 0.5s var(--ease), box-shadow 0.5s var(--ease); } /* the open FAQ card's green edge (Mina 2026-11-29) */
+  /* hover, like every card (Mina 2026-11-29): 4px up, the deeper shadow; the number fills green */
+  .pillar:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
+  .pillar:hover .pillar__n { color: #c3dfa4; }
+  .pillar__n { font-size: 34px; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px var(--wood); min-width: 52px; transition: color 0.45s var(--ease); }
   .pillar__t { font-size: 18px; font-weight: 700; }
   .pillar__d { margin-top: 4px; font-size: 14.5px; color: var(--ink-2); line-height: 2; }
   .pillars__media { position: relative; height: 540px; transform-style: preserve-3d; transition: transform 0.6s var(--ease); }
@@ -606,10 +611,11 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   /* the steps: a slim numbered rail on the right, with skip arrows above and below */
   .walk__rail { position: absolute; z-index: 3; right: clamp(12px, 2.4vw, 34px); top: 50%; transform: translateY(-44%); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 8px; border-radius: 28px; background: rgb(18 19 22 / 0.42); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 18px 40px -20px rgb(0 0 0 / 0.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
   /* «قبل» / «بعد»: dark green pills with their word, set apart from the numbers (Mina 2026-11-26) */
-  .walk__arrow { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 14px; border: 0; border-radius: 999px; background: #547231; color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 18px -10px rgb(0 0 0 / 0.6); transition: background 0.2s ease, color 0.2s ease; }
+  .walk__arrow { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 14px; border: 0; border-radius: 999px; background: #547231; color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 18px -10px rgb(0 0 0 / 0.6); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
   .walk__arrow:first-child { margin-bottom: 10px; }
   .walk__arrow:last-child { margin-top: 10px; }
-  .walk__arrow:hover, .walk__arrow:focus-visible { background: #c3dfa4; color: var(--ink); outline: none; }
+  .walk__arrow:hover { transform: translateY(-2px); box-shadow: 0 14px 22px -12px rgb(0 0 0 / 0.7); }
+  .walk__arrow:focus-visible { outline: 2px solid #c3dfa4; outline-offset: 2px; }
   .walk__arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .walk__steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(6px, 2.1vh, 16px); --fill: 0; }
   .walk__steps::before, .walk__steps::after { content: ''; position: absolute; right: 16px; top: 13px; width: 2px; border-radius: 2px; }
@@ -645,17 +651,18 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   @media (max-width: 900px) { .team__grid { grid-template-columns: 1fr; gap: 64px; } }
 
   /* Quotes */
-  .quote { margin: 0; padding: 32px; border-radius: var(--radius); background: var(--surface); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); color: var(--wood); } /* the open FAQ card's edge */
+  .quote { margin: 0; padding: 32px; border-radius: var(--radius); background: var(--surface); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); color: var(--wood); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); } /* the open FAQ card's edge */
+  .quote:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
   .quote svg { width: 34px; height: 34px; opacity: 0.6; }
   .quote blockquote { margin: 14px 0 0; color: var(--ink); font-size: 17px; line-height: 2.1; font-weight: 500; }
   .quote figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
 
   /* News */
   /* news and article cards wear the open FAQ card's edge too (Mina 2026-11-29) */
-  .newsrow { display: grid; grid-template-columns: 140px 1fr; gap: 18px; align-items: center; padding: 12px; border-radius: 24px; background: var(--surface); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); transition: transform 0.4s var(--ease); }
+  .newsrow { display: grid; grid-template-columns: 140px 1fr; gap: 18px; align-items: center; padding: 12px; border-radius: 24px; background: var(--surface); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); transition: opacity 0.9s var(--ease) var(--d, 0s), transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
   .card--edge { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); }
-  .card--edge:hover { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow-lg); }
-  .newsrow:hover { transform: translateY(-3px); }
+  .card--edge:hover { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
+  .newsrow:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
   .newsrow img { width: 140px; height: 140px; border-radius: 16px; object-fit: cover; background: var(--sand); }
   .newsrow h4 { font-size: 15.5px; line-height: 1.8; margin: 4px 0; }
   .card__sub { font-size: 13px; font-weight: 500; color: var(--wood); }

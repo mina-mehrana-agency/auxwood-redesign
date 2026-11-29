@@ -3,7 +3,15 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 // Reveal
-const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+// Once revealed, the reveal classes are taken off (after their fade), so the element's own hover works: they
+// set transform and a slow, delayed transition that cancelled the lift on cards and buttons. Parallax and the
+// layered pictures keep them (their motion is tuned to them).
+const settle = (n) => {
+  if (n.matches('[data-par], .pillars__img')) return;
+  const d = parseFloat(getComputedStyle(n).getPropertyValue('--d')) || 0;
+  setTimeout(() => n.classList.remove('rv', 'is-in'), 1000 + d * 1000);
+};
+const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); settle(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.rv').forEach((n) => io.observe(n));
 
 // 3D tilt: the element leans toward the pointer, with depth layers inside ([data-depth]).
