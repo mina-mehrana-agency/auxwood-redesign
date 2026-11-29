@@ -415,7 +415,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   @media (max-width: 960px) {
     .hero { min-height: 0; padding-top: 110px; }
     .hero__grid { grid-template-columns: 1fr; gap: 24px; }
-    .hero__scene { height: min(116vw, 520px); }
+    /* the film first, the words under it (Mina 2026-11-29); only the look changes, the H1 stays first in the page */
+    .hero__scene { order: -1; height: min(116vw, 520px); }
     .hero__copy.glass { padding: 22px 20px 20px; border-radius: 26px; }
     .hero__stats { gap: 18px; flex-wrap: wrap; }
     .hero__stats dt { font-size: 21px; }
@@ -640,8 +641,12 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .walk__steps button:focus-visible { outline: none; }
   .walk__steps button:focus-visible b { box-shadow: 0 0 0 3px #c3dfa4; }
   @media (max-width: 700px) {
-    .walk__rail { padding: 6px; gap: 6px; }
+    /* one fixed, narrow width (Mina 2026-11-29: it was wide and changed with every name): smaller names, sized so
+       the longest («کابینت تمام‌قد», 60px at 10.5px) fits */
+    .walk__rail { width: 116px; padding: 6px; gap: 6px; }
+    .walk__steps button { gap: 6px; }
     .walk__steps li:not(.is-on) span { display: none; }
+    .walk__steps li.is-on span { padding-inline-end: 4px; font-size: 10.5px; max-width: 64px; overflow: hidden; text-overflow: ellipsis; }
     .walk__arrow { height: 30px; padding: 0 10px 0 12px; font-size: 12px; }
   }
   @media (prefers-reduced-motion: reduce) { .walk__hint { animation: none; } }
