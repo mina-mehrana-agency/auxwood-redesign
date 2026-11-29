@@ -95,7 +95,7 @@ const incoming = stories.length > 2 ? stories[inIdx] : null;
   .story__obj { width: 82%; height: 82%; object-fit: contain; filter: drop-shadow(0 4px 4px rgb(40 28 16 / 0.2)); transition: transform 0.35s var(--ease); }
   .story:hover .story__ring, .story:focus-visible .story__ring { transform: scale(1.06); }
   .story:hover .story__obj { transform: translateY(-2px) scale(1.06); }
-  .story.is-out .story__obj { visibility: hidden; }
+  .story.is-out .story__obj, .story.is-out .story__ring { visibility: hidden; } /* the circle flies out with it */
   .story:focus-visible { outline: none; }
   .story:focus-visible .story__ring { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--wood); }
   .story.is-seen .story__ring { background: #cfd2cb; }
@@ -264,8 +264,17 @@ const incoming = stories.length > 2 ? stories[inIdx] : null;
     const img = document.createElement('img');
     img.alt = ''; img.decoding = 'async'; img.src = src.getAttribute('src') || '';
     img.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 14px rgb(40 28 16 / 0.28))';
-    fly.append(img);
+    // as in the reel (Mina 2026-11-29): the cover leaves together with its circle, which spins with it and then
+    // fades, so the doors alone settle into the chip
+    const ring = document.createElement('div');
+    ring.style.cssText = 'position:absolute;border-radius:50%;pointer-events:none;background:conic-gradient(from 210deg,#c3dfa4,#547231,#9cc270,#c3dfa4);box-shadow:0 18px 30px -16px rgb(40 30 20 / 0.45)';
+    const ringIn = document.createElement('div');
+    ringIn.style.cssText = 'position:absolute;inset:5%;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #f1efea';
+    ring.append(ringIn);
+    fly.append(ring, img);
+    img.style.position = 'relative';
     document.body.append(fly);
+    const ringEl = btn.querySelector<HTMLElement>('.story__ring')!;
 
     const wide = matchMedia('(min-width: 1000px)');
     const clamp = (x: number) => Math.min(1, Math.max(0, x));
@@ -276,7 +285,7 @@ const incoming = stories.length > 2 ? stories[inIdx] : null;
     const li = btn.closest('li') as HTMLElement;
     const row = li.parentElement as HTMLElement;
     const inc = row.querySelector<HTMLElement>('.stories__in');
-    let home: { cx: number; cy: number; w: number; top: number } | null = null; // the circle where it was, page coords
+    let home: { cx: number; cy: number; w: number; top: number; ring: number } | null = null; // the circle where it was, page coords
     const close = (c: number) => {
       if (c <= 0) { li.style.cssText = ''; li.inert = false; if (inc) { inc.style.cssText = ''; inc.inert = true; } return; }
       const W = btn.offsetWidth, g = parseFloat(getComputedStyle(row).columnGap) || 0;
@@ -312,7 +321,7 @@ const incoming = stories.length > 2 ? stories[inIdx] : null;
       if (!home) {
         close(0);
         const d = disc.getBoundingClientRect();
-        home = { cx: d.left + d.width / 2 + sx, cy: d.top + d.height / 2 + sy, w: d.width, top: d.top + sy };
+        home = { cx: d.left + d.width / 2 + sx, cy: d.top + d.height / 2 + sy, w: d.width, top: d.top + sy, ring: ringEl.getBoundingClientRect().width };
       }
       // once the cover is out, its empty place closes
       close(ease(clamp((p - 0.2) / 0.32)));
@@ -346,7 +355,15 @@ const incoming = stories.length > 2 ? stories[inIdx] : null;
       dock?.classList.toggle('is-empty', !landed);
       fly.style.display = landed ? 'none' : 'block';
       btn.classList.add('is-out');
-      fly.style.transform = `translate3d(${x - B / 2}px, ${y - B}px, 0) perspective(700px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s * (2 - sq)}, ${s * sq})`;
+      // one full turn while it lifts off and starts down; the circle fades out on the way
+      const spin = 360 * ease(clamp((p - 0.03) / 0.45));
+      const R = B * (home.ring / (home.w * 0.82)); // the circle's size in the flyer's own units
+      const fade = clamp((p - 0.3) / 0.24);
+      ring.style.width = ring.style.height = `${R}px`;
+      ring.style.left = ring.style.top = `${(B - R) / 2}px`;
+      ring.style.opacity = String(1 - fade);
+      ring.style.transform = `scale(${1 - 0.3 * fade})`;
+      fly.style.transform = `translate3d(${x - B / 2}px, ${y - B}px, 0) perspective(700px) rotateY(${ry + spin}deg) rotateZ(${rz}deg) scale(${s * (2 - sq)}, ${s * sq})`;
     };
 
     const target = () => {
