@@ -59,6 +59,8 @@ p { margin: 0; }
 .wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
 .section { padding: 96px 0; }
 .section--tight { padding: 64px 0; }
+/* phones: half the room between sections (Mina 2026-11-29: too much empty space on mobile) */
+@media (max-width: 700px) { .section { padding: 52px 0; } .section--tight { padding: 32px 0; } }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; color: var(--wood); letter-spacing: 0.02em; }
 .eyebrow::before { content: ''; width: 18px; height: 6px; border-block: 1.5px solid currentColor; } /* the AUX double line */
 .title { font-size: clamp(26px, 3vw, 40px); font-weight: 700; line-height: 1.4; }

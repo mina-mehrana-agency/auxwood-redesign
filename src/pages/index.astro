@@ -248,6 +248,16 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
     </div>
   </section>
 
+  <script is:inline>
+    // phones: the order panel's own height, so it can sit centred under the header while pinned
+    (function () {
+      var pin = document.querySelector('.process__pin');
+      if (!pin) return;
+      var set = function () { pin.style.setProperty('--pin-h', pin.offsetHeight + 'px'); };
+      addEventListener('resize', set); addEventListener('load', set); set();
+    })();
+  </script>
+
   <!-- 9 · FAQ -->
   <section class="section faqsec pat">
     <div class="wrap faqsec__grid">
@@ -587,7 +597,10 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   :global(#akx-kitchen.akx) { aspect-ratio: auto; background: none; }
   .process__count { position: absolute; top: 24px; left: 24px; font-variant-numeric: tabular-nums; }
   @media (max-width: 900px) {
-    .process { height: 380vh; }
+    /* phones: the pinned panel is only as tall as what it holds and sticks just under the header, so no screen of
+       empty space above it (Mina 2026-11-29: a big gap under «با ما در ارتباط باشید») */
+    .process { height: 300vh; margin-top: 0; }
+    .process__pin { top: max(72px, calc((100svh + 72px - var(--pin-h, 420px)) / 2)); height: auto; padding: 8px 0 18px; } /* centred under the header while it is pinned */
     .process__grid { grid-template-columns: 1fr; gap: 18px; }
     .process__copy .title { font-size: 21px; }
     .steps { margin-top: 12px; display: block; position: relative; min-height: 120px; }
@@ -641,15 +654,22 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .walk__steps button:focus-visible { outline: none; }
   .walk__steps button:focus-visible b { box-shadow: 0 0 0 3px #c3dfa4; }
   @media (max-width: 700px) {
-    /* one fixed, narrow width (Mina 2026-11-29: it was wide and changed with every name): smaller names, sized so
-       the longest («کابینت تمام‌قد», 60px at 10.5px) fits */
-    .walk__rail { width: 116px; padding: 6px; gap: 6px; }
+    /* one fixed, narrow width (Mina 2026-11-29: it was wide and changed with every name): smaller names in a 49px
+       box, so «میز ناهارخوری» and «کابینت تمام‌قد» take two lines and the rest one (longest word: ناهارخوری, 44px) */
+    .walk__rail { width: 106px; padding: 6px; gap: 6px; }
     .walk__steps button { gap: 6px; }
     .walk__steps li:not(.is-on) span { display: none; }
-    .walk__steps li.is-on span { padding-inline-end: 4px; font-size: 10.5px; max-width: 64px; overflow: hidden; text-overflow: ellipsis; }
+    .walk__steps li.is-on span { width: 49px; padding-inline-end: 4px; box-sizing: content-box; font-size: 10.5px; line-height: 1.35; white-space: normal; }
     .walk__arrow { height: 30px; padding: 0 10px 0 12px; font-size: 12px; }
   }
   @media (prefers-reduced-motion: reduce) { .walk__hint { animation: none; } }
+  /* phones: the last big gaps between sections trimmed (Mina 2026-11-29: too much empty space on mobile) */
+  @media (max-width: 700px) {
+    .hero { padding-bottom: 24px; }
+    .feat { padding-bottom: 28px; }
+    .ringsec { padding: 36px 0 20px; }
+    .team.section { padding-bottom: 28px; }
+  }
 
   /* Team */
   .team__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
