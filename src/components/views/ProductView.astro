@@ -136,7 +136,7 @@ const productOf = (href: string) => products.find((x) => x.path === href) as any
      white behind it, no shading or photo shadow (Mina 2026-11-29) */
   .pd__main { position: absolute; inset: 28px; width: calc(100% - 56px); height: calc(100% - 56px); object-fit: contain; transition: opacity 0.2s ease; cursor: zoom-in; }
   /* above the big photo's shadow, which otherwise greys the small pictures (the stage is positioned, so it paints later) */
-  .pd__thumbs { position: relative; z-index: 1; display: flex; gap: 10px; margin-top: 14px; overflow-x: auto; padding-bottom: 4px; }
+  .pd__thumbs { position: relative; z-index: 1; display: flex; gap: 10px; margin-top: 11px; overflow-x: auto; padding: 3px 3px 4px; } /* room for the chosen one's ring: the scroll box clipped it at the top and right */
   /* the whole small picture with room around it, on white (Mina 2026-11-29: they were zoomed in, touching the edge) */
   .pd__thumb { flex: none; width: 76px; height: 76px; padding: 4px; border: 0; border-radius: 16px; overflow: hidden; background: #fff; cursor: pointer; box-shadow: 0 0 0 1px var(--line); transition: box-shadow 0.2s ease; }
   .pd__thumb.is-on { box-shadow: 0 0 0 2px var(--wood); }
