@@ -145,9 +145,53 @@ f.addEventListener('click', (e) => {
 let priced: { text: string; key: string } | null = null;
 // the colour does not change the price, so it is left out of the key
 const choicesKey = () => JSON.stringify(items().filter((i) => i.k !== 'رنگ'));
+// Missing answers get a Persian note right under them (the browser's own bubble was English and, the first
+// time, did not show at all); the page scrolls to the first one.
+const clearErr = (step: Element | null) => {
+  if (!step) return;
+  step.querySelectorAll('.pc-err').forEach((n) => n.remove());
+  step.classList.remove('has-err');
+};
+function check(): boolean {
+  f.querySelectorAll('.pc-step').forEach(clearErr);
+  const seen = new Set<string>();
+  let first: HTMLElement | null = null;
+  f.querySelectorAll<HTMLInputElement>('input').forEach((i) => {
+    if (i.checkValidity() || seen.has(i.name)) return;
+    seen.add(i.name);
+    const step = i.closest('.pc-step');
+    const note = document.createElement('p');
+    note.className = 'pc-err';
+    note.setAttribute('role', 'alert');
+    if (i.type === 'radio') {
+      note.textContent = 'لطفاً یکی از گزینه‌ها را انتخاب کنید.';
+      (i.closest('.seg') ?? i.closest('fieldset'))!.after(note);
+    } else {
+      note.textContent = i.validity.valueMissing ? 'لطفاً این اندازه را وارد کنید.' : 'لطفاً یک عدد درست وارد کنید.';
+      (i.closest('label') ?? i).append(note);
+    }
+    step?.classList.add('has-err');
+    first ??= (step as HTMLElement) ?? i;
+  });
+  if (first) {
+    (first as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return false;
+  }
+  return true;
+}
+// the note goes as soon as that answer is given
+f.addEventListener('change', (e) => {
+  const i = e.target as HTMLInputElement;
+  const step = i.closest('.pc-step');
+  if (step && [...step.querySelectorAll('input')].every((x) => x.checkValidity())) clearErr(step);
+});
+f.addEventListener('input', (e) => {
+  const i = e.target as HTMLInputElement;
+  if (i.type === 'number' && i.checkValidity()) i.closest('label')?.querySelector('.pc-err')?.remove();
+});
 f.addEventListener('submit', (e) => {
   e.preventDefault();
-  if (!f.reportValidity()) return;
+  if (!check()) return;
   const box = document.getElementById('pcResult')!;
   const text = calcPrice();
   box.querySelector('b')!.textContent = text;
