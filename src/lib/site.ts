@@ -110,6 +110,8 @@ export const CONTACT = {
   phoneHref: chrome.footer.phoneHref,
   email: 'info@auxwood.com',
   bale: 'https://ble.ir/auxwood', // Bale channel «کانال آکس چوب» (@auxwood)
+  // the channel's post with the 2025 catalogue PDF (Mina 2026-11-30: the menu's Bale item opens this post itself)
+  baleCatalogue: 'https://ble.ir/auxwood/5870965362282912781/1795520273005',
   // the contact page's messenger links (live site), also in the footer beside Bale
   whatsapp: 'https://api.whatsapp.com/send?phone=989128507005',
   telegram: 'http://t.me/auxchoob_admin',

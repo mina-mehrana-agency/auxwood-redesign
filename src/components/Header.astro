@@ -5,11 +5,11 @@ const { current = '/' } = Astro.props as { current?: string };
 const menu = chrome.menu.map((m) => m.href === '/catalogue/' && m.children?.length ? {
   ...m,
   children: [
-    { label: 'دریافت کاتالوگ ها در بله', href: CONTACT.bale },
+    { label: 'دریافت کاتالوگ ها در بله', href: CONTACT.baleCatalogue },
     ...m.children.map((c) => ({ ...c, label: c.label.replace(/^دانلود کاتالوگ/, 'دانلود مستقیم کاتالوگ') })),
   ],
 } : m);
-const isBale = (href: string) => href === CONTACT.bale;
+const isBale = (href: string) => href === CONTACT.bale || href === CONTACT.baleCatalogue;
 const external = (href: string) => /\.pdf$/i.test(href) || isBale(href);
 // Bale's mark: the green bubble with its white check, small
 const baleLogo = '<svg class="bale-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00b894" d="M2.5 2.5h10a9.5 9.5 0 1 1-9.5 9.5L2.5 2.5Z"/><path fill="#fff" d="m8.77 11.3 2.17 2.1 4.63-5.04 2.06 1.89-6.57 7.16-4.24-4.1Z"/></svg>';
