@@ -9,6 +9,7 @@ import { posts, products, cabinets, projects, postCats, productCats, cabinetCats
 import { livePage, liveCrumbs } from '../../lib/seo';
 import BlogSidebar from '../BlogSidebar.astro';
 import { sideLinks } from '../../lib/blogside';
+import { blogListing } from '../../lib/bloglist';
 const { path, title = '', after = '', lead = '', image = '', seoTitle, description, variant = '' } = Astro.props as {
   path: string; title?: string; after?: string; lead?: string; image?: string; seoTitle?: string; description?: string; variant?: string;
 };
@@ -37,20 +38,27 @@ for (const l of links) {
     used.add(l);
   }
 }
-const titles = new Set(items.map((i) => i.title));
 // cards follow the order of their titles on the live page (links can appear earlier, e.g. in a sidebar)
 const firstAt = (t: string) => { const i = headings.findIndex((h) => h.slice(3) === t); return i < 0 ? 1e6 : i; };
-items.sort((a, b) => firstAt(a.title) - firstAt(b.title));
-const levelOf = (t: string) => { const h = headings.find((x) => x.slice(3) === t); return h ? `h${h[1]}` : 'p'; };
+// Blog lists (/blog/, post categories): 12 cards a page from the posts themselves (lib/bloglist.ts, Mina 2026-11-30),
+// titles as H2 like the live list, with the post's own author.
+const bl = blogListing(path);
+if (bl) items.splice(0, items.length, ...bl.items.map((p: any) => ({ ...byPath.get(p.path)!, author: p.authorBox?.href ? { href: p.authorBox.href, name: p.authorBox.name } : undefined })));
+else items.sort((a, b) => firstAt(a.title) - firstAt(b.title));
+const titles = new Set(items.map((i) => i.title));
+const levelOf = (t: string) => { if (bl) return 'h2'; const h = headings.find((x) => x.slice(3) === t); return h ? `h${h[1]}` : 'p'; };
 
 // Pagination as on the live page.
 const base = path.replace(/page\/\d+\/$/, '');
 const cur = path === base ? 1 : +(path.match(/page\/(\d+)\/$/)?.[1] || 1);
 // (the link to page 1 is also a menu link, so it is only in the full list)
 const pageLinks = [...(lp.links || links)].filter((l) => l !== path && (l === base || /page\/\d+\/$/.test(l)) && l.startsWith(base));
-const pager = [...new Set(pageLinks)].map((l) => ({ href: l, n: l === base ? 1 : +l.match(/page\/(\d+)\/$/)![1] }));
+let pager = [...new Set(pageLinks)].map((l) => ({ href: l, n: l === base ? 1 : +l.match(/page\/(\d+)\/$/)![1] }));
 pager.push({ href: '', n: cur });
 pager.sort((a, b) => a.n - b.n);
+// a blog list's own pages: first, last, and the ones beside the current page (as WordPress prints them)
+if (bl) pager = [...new Set([1, bl.cur - 1, bl.cur, bl.cur + 1, bl.pages])].filter((n) => n >= 1 && n <= bl.pages).sort((a, b) => a - b)
+  .map((n) => ({ href: n === bl.cur ? '' : bl.pageUrl(n), n }));
 const fa = (n: number) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
 
 // The description (cabinet / product category text) and the headings it already holds.
@@ -70,9 +78,18 @@ const WIDGETS = new Set(['جستجو', 'آخرین مقالات', 'دسته بن
 const subs = new Map<string, string[]>();
 const tail: string[] = [];
 let curItem: string | null = null, lastWasTitle = false, phase: 'list' | 'widgets' | 'tail' = 'list';
+// a blog list keeps only the live headings above its first post (e.g. «بلاگ») and the sidebar's widget titles
+const postTitles = new Set(posts.map((p) => p.title));
+let listStarted = false;
 for (const h of headings) {
   const t = h.slice(3);
   if (h.startsWith('H1 ')) continue;
+  if (bl) {
+    if (WIDGETS.has(t)) { side.push(h); continue; }
+    if (postTitles.has(t)) listStarted = true;
+    if (!listStarted) before.push(h);
+    continue;
+  }
   if (phase === 'tail') { tail.push(h); continue; }
   if (WIDGETS.has(t)) { side.push(h); phase = 'widgets'; continue; }
   if (phase === 'widgets') { tail.push(h); phase = 'tail'; continue; }
@@ -89,7 +106,7 @@ const sidebar = !!lp.sb; // (the designers box («لیست کامل کابینت
 const blogSide = /^\/(blog|category)\//.test(path) || side.length > 0;
 if (blogSide) sideLinks.forEach((l) => used.add(l));
 // a stray author link (the page's own author, e.g. «auxwood») is not shown
-const leftovers = links.filter((l) => !used.has(l) && !afterLinks.has(l) && !crumbLinks.has(l) && !(sidebar && l === '/branch/') && l !== '/checkout/' && l !== path && !l.startsWith('/author/'));
+const leftovers = bl ? [] : links.filter((l) => !used.has(l) && !afterLinks.has(l) && !crumbLinks.has(l) && !(sidebar && l === '/branch/') && l !== '/checkout/' && l !== path && !l.startsWith('/author/'));
 const catName = (l: string) => [...postCats, ...productCats, ...cabinetCats].find((c) => c.path === l)?.name;
 const leftoverItems = leftovers.map((l) => ({ href: l, label: byPath.get(l)?.title || catName(l) || decodeURIComponent(l.split('/').filter(Boolean).pop() || l) }));
 const checkout = links.includes('/checkout/');
@@ -115,7 +132,8 @@ const checkout = links.includes('/checkout/');
                   <div class="card__body">
                     {(it.date || it.author) && <span class="card__meta">{it.date}{it.author && <> · <a href={it.author.href}>{it.author.name}</a></>}</span>}
                     <T class="card__title"><a href={it.href}>{it.title}</a></T>
-                    {(subs.get(it.title) || []).map((h) => { const S = `h${h[1]}` as any; return <S class="card__sub">{h.slice(3)}</S>; })}
+                    {/* never shown on a post card (Mina 2026-11-30: they made the cards uneven); kept hidden for the outline */}
+                    {(subs.get(it.title) || []).map((h) => { const S = `h${h[1]}` as any; return <S class={it.date ? 'vh' : 'card__sub'}>{h.slice(3)}</S>; })}
                     {it.text && <p class="card__text">{it.text}</p>}
                   </div>
                 </article>
