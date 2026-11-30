@@ -14,7 +14,8 @@ const { path, title = '', after = '', lead = '', image = '', seoTitle, descripti
 };
 const lp = livePage(path) || ({} as any);
 const headings: string[] = lp.h || lp.headings || [];
-const links: string[] = [...(lp.links || lp.l || [])];
+// lp.l = the page's own links; lp.links (only on some pages) also holds the header/footer menu links
+const links: string[] = [...(lp.l || lp.links || [])];
 const h1 = title || (headings.find((h) => h.startsWith('H1 ')) || '').slice(3);
 
 type Item = { href: string; img: string; alt: string; img2?: string; alt2?: string; title: string; date?: string; text?: string; author?: { name: string; href: string } };
@@ -45,7 +46,8 @@ const levelOf = (t: string) => { const h = headings.find((x) => x.slice(3) === t
 // Pagination as on the live page.
 const base = path.replace(/page\/\d+\/$/, '');
 const cur = path === base ? 1 : +(path.match(/page\/(\d+)\/$/)?.[1] || 1);
-const pageLinks = links.filter((l) => l !== path && (l === base || /page\/\d+\/$/.test(l)) && l.startsWith(base));
+// (the link to page 1 is also a menu link, so it is only in the full list)
+const pageLinks = [...(lp.links || links)].filter((l) => l !== path && (l === base || /page\/\d+\/$/.test(l)) && l.startsWith(base));
 const pager = [...new Set(pageLinks)].map((l) => ({ href: l, n: l === base ? 1 : +l.match(/page\/(\d+)\/$/)![1] }));
 pager.push({ href: '', n: cur });
 pager.sort((a, b) => a.n - b.n);
