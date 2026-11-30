@@ -285,10 +285,10 @@ html[data-theme='dark'] .card--edge:hover, html[data-theme='dark'] .card--tall:h
 .card--tall .card__media { aspect-ratio: 3 / 4; background: #fff; } /* plain white behind product photos (Mina 2026-11-29) */
 /* product category grids: the whole product photo, not a zoomed crop (Mina 2026-11-29) */
 .card--tall .card__media img { object-fit: contain; padding: 14px; }
-/* the product box's name area in the site's soft green by day (Mina 2026-11-30); at night it is white with the
-   day's dark text (Mina 2026-11-30) */
+/* the product box's name area in the site's soft green (Mina 2026-11-30); at night the same day green, with the
+   day's dark text (Mina 2026-11-30: «در دارک مود این قسمت رو مثل لایت مد سبز کن») */
 .card--tall .card__body { background: var(--wood-soft); }
-html[data-theme='dark'] .card--tall .card__body { background: #fff; --ink: #16171a; --muted: #777b83; --wood: #547231; color: var(--ink); }
+html[data-theme='dark'] .card--tall .card__body { background: #e7f0dc; --ink: #16171a; --muted: #777b83; --wood: #547231; color: var(--ink); }
 .card--sq .card__media { aspect-ratio: 1; }
 .card--flat { box-shadow: none; background: transparent; border-radius: 0; overflow: visible; }
 .card--flat .card__media { border-radius: 22px; }
