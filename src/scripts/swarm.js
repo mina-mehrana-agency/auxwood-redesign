@@ -25,7 +25,7 @@ function loadAtlas() {
   });
 }
 
-export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = false }) {
+export function startSwarm({ canvas, area, home, onDesk = null, avoid = '.hero__copy', wait = false }) {
   const ctx = canvas.getContext('2d');
   let atlas = null;
   let vw = 1, vh = 1, dpr = 1;
@@ -49,7 +49,8 @@ export function startSwarm({ canvas, area, home, avoid = '.hero__copy', wait = f
     while (P.length < N && tries < N * 40) {
       tries++;
       const x = r2() * ar.width, y = 60 + r2() * (ar.height - 60);
-      if (inside(text, x, y) || inside(film, x, y)) continue;
+      // on the table round the book when the film fills the hero (onDesk), else round the film card
+      if (inside(text, x, y) || (onDesk ? !onDesk(x + ar.left, y + ar.top) : inside(film, x, y))) continue;
       // scattered across the hero, a little denser near the film
       const d = Math.hypot(x - card.x, y - card.y) - card.r * 0.55;
       if (r2() > Math.exp(-Math.max(0, d) / 420) * 0.7 + 0.3) continue;

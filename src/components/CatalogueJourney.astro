@@ -38,7 +38,7 @@
     if (still) {
       // no motion: the finished catalogue as a picture
       video.removeAttribute('autoplay'); video.pause();
-      video.poster = '/home/catalogue-last.webp';
+      video.poster = '/home/hero-wide-last.webp';
     } else {
       // the 8 s film plays at double speed, so the catalogue is open in about 4 s
       video.defaultPlaybackRate = 2; video.playbackRate = 2;
@@ -53,7 +53,7 @@
         canvas.className = 'hero__dust';
         canvas.setAttribute('aria-hidden', 'true');
         (hero.querySelector('.hero__glow') || hero.firstChild)?.after(canvas);
-        const dust = startSwarm({ canvas, area: hero, home: cj.home, wait: true });
+        const dust = startSwarm({ canvas, area: hero, home: cj.home, onDesk: cj.onDesk, wait: true });
         video.addEventListener('ended', () => dust.burst(), { once: true });
       }
     }).catch((e) => console.error('catalogue', e));
