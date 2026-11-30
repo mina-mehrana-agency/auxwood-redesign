@@ -919,7 +919,7 @@ export function createKitchen(host) {
       const pat = ctx.createPattern(tile, 'repeat');
       if (pat) {
         pat.setTransform(new DOMMatrix().translate(((w - tw) / 2) % tw, ((h - th) / 2) % th)); // a tile centred, as on the page
-        ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.6; ctx.fillStyle = pat; ctx.fillRect(0, 0, w, h); ctx.restore();
+        ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.4; /* fainter (Mina 2026-11-30) */ ctx.fillStyle = pat; ctx.fillRect(0, 0, w, h); ctx.restore();
       }
     }
     setSize(old.x, old.y, pr);

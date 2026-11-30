@@ -209,7 +209,7 @@ const numbers = [
   .pc-3d.is-empty .pc-mini, .pc-3d.is-empty .pc-3d__reset, .pc-3d.is-empty .pc-3d__hint, .pc-3d.is-empty .pc-3d__mark { opacity: 0; visibility: hidden; }
   .pc-mini, .pc-3d__reset, .pc-3d__hint, .pc-3d__mark { transition: opacity 0.4s ease; }
   /* AUX's pattern, faint, over the picture (Mina 2026-11-26); the saved picture gets the same (kitchen3d.js) */
-  .pc-3d__mark { position: absolute; inset: 0; pointer-events: none; background: url('/home/aux-pattern-riz.svg') 50% 50% / 20% auto repeat; mix-blend-mode: multiply; opacity: 0.6; } /* AUX's own pattern (Mina 2026-11-30), a tile a fifth of the width, as in the saved picture */
+  .pc-3d__mark { position: absolute; inset: 0; pointer-events: none; background: url('/home/aux-pattern-riz.svg') 50% 50% / 20% auto repeat; mix-blend-mode: multiply; opacity: 0.4; } /* AUX's own pattern (Mina 2026-11-30), a tile a fifth of the width, as in the saved picture */
   #pcSave:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: inset 0 0 0 1px var(--line); }
   .pc-3d::before { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.5) 50%, transparent 70%) -100% 0 / 200% 100%; animation: shimmer 1.4s linear infinite; pointer-events: none; }
   .pc-3d.is-ready::before, .pc-3d.is-failed::before { display: none; }
