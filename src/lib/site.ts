@@ -20,7 +20,10 @@ export type Product = { id: number; slug: string; path: string; name: string; sk
 export type Cabinet = { id: number; slug: string; path: string; title: string; date: string; categories: number[]; image: string; images: { src: string; alt: string }[]; seoTitle?: string; description?: string; text?: string };
 export type Project = { id: number; slug: string; path: string; title: string; date: string; image: string; images: { src: string; thumb: string; alt: string }[] };
 
-export const chrome = chromeJson as { menu: MenuItem[]; footer: { columns: { title: string; links: { label: string; href: string }[] }[]; social: string[]; phone: string; phoneHref: string; address: string; copyright: string; enamad: string }; logo: string; topBar: string };
+const chromeData = chromeJson as { menu: MenuItem[]; footer: { columns: { title: string; links: { label: string; href: string }[] }[]; social: string[]; phone: string; phoneHref: string; address: string; copyright: string; enamad: string }; logo: string; topBar: string };
+// the price calculator's link is «محاسبه‌گر قیمت» everywhere (Mina 2026-11-30); its page keeps its headings
+export const PRICE_CALC_LABEL = 'محاسبه‌گر قیمت';
+export const chrome = { ...chromeData, menu: chromeData.menu.map((m) => (m.href === '/price-calc/' ? { ...m, label: PRICE_CALC_LABEL } : m)) };
 export const home = homeJson as Page;
 export const pages = (pagesJson as Page[]).filter((p) => p.status === 200);
 export const redirects = (pagesJson as Page[]).filter((p) => p.status === 301);
