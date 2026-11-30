@@ -75,6 +75,8 @@ const splitLabel = (t: string) => { const i = t.lastIndexOf(' '); return i > 0 ?
       {top.map((t) => { const T = `h${t.level}` as any; return <T class="vh">{t.text}</T>; })}
       <!-- no designers box beside the list (Mina 2026-11-30: «این سایدبار رو از صفحه پروژه ها حذف کن») -->
       <div class="pjx-layout">
+        <!-- phones: the month strip and its scroll bar stay together under the header (Mina 2026-11-30) -->
+        <div class="tl-wrap">
         <nav class="tl" id="pjTl" aria-label="زمان پروژه‌ها">
           <div class="tl__track">
             <span class="tl__rail" aria-hidden="true"></span>
@@ -91,6 +93,8 @@ const splitLabel = (t: string) => { const i = t.lastIndexOf(' '); return i > 0 ?
             ))}
           </div>
         </nav>
+        <div class="tl__bar" aria-hidden="true"><i></i></div>
+        </div>
 
         <div class="pjx-main">
           <div class="pjx-list" id="pjList">
@@ -210,6 +214,25 @@ const splitLabel = (t: string) => { const i = t.lastIndexOf(' '); return i > 0 ?
       if (tl.scrollHeight > tl.clientHeight) tl.scrollTop = on.offsetTop - tl.clientHeight / 2;
     }
   }
+  // phones: the scroll bar under the month strip follows it (right to left, as the strip reads)
+  const bar = document.querySelector('.tl__bar') as HTMLElement | null;
+  if (bar) {
+    const thumb = bar.querySelector('i') as HTMLElement;
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const max = tl.scrollWidth - tl.clientWidth;
+      bar.classList.toggle('is-none', max < 4);
+      if (max < 4) return;
+      const t = Math.min(1, Math.abs(tl.scrollLeft) / max), W = bar.clientWidth, w = Math.max(18, W * (tl.clientWidth / tl.scrollWidth));
+      thumb.style.width = `${w}px`;
+      thumb.style.transform = `translateX(${-(W - w) * t}px)`;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    tl.addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', kick);
+    kick();
+  }
   const visible = new Set<HTMLElement>();
   const spy = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -245,6 +268,8 @@ const splitLabel = (t: string) => { const i = t.lastIndexOf(' '); return i > 0 ?
 
 <style is:global>
   .pjx-layout { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 34px; align-items: start; }
+  .tl-wrap { display: contents; } /* desktop: the timeline itself is the column */
+  .tl__bar { display: none; }
 
   /* ---------- timeline (right, narrow, vertical) ---------- */
   .tl { position: sticky; top: 104px; max-height: calc(100vh - 128px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 8px 0 24px; }
@@ -308,7 +333,12 @@ const splitLabel = (t: string) => { const i = t.lastIndexOf(' '); return i > 0 ?
   /* phone / tablet: the timeline becomes a sticky strip of months under the header */
   @media (max-width: 860px) {
     .pjx-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-    .tl { top: 72px; z-index: 5; max-height: none; overflow-x: auto; overflow-y: hidden; margin-inline: -20px; padding: 10px 20px; background: rgb(243 241 237 / 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .tl-wrap { display: block; position: sticky; top: 72px; z-index: 5; margin-inline: -20px; background: rgb(243 241 237 / 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .tl { position: relative; top: auto; max-height: none; overflow-x: auto; overflow-y: hidden; padding: 10px 20px 6px; }
+    /* the scroll bar under the strip, as under the home page's stories: the green part is the share in view */
+    .tl__bar { display: block; position: relative; height: 4px; margin: 0 20px 8px; border-radius: 4px; background: rgb(84 114 49 / 0.16); overflow: hidden; }
+    .tl__bar i { position: absolute; top: 0; right: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9cc270, var(--wood)); }
+    .tl__bar.is-none { visibility: hidden; }
     .tl__track { display: flex; gap: 6px; width: max-content; }
     .tl__rail, .tl__fill { display: none; }
     .tl__year { display: flex; align-items: center; gap: 4px; }
