@@ -153,7 +153,11 @@ const numbers = [
 <style>
   .pc-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 32px; align-items: start; }
   .pc-form { display: grid; gap: 14px; }
-  .pc-step { margin: 0; padding: 22px 24px 24px; border: 0; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); transition: opacity 0.3s ease; }
+  .pc-step { margin: 0; padding: 22px 24px 24px; border: 0; border-radius: 26px; background: var(--surface); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); transition: opacity 0.3s ease, transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+  /* the home page's card edge and hover on the steps and the picture card (Mina 2026-11-30) */
+  .pc-step:hover, .pc-step.rv.is-in:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
+  :global(html[data-theme='dark']) .pc-step { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.25), var(--shadow); }
+  :global(html[data-theme='dark']) .pc-step:hover { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.4), var(--shadow-lg); }
   .pc-step.is-off { opacity: 0.45; pointer-events: none; }
   /* a missing answer: a Persian note right under it, the card's edge in red (Mina 2026-11-29: not the browser's
      English bubble) */
@@ -196,7 +200,10 @@ const numbers = [
   .island { margin-top: 14px; }
   .island + .num { margin-top: 10px; max-width: 50%; }
   .pc-sum { position: sticky; top: 96px; }
-  .pc-card { padding: 14px; border-radius: 30px; display: grid; gap: 14px; background: var(--surface); box-shadow: var(--shadow-lg); }
+  .pc-card { padding: 14px; border-radius: 30px; display: grid; gap: 14px; background: var(--surface); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow-lg); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+  .pc-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
+  :global(html[data-theme='dark']) .pc-card { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.25), var(--shadow-lg); }
+  :global(html[data-theme='dark']) .pc-card:hover { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.4), var(--shadow-lg); }
   .pc-3d { position: relative; height: clamp(320px, calc(100vh - 380px), 600px); border-radius: 22px; overflow: hidden; background: radial-gradient(120% 100% at 50% 0%, #cfd1cc, #a9aca6); }
   .pc-3d :global(canvas) { display: block; width: 100% !important; height: 100% !important; cursor: grab; touch-action: none; }
   .pc-3d :global(canvas:active) { cursor: grabbing; }
