@@ -357,7 +357,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
       </div>
     </div>
   </section>
-  <section class="section pat">
+  <!-- no pattern behind the latest articles (Mina 2026-11-30) -->
+  <section class="section">
     <div class="wrap">
       <div class="head head--row"><p class="title title--s rv">آخرین مقالات</p><a class="link-arrow" href="/blog/">بلاگ ها<Fragment set:html={arrow} /></a></div>
       <div class="grid grid--4">
@@ -589,10 +590,9 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
 
   /* Ring */
   .ringsec { position: relative; isolation: isolate; padding: 72px 0 40px; overflow: clip; }
-  /* AUX's brand pattern (the double-line AUX mark in thin outline, as on AUX's own product photos) behind the
-     projects ring and the order steps (Mina 2026-11-26), faint (half strength, Mina: fainter); it fades out at the
+  /* AUX's brand pattern behind the projects ring (Mina 2026-11-26; not behind the order steps since 2026-11-30), faint (half strength, Mina: fainter); it fades out at the
      section's top and bottom */
-  .ringsec::before, .process__pin::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5; background: url('/home/aux-pattern-riz.svg') 50% 0 / 112px auto repeat; /* AUX's own pattern (Mina 2026-11-30) */
+  .ringsec::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5; background: url('/home/aux-pattern-riz.svg') 50% 0 / 112px auto repeat; /* AUX's own pattern (Mina 2026-11-30) */
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
   /* the same behind the FAQ, the customers' words, the news and the articles: .pat, in global.css */
   .ringsec .head { margin-bottom: 8px; }
@@ -718,7 +718,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   :global(html[data-theme='dark']) .step.is-on { background: rgb(255 255 255 / 0.06); box-shadow: 0 0 0 1px rgb(169 207 132 / 0.35), var(--shadow); }
   :global(html[data-theme='dark']) .process__frame { background: var(--surface); }
   @media (max-width: 900px) { :global(html[data-theme='dark']) .step.is-on { background: #1d1e22; } }
-  :global(html[data-theme='dark']) .ringsec::before, :global(html[data-theme='dark']) .process__pin::before { filter: invert(1); } /* the pattern light at night */
+  :global(html[data-theme='dark']) .ringsec::before { filter: invert(1); } /* the pattern light at night */
   :global(html[data-theme='dark']) .newsrow { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.25), var(--shadow); }
 
   /* Team */
