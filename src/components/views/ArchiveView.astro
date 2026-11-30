@@ -108,7 +108,7 @@ const checkout = links.includes('/checkout/');
             {items.map((it) => {
               const T = levelOf(it.title) as any;
               return (
-                <article class:list={['card', { 'card--tall': variant === 'tall' }]}>
+                <article class:list={['card', { 'card--tall': variant === 'tall', 'card--edge': blogSide }]}>
                   <a class="card__media" href={it.href} tabindex="-1">{it.img && <img src={it.img} alt={it.alt} loading="lazy" />}{it.img2 && <img class="card__img2" src={it.img2} alt={it.alt2 || ''} loading="lazy" />}</a>
                   <div class="card__body">
                     {(it.date || it.author) && <span class="card__meta">{it.date}{it.author && <> · <a href={it.author.href}>{it.author.name}</a></>}</span>}

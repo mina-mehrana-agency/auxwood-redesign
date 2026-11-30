@@ -38,7 +38,11 @@ const titleOf = (kind: string, fallback: string) => {
 
 <style>
   .bsd { display: grid; gap: 14px; }
-  .wdg { padding: 16px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
+  /* the boxes with the cards' green edge and hover (Mina 2026-11-30) */
+  .wdg { padding: 16px; border-radius: 22px; background: var(--surface); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+  .wdg:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
+  :global(html[data-theme='dark']) .wdg { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.25), var(--shadow); }
+  :global(html[data-theme='dark']) .wdg:hover { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.4), var(--shadow-lg); }
   .wdg__t { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
   .wdg__t::before { content: ''; width: 4px; height: 16px; border-radius: 4px; background: var(--wood); }
   .wlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 13.5px; line-height: 1.8; }
@@ -129,7 +133,7 @@ const titleOf = (kind: string, fallback: string) => {
     load().then((rows) => {
       const hits = match(rows, q);
       title.insertAdjacentHTML('beforeend', `<small>${hits.length ? `${fa(hits.length)} نتیجه` : 'نتیجه‌ای پیدا نشد؛ عبارت دیگری را جستجو کنید.'}</small>`);
-      grid.innerHTML = hits.map((r) => `<article class="card"><a class="card__media" href="${esc(r.u)}" tabindex="-1">${r.i ? `<img src="${esc(r.i)}" alt="" loading="lazy">` : ''}</a><div class="card__body"><span class="card__chip">${esc(r.k)}</span><p class="card__title"><a href="${esc(r.u)}">${esc(r.t)}</a></p></div></article>`).join('');
+      grid.innerHTML = hits.map((r) => `<article class="card card--edge"><a class="card__media" href="${esc(r.u)}" tabindex="-1">${r.i ? `<img src="${esc(r.i)}" alt="" loading="lazy">` : ''}</a><div class="card__body"><span class="card__chip">${esc(r.k)}</span><p class="card__title"><a href="${esc(r.u)}">${esc(r.t)}</a></p></div></article>`).join('');
     });
   }
 </script>

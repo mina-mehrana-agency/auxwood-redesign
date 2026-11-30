@@ -740,8 +740,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   /* News */
   /* news and article cards wear the open FAQ card's edge too (Mina 2026-11-29) */
   .newsrow { display: grid; grid-template-columns: 140px 1fr; gap: 18px; align-items: center; padding: 12px; border-radius: 24px; background: var(--surface); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); transition: opacity 0.9s var(--ease) var(--d, 0s), transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
-  .card--edge { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); }
-  .card--edge:hover { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
+  /* .card--edge (the green edge and its hover): in global.css, shared with the blog and news lists */
   /* the whole article card opens the article: the title's link covers the card */
   .card--edge .card__link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
   .card--edge .card__text { -webkit-line-clamp: 2; } /* at most two lines (Mina 2026-11-29) */

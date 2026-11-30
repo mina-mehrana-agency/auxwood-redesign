@@ -254,6 +254,11 @@ p { margin: 0; }
 
 .card { position: relative; display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+/* the green edge of the home page's article cards, on the blog and news lists too (Mina 2026-11-30) */
+.card--edge { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); }
+.card--edge:hover { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
+html[data-theme='dark'] .card--edge { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.25), var(--shadow); }
+html[data-theme='dark'] .card--edge:hover { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.4), var(--shadow-lg); }
 .card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--sand); }
 .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .card:hover .card__media img { transform: scale(1.045); }
