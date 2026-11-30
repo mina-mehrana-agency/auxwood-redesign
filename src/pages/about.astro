@@ -2,6 +2,7 @@
 // About: words and heading levels from https://auxwood.com/about/
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
+import PageHero from '../components/PageHero.astro';
 import { pageByPath, fa } from '../lib/site';
 const page = pageByPath('/about/')!;
 const U = '/wp-content/uploads/';
@@ -28,22 +29,14 @@ const num = (n: number) => fa(n.toLocaleString('en-US')).replace(/,/g, '٬');
 const quoteMark = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 9c-4.4 1.6-7 5-7 9.6V23h7v-7H9.8c.3-2.6 1.7-4.4 4.2-5.4L13 9Zm13 0c-4.4 1.6-7 5-7 9.6V23h7v-7h-3.2c.3-2.6 1.7-4.4 4.2-5.4L26 9Z" fill="currentColor"/></svg>';
 ---
 <Base title={page.seoTitle} description={page.description} current="/about/">
-  <!-- AUX's pattern behind the first section, as faint as on the home page (Mina 2026-11-30) -->
-  <section class="ab-hero pat">
-    <div class="wrap ab-hero__grid">
-      <div>
-        <ol class="crumbs rv"><li><a href="/">آکس چوب</a></li><li><span>درباره ما</span></li></ol>
-        <div class="ab-titles">
-          <h1 class="rv" style="--d:.05s">درباره ما</h1>
-          <h2 class="vh">درباره ما</h2>
-          <h2 class="ab-en rv">ABOUT US</h2>
-        </div>
-      </div>
-      <div class="ab-fan" data-tilt="8">
-        {photos.map((p, i) => <img src={p} alt="" style={`--i:${i}`} data-depth={String(20 + i * 18)} fetchpriority={i === 1 ? 'high' : undefined} />)}
-      </div>
+  <!-- the inner pages' one first section, which is this page's look (Mina 2026-11-30): its fan of photos as the
+       picture; the headings as they were -->
+  <PageHero title="درباره ما" trail={[{ label: 'آکس چوب', href: '/' }, { label: 'درباره ما' }]}>
+    <Fragment slot="titles"><h2 class="vh">درباره ما</h2><h2 class="phero__en">ABOUT US</h2></Fragment>
+    <div slot="media" class="ab-fan" data-tilt="8">
+      {photos.map((p, i) => <img src={p} alt="" style={`--i:${i}`} data-depth={String(20 + i * 18)} fetchpriority={i === 1 ? 'high' : undefined} />)}
     </div>
-  </section>
+  </PageHero>
 
   <section class="section">
     <div class="wrap ab-story">
@@ -114,12 +107,6 @@ const quoteMark = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 9c-4
 </Base>
 
 <style>
-  .ab-hero { padding: 130px 0 40px; overflow: clip; }
-  .ab-hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-  .ab-titles { display: flex; flex-direction: column; }
-  .ab-titles h1 { order: 2; }
-  .ab-en { font-size: 13px; font-weight: 500; letter-spacing: 0.3em; color: var(--wood); direction: ltr; text-align: right; }
-  .ab-hero h1 { margin-top: 8px; font-size: clamp(34px, 4.4vw, 60px); font-weight: 900; }
   .ab-fan { position: relative; height: 420px; transform-style: preserve-3d; perspective: 1400px; }
   .ab-fan img { position: absolute; top: 50%; left: 50%; width: 46%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow-lg); background: var(--sand);
     translate: calc(-50% + (var(--i) - 1) * 62%) calc(-50% + (var(--i) - 1) * 10%); rotate: calc((var(--i) - 1) * 6deg);
@@ -154,7 +141,7 @@ const quoteMark = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 9c-4
   .ab-video { display: grid; gap: 14px; }
   .ab-video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 24px; background: #111; box-shadow: var(--shadow-lg); }
   @media (max-width: 900px) {
-    .ab-hero__grid, .ab-story, .ab-stats, .ab-team { grid-template-columns: 1fr; }
+    .ab-story, .ab-stats, .ab-team { grid-template-columns: 1fr; }
     .ab-fan { height: 280px; }
     .ab-story__head { position: static; }
     .ab-stats { padding: 28px 22px; }

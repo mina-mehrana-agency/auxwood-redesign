@@ -1,15 +1,22 @@
 ---
-// Inner-page hero: breadcrumbs (from the page's live BreadcrumbList), the page H1, a short lead and a tilted photo.
+// Inner-page hero: one first section for every inner page, in the about page's look (Mina 2026-11-30): AUX's
+// pattern behind, the breadcrumbs (from the page's live BreadcrumbList) and the page H1 on the right, the page's
+// photo as a rounded card on the left. Pages with headings of their own beside the H1 pass them in the "titles"
+// slot (e.g. a hidden H2 and «CONTACT US»), a date and categories in "meta", another picture in "media".
 import { liveCrumbs } from '../lib/seo';
-const { title, lead = '', image = '', imageAlt, crumbs = [], simple = false, eyebrow = '', path = '' } = Astro.props as {
+const { title, lead = '', image = '', imageAlt, crumbs = [], simple = false, eyebrow = '', path = '', trail: given } = Astro.props as {
   title: string; lead?: string; image?: string; imageAlt?: string; crumbs?: { label: string; href?: string }[]; simple?: boolean; eyebrow?: string; path?: string;
+  trail?: { label: string; href?: string }[];
 };
 const live = path ? liveCrumbs(path) : null;
-const trail = live
-  ? live.map((c, i) => (i === live.length - 1 ? { label: c.label } : { label: c.label, href: c.href }))
-  : [{ label: 'آکس چوب', href: '/' }, ...crumbs, { label: title }];
+const trail = given
+  ?? (live
+    ? live.map((c, i) => (i === live.length - 1 ? { label: c.label } : { label: c.label, href: c.href }))
+    : [{ label: 'آکس چوب', href: '/' }, ...crumbs, { label: title }]);
+const hasMedia = Astro.slots.has('media') || (!!image && !simple);
+const long = title.length > 28;
 ---
-<section class:list={['phero', { 'phero--simple': simple || !image }]}>
+<section class:list={['phero', 'pat', { 'phero--simple': !hasMedia, 'phero--long': long }]}>
   <div class="wrap">
     <div class="phero__grid">
       <div class="rv">
@@ -17,11 +24,15 @@ const trail = live
           {trail.map((c) => <li>{c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</li>)}
         </ol>
         {eyebrow && <p class="eyebrow" style="margin-bottom:12px">{eyebrow}</p>}
-        {title && <h1>{title}</h1>}
+        <div class="phero__titles">
+          {title && <h1>{title}</h1>}
+          <slot name="titles" />
+        </div>
+        {Astro.slots.has('meta') && <div class="phero__meta"><slot name="meta" /></div>}
         {lead && <p class="phero__lead">{lead}</p>}
         <div class="phero__actions"><slot name="actions" /></div>
       </div>
-      {image && !simple && (
+      {Astro.slots.has('media') ? <slot name="media" /> : image && !simple && (
         <div class="phero__media rv" style="--d:.12s">
           <div class="stack-back" aria-hidden="true"></div>
           <div class="tilt" data-tilt="7">

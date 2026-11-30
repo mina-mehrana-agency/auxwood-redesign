@@ -221,15 +221,26 @@ p { margin: 0; }
   .nav__cta { display: none !important; }
 }
 
-/* ---------- page hero (inner pages) ---------- */
-.phero { position: relative; padding: 120px 0 0; }
+/* ---------- page hero (inner pages) ----------
+   One first section for every inner page, in the about page's look (Mina 2026-11-30: «سکشن اول در صفحات غیراصلی
+   شبیه به هم نیستن», she chose «مثل درباره ما»): AUX's faint pattern behind (.pat), the breadcrumbs and a big
+   title on the right, the page's photo as a rounded card on the left (the about page: its fan of photos); a page
+   without a photo has the same band with the words only. Long titles (articles) a size smaller. */
+.phero { position: relative; padding: 130px 0 44px; overflow: clip; }
 .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 18px; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
 .crumbs li:not(:last-child)::after { content: '/'; margin-inline-start: 6px; opacity: 0.5; }
 .crumbs a:hover { color: var(--wood); }
-.phero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; }
-.phero h1 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.35; }
+.phero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; min-height: 160px; }
+.phero__titles { display: flex; flex-direction: column; }
+.phero__titles h1 { order: 2; }
+.phero h1 { margin-top: 8px; font-size: clamp(34px, 4.4vw, 60px); font-weight: 900; line-height: 1.3; }
+.phero--long:not(.phero--simple) h1 { font-size: clamp(26px, 2.9vw, 40px); line-height: 1.5; } /* only beside a photo (half the width) */
+.phero__en { font-size: 13px; font-weight: 500; letter-spacing: 0.3em; color: var(--wood); direction: ltr; text-align: right; }
+.phero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; color: var(--muted); font-size: 14px; }
+.phero__meta .chip { background: var(--wood-soft); color: var(--wood); }
 .phero__lead { margin-top: 18px; font-size: 17px; line-height: 2; color: var(--ink-2); text-align: justify; }
 .phero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.phero__actions:empty { display: none; }
 .phero__media { position: relative; perspective: 1400px; }
 .phero__media .tilt { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4 / 3; background: var(--sand); }
 .phero__media .tilt img { width: 100%; height: 100%; object-fit: cover; }
@@ -237,8 +248,8 @@ p { margin: 0; }
 .phero--simple .phero__grid { grid-template-columns: 1fr; }
 .phero--simple h1 { max-width: 900px; }
 @media (max-width: 900px) {
-  .phero { padding-top: 100px; }
-  .phero__grid { grid-template-columns: 1fr; gap: 32px; }
+  .phero { padding-top: 100px; padding-bottom: 28px; }
+  .phero__grid { grid-template-columns: 1fr; gap: 28px; min-height: 0; }
 }
 
 /* 3D tilt helper */

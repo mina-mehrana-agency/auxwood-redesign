@@ -2,6 +2,7 @@
 // Price calculator. Fields, options and show/hide rules copied from the live Forminator form 41951.
 // The live price formula is in src/scripts/price-calc.ts; "save picture" and the price request form go to the Bale bot.
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import { pageByPath } from '../lib/site';
 import { PALETTE } from '../lib/palette';
 const page = pageByPath('/price-calc/')!;
@@ -25,13 +26,10 @@ const numbers = [
 ];
 ---
 <Base title={page.seoTitle} description={page.description} current="/price-calc/">
-  <section class="pc-hero">
-    <div class="wrap">
-      <ol class="crumbs rv"><li><a href="/">آکس چوب</a></li><li><span>محاسبه‌گر قیمت</span></li></ol>
-      <h1 class="rv">محاسبه قیمت</h1>
-      <h2 class="vh">محاسبه قیمت</h2>
-    </div>
-  </section>
+  <!-- the inner pages' one first section (Mina 2026-11-30); the headings as they were -->
+  <PageHero title="محاسبه قیمت" trail={[{ label: 'آکس چوب', href: '/' }, { label: 'محاسبه‌گر قیمت' }]}>
+    <Fragment slot="titles"><h2 class="vh">محاسبه قیمت</h2></Fragment>
+  </PageHero>
   <section class="section" style="padding-top:32px">
     <div class="wrap pc-grid">
       <form class="pc-form" id="pc" onsubmit="event.preventDefault()" novalidate>
@@ -153,8 +151,6 @@ const numbers = [
 </Base>
 
 <style>
-  .pc-hero { padding: 130px 0 0; }
-  .pc-hero h1 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.35; } /* the same size as the other pages' titles (Mina 2026-11-29) */
   .pc-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 32px; align-items: start; }
   .pc-form { display: grid; gap: 14px; }
   .pc-step { margin: 0; padding: 22px 24px 24px; border: 0; border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); transition: opacity 0.3s ease; }
