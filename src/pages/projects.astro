@@ -6,7 +6,6 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Cta from '../components/Cta.astro';
-import Sidebar from '../components/Sidebar.astro';
 import { projects, pageByPath, fa, jdate } from '../lib/site';
 import { livePage } from '../lib/seo';
 const page = pageByPath('/projects/')!;
@@ -71,7 +70,8 @@ const splitLabel = (t: string) => { const i = t.lastIndexOf(' '); return i > 0 ?
   <section class="section pjx" style="padding-top:24px">
     <div class="wrap">
       {top.map((t) => { const T = `h${t.level}` as any; return <T class="vh">{t.text}</T>; })}
-      <div class:list={['pjx-layout', { 'pjx-layout--side': lp.sb }]}>
+      <!-- no designers box beside the list (Mina 2026-11-30: «این سایدبار رو از صفحه پروژه ها حذف کن») -->
+      <div class="pjx-layout">
         <nav class="tl" id="pjTl" aria-label="زمان پروژه‌ها">
           <div class="tl__track">
             <span class="tl__rail" aria-hidden="true"></span>
@@ -131,8 +131,6 @@ const splitLabel = (t: string) => { const i = t.lastIndexOf(' '); return i > 0 ?
             {authors.map((a) => <a href={a} rel="author">{a}</a>)}
           </div>
         </div>
-
-        {lp.sb && <aside class="side pjx-side"><Sidebar /></aside>}
       </div>
     </div>
   </section>
@@ -244,8 +242,6 @@ const splitLabel = (t: string) => { const i = t.lastIndexOf(' '); return i > 0 ?
 
 <style is:global>
   .pjx-layout { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 34px; align-items: start; }
-  .pjx-layout--side { grid-template-columns: 104px minmax(0, 1fr) 250px; }
-  .pjx-side { position: sticky; top: 104px; }
 
   /* ---------- timeline (right, narrow, vertical) ---------- */
   .tl { position: sticky; top: 104px; max-height: calc(100vh - 128px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 8px 0 24px; }
@@ -305,11 +301,10 @@ const splitLabel = (t: string) => { const i = t.lastIndexOf(' '); return i > 0 ?
   .pjc:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
   .pjx-sentinel { height: 1px; }
 
-  @media (max-width: 1180px) { .pjx-layout--side { grid-template-columns: 104px minmax(0, 1fr); } .pjx-side { display: none; } }
   @media (max-width: 1000px) { .pjm__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   /* phone / tablet: the timeline becomes a sticky strip of months under the header */
   @media (max-width: 860px) {
-    .pjx-layout, .pjx-layout--side { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .pjx-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .tl { top: 72px; z-index: 5; max-height: none; overflow-x: auto; overflow-y: hidden; margin-inline: -20px; padding: 10px 20px; background: rgb(243 241 237 / 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
     .tl__track { display: flex; gap: 6px; width: max-content; }
     .tl__rail, .tl__fill { display: none; }
