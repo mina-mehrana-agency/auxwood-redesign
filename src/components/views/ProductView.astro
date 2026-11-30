@@ -3,6 +3,7 @@
 // "محصولات مشابه" / "محصولات مرتبط" / "توضیحات تکمیلی" sections and previous / next products.
 import Base from '../../layouts/Base.astro';
 import Cta from '../Cta.astro';
+import PageHero from '../PageHero.astro';
 import AuxNotice from '../AuxNotice.astro';
 import { products, cabinets, productCats, money, faqify, withAnchors, cardImage, CONTACT, type Product } from '../../lib/site';
 import { livePage, liveCrumbs, liveSections } from '../../lib/seo';
@@ -34,12 +35,11 @@ const pr = range(p as any);
 const productOf = (href: string) => products.find((x) => x.path === href) as any;
 ---
 <Base title={p.name} current={p.path}>
+  <!-- the inner pages' one first section (Mina 2026-11-30): the product's name as the big title there; the name's
+       H2 beside the photos stays in the page's outline, hidden, so it is not shown twice -->
+  <PageHero title={p.name} trail={crumbs.map((c, i) => (i < crumbs.length - 1 ? { label: c.label, href: c.href } : { label: c.label }))} />
   <section class="pd">
     <div class="wrap">
-      <div class="pd__top">
-        <ol class="crumbs">{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</li>)}</ol>
-        <h1 class="pd__h1">{p.name}</h1>
-      </div>
       <div class="pd__grid">
         <div class="pd__gallery rv" data-lb>
           <div class="pd__stage" data-tilt="6">
@@ -56,7 +56,7 @@ const productOf = (href: string) => products.find((x) => x.path === href) as any
           )}
         </div>
         <div class="pd__info rv" style="--d:.1s">
-          <h2 class="pd__name">{p.name}</h2>
+          <h2 class="pd__name vh">{p.name}</h2>
           {pr ? (
             <p class="pd__price"><span class="price">{pr.lo} – {pr.hi}</span><span class="vh">Price range: {pr.lo} through {pr.hi}</span></p>
           ) : p.price > 0 ? <p class="pd__price"><span class="price">{irr(p.price)}</span></p> : null}
@@ -130,7 +130,7 @@ const productOf = (href: string) => products.find((x) => x.path === href) as any
 </script>
 
 <style>
-  .pd { padding: 112px 0 40px; }
+  .pd { padding: 8px 0 40px; }
   .pd__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: start; }
   .pd__gallery { position: sticky; top: 96px; perspective: 1400px; }
   .pd__stage { position: relative; border-radius: 32px; background: #fff; box-shadow: var(--shadow-lg); aspect-ratio: 1; overflow: hidden; }
@@ -146,12 +146,10 @@ const productOf = (href: string) => products.find((x) => x.path === href) as any
      whitened some photos' faint grey backdrop washed out pale products) */
   .pd__thumb img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(1.22); }
   .pd__cat { background: var(--wood-soft); color: var(--wood); margin-bottom: 14px; }
-  .pd__top { margin-bottom: 18px; }
   .pd__meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
   .pd__meta a { color: var(--wood); }
   .tile__price { font-size: 12.5px; color: var(--ink-2); direction: rtl; }
   .tile__call { margin-top: auto; font-size: 12.5px; color: var(--wood); font-weight: 500; }
-  .pd__h1 { font-size: 14px; font-weight: 500; color: var(--muted); }
   .pd__name { font-size: clamp(26px, 3vw, 38px); }
   .pd__nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 22px; }
   .pd__nav a { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); font-size: 13px; }
@@ -170,5 +168,5 @@ const productOf = (href: string) => products.find((x) => x.path === href) as any
   .pd__attrs .chip { background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
   .pd__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
   .pd__desc { max-width: 860px; margin: 72px auto 0; }
-  @media (max-width: 900px) { .pd__grid { grid-template-columns: 1fr; gap: 28px; } .pd__gallery { position: static; } .pd { padding-top: 96px; } }
+  @media (max-width: 900px) { .pd__grid { grid-template-columns: 1fr; gap: 28px; } .pd__gallery { position: static; } }
 </style>

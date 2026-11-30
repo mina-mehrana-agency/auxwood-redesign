@@ -4,6 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import Cta from '../Cta.astro';
 import Promo from '../Promo.astro';
+import PageHero from '../PageHero.astro';
 import { products, cabinets, cabinetCats, cardImage, jdate, type Cabinet } from '../../lib/site';
 import { liveCrumbs, liveSections, livePage } from '../../lib/seo';
 const { item, kind = 'cabinet' } = Astro.props as { item: Cabinet | { title: string; path: string; date: string; images: { src: string; alt: string; thumb?: string }[]; categories?: number[] }; kind?: 'cabinet' | 'project' };
@@ -26,20 +27,14 @@ const authorLink = (livePage(item.path)?.l || []).find((l) => l.startsWith('/aut
 const pcats = (livePage(item.path)?.l || []).filter((l) => l.startsWith('/portfolio_cat/')).map((l) => ({ href: l, label: livePage(l)?.h1 || decodeURIComponent(l.split('/').filter(Boolean).pop() || '') }));
 ---
 <Base title={item.title} description={(item as Cabinet).description} current={item.path}>
-  <section class="gx" data-lb>
-    <div class="wrap">
-      <ol class="crumbs rv">{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</li>)}</ol>
-      <div class="gx__head rv">
-        <h1>{item.title}</h1>
-        <p class="muted">{jdate(item.date)} · {imgs.length.toLocaleString('fa-IR')} تصویر{pcats.map((c) => <> · <a href={c.href}>{c.label}</a></>)}</p>
-      </div>
-      {authorLink && <div class="vh"><a href={authorLink} rel="author">سیما گودرزی</a></div>}
-    </div>
-    {cover && (
-      <div class="gx__cover rv" style="--d:.08s">
-        <div class="wrap"><div class="gx__frame" data-tilt="3"><img src={cover} alt={imgs[0].alt || item.title} fetchpriority="high" /></div></div>
-      </div>
-    )}
+  <!-- the photos are one lightbox group, the first one in the first section's card -->
+  <div data-lb>
+  <!-- the inner pages' one first section (Mina 2026-11-30: the project pages had their own); the first photo whole -->
+  <PageHero title={item.title} trail={crumbs.map((c, i) => (i < crumbs.length - 1 ? { label: c.label, href: c.href } : { label: c.label }))} image={cover} imageAlt={imgs[0]?.alt || item.title}>
+    <Fragment slot="meta"><span>{jdate(item.date)} · {imgs.length.toLocaleString('fa-IR')} تصویر</span>{pcats.map((c) => <a class="chip" href={c.href}>{c.label}</a>)}</Fragment>
+  </PageHero>
+  <section class="gx">
+    {authorLink && <div class="vh"><a href={authorLink} rel="author">سیما گودرزی</a></div>}
     <div class="wrap">
       <div class="gx__masonry">
         {imgs.slice(1).map((im, i) => <figure class="rv" style={`--d:${(i % 3) * 0.06}s`}><img src={im.src} alt={im.alt || item.title} loading="lazy" decoding="async" /></figure>)}
@@ -48,6 +43,7 @@ const pcats = (livePage(item.path)?.l || []).filter((l) => l.startsWith('/portfo
       {kind === 'project' && <Promo />}
     </div>
   </section>
+  </div>
   {lists.map((s) => (
     <section class="section--tight">
       <div class="wrap">
@@ -73,14 +69,7 @@ const pcats = (livePage(item.path)?.l || []).filter((l) => l.startsWith('/portfo
   .gx__desc { margin-top: 18px; font-size: 13px; font-weight: 500; color: var(--muted); }
   .gx__tile { background: #fff; } /* plain white behind product photos (Mina 2026-11-29) */
   .gx__tile img { object-fit: contain !important; padding: 12px; }
-  .gx { padding: 112px 0 24px; }
-  .gx__head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
-  .gx__head h1 { font-size: clamp(26px, 3vw, 40px); }
-  .gx__cover { perspective: 1800px; }
-  /* the photos whole and at a sensible size (Mina 2026-11-29: "too big and zoomed in"): the cover fits inside a
-     soft frame instead of filling it, the others sit in even tiles, never cropped nor blown up past their size */
-  .gx__frame { display: grid; place-items: center; height: min(60vh, 560px); padding: 18px; border-radius: 34px; overflow: hidden; box-shadow: var(--shadow-lg); background: #fff; }
-  .gx__frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 18px; cursor: zoom-in; }
+  .gx { padding: 24px 0 24px; }
   .gx__masonry { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 14px; }
   .gx__masonry figure { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: #fff; }
   .gx__masonry img { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); object-fit: contain; cursor: zoom-in; transition: transform 0.8s var(--ease); }

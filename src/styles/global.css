@@ -242,8 +242,9 @@ p { margin: 0; }
 .phero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .phero__actions:empty { display: none; }
 .phero__media { position: relative; perspective: 1400px; }
-.phero__media .tilt { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4 / 3; background: var(--sand); }
-.phero__media .tilt img { width: 100%; height: 100%; object-fit: cover; }
+.phero__media .tilt { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); aspect-ratio: 4 / 3; background: var(--sand); }
+.phero__media .tilt .phero__bg { position: absolute; inset: -8%; width: 116%; height: 116%; max-width: none; object-fit: cover; filter: blur(22px) brightness(0.92) saturate(1.1); }
+.phero__media .tilt .phero__img { position: relative; width: 100%; height: 100%; object-fit: contain; }
 .phero__media .stack-back { position: absolute; inset: 8% -6% -6% 8%; z-index: -1; border-radius: var(--radius); background: linear-gradient(135deg, var(--wood-soft), var(--sand)); transform: rotate(-4deg); }
 .phero--simple .phero__grid { grid-template-columns: 1fr; }
 .phero--simple h1 { max-width: 900px; }

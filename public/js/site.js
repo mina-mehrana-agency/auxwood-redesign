@@ -45,13 +45,13 @@ if (lb) {
   let list = [], at = 0;
   const show = (i) => { at = (i + list.length) % list.length; img.src = list[at].dataset.full || list[at].currentSrc || list[at].src; img.alt = list[at].alt || ''; };
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('.prose .gallery img, .prose figure.solo img, [data-lb] img');
+    const t = e.target.closest('.prose .gallery img, .prose figure.solo img, [data-lb] img:not([aria-hidden="true"])');
     if (!t) return;
     // a product page's small pictures only change the big one (Mina 2026-11-29: they must not open)
     if (t.closest('.pd__thumb')) return;
     e.preventDefault();
     const group = t.closest('[data-lb], .gallery') || t.closest('.prose');
-    list = [...group.querySelectorAll('img')];
+    list = [...group.querySelectorAll('img:not([aria-hidden="true"])')];
     show(list.indexOf(t));
     lb.classList.add('is-open');
   });

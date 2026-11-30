@@ -35,8 +35,11 @@ const long = title.length > 28;
       {Astro.slots.has('media') ? <slot name="media" /> : image && !simple && (
         <div class="phero__media rv" style="--d:.12s">
           <div class="stack-back" aria-hidden="true"></div>
+          <!-- the whole photo, never cut (Mina 2026-11-30: «تصویر اول این پروژه نصفه هست»): it sits whole in the card,
+               the same photo blurred fills the rest -->
           <div class="tilt" data-tilt="7">
-            <img src={image} alt={imageAlt ?? title} fetchpriority="high" />
+            <img class="phero__bg" src={image} alt="" aria-hidden="true" decoding="async" />
+            <img class="phero__img" src={image} alt={imageAlt ?? title} fetchpriority="high" />
           </div>
         </div>
       )}

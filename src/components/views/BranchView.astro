@@ -4,6 +4,7 @@
 import QRCode from 'qrcode';
 import Base from '../../layouts/Base.astro';
 import Cta from '../Cta.astro';
+import PageHero from '../PageHero.astro';
 import { fa } from '../../lib/site';
 import { liveCrumbs, livePage } from '../../lib/seo';
 type Branch = {
@@ -43,20 +44,19 @@ const icon = {
 };
 ---
 <Base title={seoTitle || b.name} description={description} current={b.path}>
+  <!-- the inner pages' one first section (Mina 2026-11-30): the name and its chips there, the card under it -->
+  <PageHero title={b.name} trail={crumbs.map((c, i) => (i < crumbs.length - 1 ? { label: c.label, href: c.href } : { label: c.label }))}>
+    <Fragment slot="meta">
+      {b.code && <span class="chip">کدهمکار {b.code}</span>}
+      {b.projects.length > 0 && <span class="chip">{fa(b.projects.length)} پروژه</span>}
+      {photos > 0 && <span class="chip">{fa(photos)} تصویر</span>}
+    </Fragment>
+  </PageHero>
   <section class="bp">
     <div class="wrap">
-      <ol class="crumbs rv">{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</li>)}</ol>
       <div class="bp-card rv">
         <div class="bp-id">
           {b.logo && <img class="bp-logo" src={b.logo.src} alt={b.logo.alt} width="120" height="120" fetchpriority="high" />}
-          <div>
-            <h1>{b.name}</h1>
-            <p class="bp-meta">
-              {b.code && <span class="chip">کدهمکار {b.code}</span>}
-              {b.projects.length > 0 && <span class="chip">{fa(b.projects.length)} پروژه</span>}
-              {photos > 0 && <span class="chip">{fa(photos)} تصویر</span>}
-            </p>
-          </div>
         </div>
         <div class="bp-contact">
           {b.masked && (
@@ -124,14 +124,11 @@ const icon = {
 </Base>
 
 <style>
-  .bp { padding: 112px 0 0; }
+  .bp { padding: 8px 0 0; }
   .bp-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 28px; align-items: center; padding: 22px 24px; border-radius: 32px; background: linear-gradient(135deg, #fff, #f2f7ec); box-shadow: var(--shadow-lg); overflow: hidden; isolation: isolate; }
   .bp-card::after { content: ''; position: absolute; inset: auto -80px -120px auto; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(closest-side, rgb(156 194 112 / 0.18), transparent); z-index: -1; }
   .bp-id { display: flex; align-items: center; gap: 20px; min-width: 0; }
   .bp-logo { flex: none; width: 112px; height: 112px; border-radius: 28px; object-fit: cover; background: var(--sand); box-shadow: 0 0 0 4px #fff, var(--shadow); }
-  .bp h1 { font-size: clamp(24px, 2.6vw, 34px); }
-  .bp-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .bp-meta .chip { background: var(--wood-soft); color: var(--wood); }
   .bp-contact { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .bp-contact .btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .bp-soc svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
