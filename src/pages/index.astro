@@ -705,6 +705,9 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
     .help.duo::before { top: 24px; height: 420px; }        /* photos 48–428px, the words start at 468px */
     .pillars.duo::before { bottom: 24px; height: 460px; }  /* photos end 48px above the bottom, the cards 40px above them */
     .team.duo::before { bottom: 20px; height: calc((100vw - 52px) / 2 * 4 / 3 + 56px + 56px + 40px); } /* covers the higher photo's top and the name boxes */
+    /* under the latest articles as much room as above them (Mina 2026-11-30): 40 + 48 px above (the news' bottom
+       padding and this section's top one), 48 px of its own and 40 px of the footer's margin below (was 96) */
+    :global(.footer) { margin-top: 40px; }
   }
 
   /* Team */
