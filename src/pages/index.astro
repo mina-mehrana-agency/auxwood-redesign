@@ -592,7 +592,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   /* AUX's brand pattern (the double-line AUX mark in thin outline, as on AUX's own product photos) behind the
      projects ring and the order steps (Mina 2026-11-26), faint (half strength, Mina: fainter); it fades out at the
      section's top and bottom */
-  .ringsec::before, .process__pin::before, .pat::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5; background: url('/home/aux-pattern.svg') 50% 0 / 560px 420px repeat;
+  .ringsec::before, .process__pin::before, .pat::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5; background: url('/home/aux-pattern-riz.svg') 50% 0 / 112px auto repeat; /* AUX's own pattern (Mina 2026-11-30) */
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
   /* the same behind the FAQ, the customers' words, the news and the articles (Mina 2026-11-26); on its
      own ::after, below a charcoal half panel (.duo::before, z -1) */
@@ -711,6 +711,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   }
 
   /* ---------- dark theme (Mina 2026-11-30): this page's own light surfaces at night ---------- */
+  /* the numbers in the buttons' light green at night (Mina 2026-11-30) */
+  :global(html[data-theme='dark']) .stat__n { background-image: linear-gradient(135deg, #d6ecbf, var(--btn)); }
   :global(html[data-theme='dark']) .hero__stats > div { background: linear-gradient(160deg, rgb(40 41 45 / 0.72), rgb(30 31 35 / 0.5)); }
   :global(html[data-theme='dark']) .feat__icon { background: rgb(30 31 35 / 0.72); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 12px 28px -12px rgb(0 0 0 / 0.6); }
   :global(html[data-theme='dark']) .logos__track img { filter: grayscale(1) invert(1); opacity: 0.6; }
@@ -719,6 +721,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   :global(html[data-theme='dark']) .step.is-on { background: rgb(255 255 255 / 0.06); box-shadow: 0 0 0 1px rgb(169 207 132 / 0.35), var(--shadow); }
   :global(html[data-theme='dark']) .process__frame { background: var(--surface); }
   @media (max-width: 900px) { :global(html[data-theme='dark']) .step.is-on { background: #1d1e22; } }
+  :global(html[data-theme='dark']) .ringsec::before, :global(html[data-theme='dark']) .process__pin::before, :global(html[data-theme='dark']) .pat::after { filter: invert(1); } /* the pattern light at night */
   :global(html[data-theme='dark']) .quote, :global(html[data-theme='dark']) .newsrow { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.25), var(--shadow); }
 
   /* Team */
