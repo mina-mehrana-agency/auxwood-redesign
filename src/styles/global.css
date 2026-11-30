@@ -451,6 +451,23 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 .dlg-x:focus-visible { outline: 2px solid var(--wood); outline-offset: 2px; }
 .dlg-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
+/* ---------- AUX's pattern behind a section (.pat) and the customers' quote cards (.quote) ----------
+   Shared by the home page and the about page (Mina 2026-11-30: «هرجایی از سایت ازش استفاده شده همینجوری بشه»):
+   the pattern faint on its own ::after (below a charcoal half panel, .duo::before at z -1), fading out at the
+   section's top and bottom; the cards with the open FAQ card's green edge and the site's card hover. */
+.pat { position: relative; isolation: isolate; }
+.pat::after { content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: 0.5; background: url('/home/aux-pattern-riz.svg') 50% 0 / 112px auto repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
+html[data-theme='dark'] .pat::after { filter: invert(1); }
+.quote { margin: 0; padding: 32px; border-radius: var(--radius); background: var(--surface); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); color: var(--wood); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.quote:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
+.quote.rv.is-in:hover { transform: translateY(-4px); }
+.quote > svg { display: block; width: 34px; height: 34px; opacity: 0.6; }
+.quote blockquote, .quote h3 { margin: 14px 0 0; color: var(--ink); font-size: 17px; line-height: 2.1; font-weight: 500; }
+.quote figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
+html[data-theme='dark'] .quote { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.25), var(--shadow); }
+html[data-theme='dark'] .quote:hover { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.4), var(--shadow-lg); }
+
 /* ---------- light / dark (Mina 2026-11-30) ----------
    The switch in the header (after milkinside's "UI Elements for OS"): a soft recessed pill; in the light theme its
    knob is a warm glowing light, at night it turns into a clear glass bubble with a rainbow rim. The theme is set on
