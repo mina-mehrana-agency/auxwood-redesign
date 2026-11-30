@@ -255,10 +255,11 @@ p { margin: 0; }
 .card { position: relative; display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 /* the green edge of the home page's article cards, on the blog and news lists too (Mina 2026-11-30) */
-.card--edge { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); }
-.card--edge:hover { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
-html[data-theme='dark'] .card--edge { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.25), var(--shadow); }
-html[data-theme='dark'] .card--edge:hover { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.4), var(--shadow-lg); }
+/* and on every product box (.card--tall: related products, product lists, Mina 2026-11-30) */
+.card--edge, .card--tall { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); }
+.card--edge:hover, .card--tall:hover { box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
+html[data-theme='dark'] .card--edge, html[data-theme='dark'] .card--tall { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.25), var(--shadow); }
+html[data-theme='dark'] .card--edge:hover, html[data-theme='dark'] .card--tall:hover { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.4), var(--shadow-lg); }
 .card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--sand); }
 .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .card:hover .card__media img { transform: scale(1.045); }
@@ -357,7 +358,14 @@ html[data-theme='dark'] .card--edge:hover { box-shadow: 0 0 0 1px rgb(169 207 13
 .side { position: sticky; top: 96px; align-self: start; }
 .toc { padding: 18px; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); font-size: 13.5px; }
 .toc b { display: block; margin-bottom: 8px; font-size: 13px; color: var(--wood); font-weight: 500; }
-.toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; max-height: 56vh; overflow: auto; }
+.toc ol { margin: 0; padding: 0; padding-inline-end: 8px; list-style: none; display: grid; gap: 2px; max-height: 56vh; overflow: auto; }
+/* its scroll bar like the site's other bars (the stories and the months, Mina 2026-11-30): thin, the green thumb on a
+   faint green track, no arrows */
+.toc ol::-webkit-scrollbar { width: 4px; }
+.toc ol::-webkit-scrollbar-track { background: rgb(84 114 49 / 0.16); border-radius: 4px; }
+.toc ol::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #9cc270, var(--wood)); border-radius: 4px; }
+.toc ol::-webkit-scrollbar-button { display: none; height: 0; }
+@supports not selector(::-webkit-scrollbar) { .toc ol { scrollbar-width: thin; scrollbar-color: var(--wood) rgb(84 114 49 / 0.16); } }
 .toc ol a { display: block; padding: 6px 10px; border-radius: 10px; color: var(--ink-2); line-height: 1.7; transition: background 0.2s ease, color 0.2s ease; }
 .toc ol a:hover, .toc ol a.is-on { background: var(--wood-soft); color: var(--wood); }
 .toc .cta-mini { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
