@@ -15,7 +15,11 @@
   --ink: #16171a;
   --ink-2: #3b3e45;
   --muted: #777b83;
-  --line: rgb(22 23 26 / 0.09);
+  --tint: 22 23 26; /* faint tints: dark on the light theme, light on the dark one */
+  --line: rgb(var(--tint) / 0.09);
+  --on-btn: #16171a; /* text on the green buttons, both themes */
+  --on-ink: #ffffff; /* text on an ink (dark at day, light at night) background */
+  --on-wood: #ffffff;
   --wood: #547231; /* site green, darkened for text and buttons (brand #c3dfa4) */
   --wood-2: #9cc270;
   --wood-soft: #e7f0dc;
@@ -53,7 +57,7 @@ h1, h2, h3, h4, h5, h6 { margin: 0; font-weight: 700; line-height: 1.45; letter-
 p { margin: 0; }
 :focus-visible { outline: 2px solid var(--wood); outline-offset: 3px; border-radius: 8px; }
 .vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.skip { position: fixed; top: -60px; right: 16px; z-index: 100; padding: 10px 16px; border-radius: 12px; background: var(--ink); color: #fff; }
+.skip { position: fixed; top: -60px; right: 16px; z-index: 100; padding: 10px 16px; border-radius: 12px; background: var(--ink); color: var(--on-ink); }
 .skip:focus { top: 16px; }
 
 .wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
@@ -83,12 +87,12 @@ p { margin: 0; }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   height: 48px; padding: 0 24px; border-radius: var(--r); border: 0; cursor: pointer;
   font-size: 15px; font-weight: 500; white-space: nowrap;
-  background: var(--btn); color: var(--ink);
+  background: var(--btn); color: var(--on-btn);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
 }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 16px -10px rgb(16 17 20 / 0.28); }
 .btn svg { width: 16px; height: 16px; }
-.btn--wood { background: var(--btn); color: var(--ink); } /* Mina 2026-11-29: no dark green buttons, only her two greens */
+.btn--wood { background: var(--btn); color: var(--on-btn); } /* Mina 2026-11-29: no dark green buttons, only her two greens */
 .btn--light { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--btn-2); }
 .btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--btn-2); }
 .btn--ghost:hover, .btn--light:hover { box-shadow: inset 0 0 0 1.5px var(--btn-2), 0 8px 16px -10px rgb(16 17 20 / 0.28); }
@@ -139,11 +143,11 @@ p { margin: 0; }
 .nav__link svg { width: 9px; height: 9px; opacity: 0.6; transition: transform 0.35s var(--ease); }
 .nav__link[aria-expanded='true'] svg { transform: rotate(180deg); }
 .nav__link[aria-current='page'] { color: var(--wood); }
-.nav__pill { position: absolute; top: 50%; right: 0; height: 38px; border-radius: 999px; background: rgb(22 23 26 / 0.06); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6); opacity: 0; translate: 0 -50%; transition: transform 0.45s var(--ease), width 0.45s var(--ease), opacity 0.25s ease; pointer-events: none; }
+.nav__pill { position: absolute; top: 50%; right: 0; height: 38px; border-radius: 999px; background: rgb(var(--tint) / 0.06); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6); opacity: 0; translate: 0 -50%; transition: transform 0.45s var(--ease), width 0.45s var(--ease), opacity 0.25s ease; pointer-events: none; }
 .nav__pill.is-on { opacity: 1; }
 .nav__tools { display: flex; align-items: center; gap: 6px; flex: none; }
-.icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; border: 0; background: rgb(22 23 26 / 0.05); cursor: pointer; transition: background 0.25s ease; }
-.icon-btn:hover { background: rgb(22 23 26 / 0.1); }
+.icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; border: 0; background: rgb(var(--tint) / 0.05); cursor: pointer; transition: background 0.25s ease; }
+.icon-btn:hover { background: rgb(var(--tint) / 0.1); }
 .icon-btn svg { width: 18px; height: 18px; }
 .nav__burger { display: none; }
 .nav.is-dark { color: #fff; }
@@ -159,12 +163,12 @@ p { margin: 0; }
 .panel.glass { background: linear-gradient(180deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.7)); }
 .panel--small { width: 300px; left: auto; translate: none; padding: 12px; }
 .panel--small a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 14px; border-radius: 14px; font-size: 14px; transition: background 0.2s ease; }
-.panel--small a:hover { background: rgb(22 23 26 / 0.06); }
+.panel--small a:hover { background: rgb(var(--tint) / 0.06); }
 .mega { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)) 260px; gap: 28px; }
 .mega__group .mega__title { margin: 0 0 8px; font-size: 12px; font-weight: 500; color: var(--wood); }
 .mega__group ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--subcols, 1), minmax(0, 1fr)); column-gap: 8px; }
 .mega__group a { display: block; margin: 0 -10px; padding: 5px 10px; border-radius: 10px; font-size: 14px; transition: background 0.2s ease, color 0.2s ease; }
-.mega__group a:hover { background: rgb(22 23 26 / 0.06); color: var(--wood); }
+.mega__group a:hover { background: rgb(var(--tint) / 0.06); color: var(--wood); }
 .mega__group > a.mega__head { font-weight: 700; margin-bottom: 6px; }
 .mega__card { position: relative; display: flex; flex-direction: column; justify-content: end; min-height: 230px; padding: 16px; border-radius: 20px; overflow: hidden; color: #fff; }
 .mega__card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
@@ -179,7 +183,7 @@ p { margin: 0; }
 .search__box input { width: 100%; height: 52px; padding: 0 18px; border: 0; border-radius: 18px; background: rgb(255 255 255 / 0.7); font: inherit; font-size: 16px; outline: none; }
 .search__results { max-height: min(60vh, 520px); overflow: auto; padding: 6px 4px 2px; }
 .search__results a { display: flex; gap: 12px; align-items: center; padding: 8px 10px; border-radius: 14px; font-size: 14px; }
-.search__results a:hover, .search__results a.is-active { background: rgb(22 23 26 / 0.06); }
+.search__results a:hover, .search__results a.is-active { background: rgb(var(--tint) / 0.06); }
 .search__results small { margin-inline-start: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .search__results img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; background: var(--sand); }
 
@@ -422,8 +426,8 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 /* pager / filters */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .filters a, .filters button { height: 38px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--surface); box-shadow: 0 0 0 1px var(--line); font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; transition: background 0.2s ease, color 0.2s ease; }
-.filters a:hover, .filters button:hover { box-shadow: 0 0 0 1px rgb(22 23 26 / 0.2); }
-.filters .is-on { background: var(--btn); color: var(--ink); box-shadow: none; }
+.filters a:hover, .filters button:hover { box-shadow: 0 0 0 1px rgb(var(--tint) / 0.2); }
+.filters .is-on { background: var(--btn); color: var(--on-btn); box-shadow: none; }
 .more { display: flex; justify-content: center; margin-top: 36px; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -446,3 +450,70 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 .dlg-x:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--line), 0 8px 16px -10px rgb(16 17 20 / 0.28); }
 .dlg-x:focus-visible { outline: 2px solid var(--wood); outline-offset: 2px; }
 .dlg-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* ---------- light / dark (Mina 2026-11-30) ----------
+   The switch in the header (after milkinside's "UI Elements for OS"): a soft recessed pill; in the light theme its
+   knob is a warm glowing light, at night it turns into a clear glass bubble with a rainbow rim. The theme is set on
+   <html data-theme> before the page paints (Base.astro), remembered per visitor, the system's choice until then. */
+.theme-tg { --w: 58px; --h: 32px; --k: 24px; position: relative; flex: none; width: var(--w); height: var(--h); padding: 0; border: 0; border-radius: 999px; cursor: pointer; isolation: isolate; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(180deg, #e7e3dc, #f6f4f0);
+  box-shadow: inset 2px 3px 6px rgb(70 56 40 / 0.2), inset -2px -2px 5px rgb(255 255 255 / 0.95), 0 1px 0 rgb(255 255 255 / 0.85), 0 0 0 1px rgb(0 0 0 / 0.035);
+  transition: background 0.6s ease, box-shadow 0.6s ease; }
+.theme-tg::before { /* the light's warm spill on the track */
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at calc(100% - var(--h) / 2) 50%, rgb(255 214 140 / 0.55), rgb(255 214 140 / 0) 70%); transition: opacity 0.6s ease; }
+.theme-tg__knob { position: absolute; top: 50%; right: 4px; width: var(--k); height: var(--k); border-radius: 50%; translate: 0 -50%; transition: transform 0.6s cubic-bezier(0.5, 1.5, 0.45, 1); }
+.theme-tg__knob::before, .theme-tg__knob::after { content: ''; position: absolute; inset: 0; border-radius: 50%; transition: opacity 0.5s ease, transform 0.6s var(--ease); }
+/* the warm light */
+.theme-tg__knob::before {
+  background: radial-gradient(circle at 50% 50%, #fffdf7 0 34%, #ffefc8 54%, #ffd68c 78%, #f2bd5e 100%);
+  box-shadow: 0 0 6px 2px rgb(255 228 165 / 0.95), 0 0 18px 6px rgb(255 196 105 / 0.5), 0 2px 4px rgb(120 80 20 / 0.25); }
+/* the glass bubble: a bright highlight, a clear body and a rainbow rim */
+.theme-tg__knob::after { opacity: 0; transform: scale(0.7);
+  background:
+    radial-gradient(circle at 34% 28%, rgb(255 255 255 / 0.95) 0 9%, rgb(255 255 255 / 0.3) 22%, rgb(255 255 255 / 0.06) 52%, rgb(255 255 255 / 0.2) 100%),
+    conic-gradient(from 200deg, rgb(255 190 220 / 0.55), rgb(185 225 255 / 0.55), rgb(205 255 205 / 0.5), rgb(255 238 180 / 0.55), rgb(255 190 220 / 0.55));
+  -webkit-mask: radial-gradient(circle, #000 0 58%, rgb(0 0 0 / 0.35) 59% 80%, #000 81%); mask: radial-gradient(circle, #000 0 58%, rgb(0 0 0 / 0.35) 59% 80%, #000 81%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6), inset -2px -3px 6px rgb(150 195 255 / 0.3), 0 3px 8px rgb(0 0 0 / 0.5); }
+.theme-tg:hover .theme-tg__knob::before { box-shadow: 0 0 8px 3px rgb(255 228 165 / 1), 0 0 24px 9px rgb(255 196 105 / 0.55), 0 2px 4px rgb(120 80 20 / 0.25); }
+.theme-tg:focus-visible { outline: 2px solid var(--wood); outline-offset: 3px; }
+html[data-theme='dark'] .theme-tg { background: linear-gradient(180deg, #141518, #1f2024); box-shadow: inset 2px 3px 7px rgb(0 0 0 / 0.65), inset -1px -1px 3px rgb(255 255 255 / 0.07), 0 0 0 1px rgb(255 255 255 / 0.08); }
+html[data-theme='dark'] .theme-tg::before { opacity: 0; }
+html[data-theme='dark'] .theme-tg__knob { transform: translateX(calc(var(--k) + 8px - var(--w))); }
+html[data-theme='dark'] .theme-tg__knob::before { opacity: 0; transform: scale(0.6); }
+html[data-theme='dark'] .theme-tg__knob::after { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .theme-tg__knob, .theme-tg__knob::before, .theme-tg__knob::after { transition-duration: 0.01s; } }
+/* the change itself: the new theme spreads out from the switch as a circle (view transitions, where there are) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* the dark theme: the same design at night */
+html[data-theme='dark'] {
+  --bg: #121315;
+  --surface: #1b1c20;
+  --sand: #26251f;
+  --ink: #ecebe6;
+  --ink-2: #c5c4bf;
+  --muted: #9a9ca3;
+  --tint: 255 255 255;
+  --line: rgb(255 255 255 / 0.1);
+  --wood: #a9cf84;
+  --wood-2: #9cc270;
+  --wood-soft: #222c19;
+  --night: #0a0b0c;
+  --night-2: #16171a;
+  --btn-2: #7d9c60;
+  --on-ink: #121315;
+  --on-wood: #16171a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 40px -22px rgb(0 0 0 / 0.8);
+  --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 40px 80px -36px rgb(0 0 0 / 0.9);
+  color-scheme: dark;
+}
+html[data-theme='dark'] .glass { background: linear-gradient(180deg, rgb(34 35 39 / 0.66), rgb(26 27 31 / 0.5)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 -1px 0 rgb(255 255 255 / 0.04), 0 10px 30px rgb(0 0 0 / 0.35); }
+html[data-theme='dark'] .glass::before { background: radial-gradient(140px circle at var(--lx, 30%) var(--ly, 0%), rgb(255 255 255 / 0.4), transparent 70%), linear-gradient(135deg, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.05) 38%, rgb(255 255 255 / 0.03) 62%, rgb(255 255 255 / 0.14)); }
+html[data-theme='dark'] .nav__brand img { filter: none; }
+html[data-theme='dark'] .panel.glass, html[data-theme='dark'] .sheet.glass { background: linear-gradient(180deg, rgb(30 31 35 / 0.95), rgb(25 26 30 / 0.92)); }
+html[data-theme='dark'] .search { background: rgb(0 0 0 / 0.5); }
+html[data-theme='dark'] .search__box input { background: rgb(255 255 255 / 0.08); color: var(--ink); }
+html[data-theme='dark'] .btn--light { background: var(--surface); }
+html[data-theme='dark'] .cta, html[data-theme='dark'] .footer, html[data-theme='dark'] .promo { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.05); }
+html[data-theme='dark'] .prose .promo a.promo__btn, html[data-theme='dark'] .promo a.promo__btn { background: var(--btn); color: var(--on-btn); }

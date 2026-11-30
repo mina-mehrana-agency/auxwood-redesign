@@ -406,7 +406,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .hero__glow { position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 90vh; background: radial-gradient(closest-side, rgb(156 194 112 / 0.22), transparent 70%); pointer-events: none; }
   /* the film fills the whole section behind everything; a soft veil over it melts into the page at the bottom */
   .hero { background: #2b2118; }
-  .hero__veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(24 16 10 / 0.22), rgb(24 16 10 / 0) 30%, rgb(24 16 10 / 0) 72%, rgb(241 239 234 / 0.55) 90%, var(--bg)); }
+  .hero__veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(24 16 10 / 0.22), rgb(24 16 10 / 0) 30%, rgb(24 16 10 / 0) 72%, color-mix(in srgb, var(--bg) 55%, transparent) 90%, var(--bg)); }
   /* the words on a glass panel, the same glass as the header's menu */
   /* hover as on the other pages' tops (their picture leans toward the pointer, data-tilt): the box leans gently,
      no lift (Mina 2026-11-29: the lift did not match the other top sections) */
@@ -485,7 +485,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .feat__card:hover .feat__ph { transform: scale(1.07); }
   .feat__icon { position: absolute; z-index: 1; top: 20px; right: calc(10px + var(--ph) - 27px); display: grid; place-items: center; width: 54px; height: 54px; border-radius: 18px; color: var(--wood);
     background: rgb(255 255 255 / 0.62); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 12px 28px -12px rgb(30 40 20 / 0.45); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5); transition: transform 0.6s var(--ease), background 0.3s ease, color 0.3s ease; }
-  .feat__card:hover .feat__icon { background: #c3dfa4; color: var(--ink); }
+  .feat__card:hover .feat__icon { background: #c3dfa4; color: var(--on-btn); }
   .feat__icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .feat__ico3d { display: block; width: 42px; height: 42px; object-fit: contain; filter: drop-shadow(0 4px 4px rgb(40 28 16 / 0.22)); }
   /* the PVC chip waits empty until the story's doors land in it (set by Stories.astro on large screens) */
@@ -494,7 +494,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .feat__d { position: relative; grid-column: 2; padding: 0; font-size: 14px; color: var(--ink-2); line-height: 2; text-align: justify; }
   .feat__go { position: relative; grid-column: 2; margin: 2px 0 6px; justify-self: end; align-self: end; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); transition: background 0.3s ease, color 0.3s ease, transform 0.4s var(--ease); }
   .feat__go :global(svg) { width: 14px; height: 14px; }
-  .feat__card:hover .feat__go { background: var(--btn); color: var(--ink); transform: translateX(-4px); }
+  .feat__card:hover .feat__go { background: var(--btn); color: var(--on-btn); transform: translateX(-4px); }
   @media (max-width: 860px) { .feat .grid--4 { grid-template-columns: 1fr; } }
   /* large screens: the four cards in one row (Mina 2026-11-26), the photo as a short band on top */
   @media (min-width: 1000px) {
@@ -616,10 +616,10 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   /* the active card wears the open FAQ card's edge (Mina 2026-11-29) */
   .step.is-on { opacity: 1; background: rgb(255 255 255 / 0.7); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow); }
   .step.is-done { opacity: 0.7; }
-  .step__n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--btn); color: var(--ink); font-weight: 700; }
-  .step:not(.is-on) .step__n { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(22 23 26 / 0.25); }
+  .step__n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--btn); color: var(--on-btn); font-weight: 700; }
+  .step:not(.is-on) .step__n { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgb(var(--tint) / 0.25); }
   .step__t { font-size: 15px; line-height: 1.9; padding-top: 6px; }
-  .step__bar { grid-column: 2; height: 2px; border-radius: 2px; background: rgb(22 23 26 / 0.08); overflow: hidden; }
+  .step__bar { grid-column: 2; height: 2px; border-radius: 2px; background: rgb(var(--tint) / 0.08); overflow: hidden; }
   .step__bar i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--wood); margin-inline-start: 0; }
   .process__stage { position: relative; perspective: 1800px; }
   .process__frame { border-radius: 30px; padding: 10px; background: #fff; box-shadow: var(--shadow-lg); transform: rotateY(calc(var(--k, 1) * 14deg)) rotateX(calc(var(--k, 1) * 6deg)) scale(calc(1 - var(--k, 1) * 0.06)); transform-origin: 30% 50%; transition: transform 0.2s linear; }
@@ -679,7 +679,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .walk__steps b { position: relative; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; margin-inline: 4px; border-radius: 50%; background: rgb(28 29 33 / 0.92); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.45); font-size: 12px; font-weight: 700; transition: background 0.3s ease, color 0.3s ease, transform 0.3s var(--ease), box-shadow 0.3s ease; }
   .walk__steps span { padding-inline-end: 8px; font-size: 13px; white-space: nowrap; opacity: 0.62; text-shadow: 0 1px 8px rgb(0 0 0 / 0.6); transition: opacity 0.3s ease; }
   .walk__steps li.is-done b { background: #547231; box-shadow: none; }
-  .walk__steps li.is-on b { background: #c3dfa4; color: var(--ink); box-shadow: 0 0 0 5px rgb(195 223 164 / 0.28); transform: scale(1.12); }
+  .walk__steps li.is-on b { background: #c3dfa4; color: var(--on-btn); box-shadow: 0 0 0 5px rgb(195 223 164 / 0.28); transform: scale(1.12); }
   .walk__steps li.is-on span { opacity: 1; font-weight: 700; font-size: 14px; }
   .walk__steps button:hover span, .walk__steps button:focus-visible span { opacity: 1; }
   .walk__steps button:focus-visible { outline: none; }
@@ -709,6 +709,17 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
        padding and this section's top one), 48 px of its own and 40 px of the footer's margin below (was 96) */
     :global(.footer) { margin-top: 40px; }
   }
+
+  /* ---------- dark theme (Mina 2026-11-30): this page's own light surfaces at night ---------- */
+  :global(html[data-theme='dark']) .hero__stats > div { background: linear-gradient(160deg, rgb(40 41 45 / 0.72), rgb(30 31 35 / 0.5)); }
+  :global(html[data-theme='dark']) .feat__icon { background: rgb(30 31 35 / 0.72); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 12px 28px -12px rgb(0 0 0 / 0.6); }
+  :global(html[data-theme='dark']) .logos__track img { filter: grayscale(1) invert(1); opacity: 0.6; }
+  :global(html[data-theme='dark']) .logos__track img:hover { filter: grayscale(1) invert(1); opacity: 1; }
+  :global(html[data-theme='dark']) .process { background: linear-gradient(180deg, var(--bg), #1a1b1e 18%, #1a1b1e 82%, var(--bg)); }
+  :global(html[data-theme='dark']) .step.is-on { background: rgb(255 255 255 / 0.06); box-shadow: 0 0 0 1px rgb(169 207 132 / 0.35), var(--shadow); }
+  :global(html[data-theme='dark']) .process__frame { background: var(--surface); }
+  @media (max-width: 900px) { :global(html[data-theme='dark']) .step.is-on { background: #1d1e22; } }
+  :global(html[data-theme='dark']) .quote, :global(html[data-theme='dark']) .newsrow { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.25), var(--shadow); }
 
   /* Team */
   .team__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }

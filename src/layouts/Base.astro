@@ -34,7 +34,8 @@ const ver = (f: string) => { try { return createHash('md5').update(readFileSync(
   <link rel="icon" href="/brand/logo-sq.jpg" />
   <link rel="preload" href="/fonts/iransans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/iransans_Bold.woff2" as="font" type="font/woff2" crossorigin />
-  <script is:inline>document.documentElement.classList.add('js')</script>
+  <!-- light / dark before the first paint: the visitor's own choice, else the system's (Mina 2026-11-30) -->
+  <script is:inline>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('aux-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;var m=document.querySelector('meta[name=theme-color]');if(m&&t==='dark')m.content='#121315'})()</script>
   <slot name="head" />
 </head>
 <body>

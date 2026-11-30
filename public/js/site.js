@@ -115,3 +115,39 @@ document.querySelectorAll('[data-filter-for]').forEach((bar) => {
     if (more) more.parentElement.hidden = ![...list.children].some((c) => c.hidden && !c.dataset.filtered);
   });
 });
+
+// Light / dark (Mina 2026-11-30): the header switch. Base.astro already set <html data-theme> before paint; here it
+// flips, remembers the visitor's choice, follows the system until there is one, and the new theme spreads out from
+// the switch as a circle where view transitions exist. Other scripts hear it as a 'themechange' event.
+{
+  const root = document.documentElement;
+  const toggles = [...document.querySelectorAll('[data-theme-toggle]')];
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const sync = () => {
+    const dark = root.dataset.theme === 'dark';
+    toggles.forEach((b) => { b.setAttribute('aria-checked', String(dark)); b.setAttribute('aria-label', dark ? 'حالت روشن' : 'حالت تیره'); });
+    if (meta) meta.content = dark ? '#121315' : '#f3f1ed';
+  };
+  const apply = (t, save) => {
+    root.dataset.theme = t;
+    if (save) { try { localStorage.setItem('aux-theme', t); } catch { /* private mode: this page only */ } }
+    sync();
+    dispatchEvent(new CustomEvent('themechange', { detail: t }));
+  };
+  toggles.forEach((b) => b.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    if (!document.startViewTransition || reduce) { apply(next, true); return; }
+    const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const vt = document.startViewTransition(() => apply(next, true));
+    vt.ready.then(() => root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] },
+      { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
+    )).catch(() => {});
+  }));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    let saved = null; try { saved = localStorage.getItem('aux-theme'); } catch { /* none */ }
+    if (saved !== 'dark' && saved !== 'light') apply(e.matches ? 'dark' : 'light', false);
+  });
+  sync();
+}
