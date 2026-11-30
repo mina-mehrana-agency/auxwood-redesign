@@ -100,7 +100,11 @@ const ic = {
   .ct-apps .chip { background: var(--wood-soft); color: var(--wood); }
   .ct-side { position: sticky; top: 100px; display: grid; gap: 14px; }
   /* the card round the consultation form (the form brings its own inner padding) */
-  .ct-form { padding: 8px; border-radius: 30px; background: var(--surface); box-shadow: var(--shadow-lg); }
+  /* the «ارسال پیام» card: the same green edge and hover as the contact cards (Mina 2026-11-30) */
+  .ct-form { padding: 8px; border-radius: 30px; background: var(--surface); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.35), var(--shadow-lg); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+  .ct-form:hover, .ct-form.rv.is-in:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.45), var(--shadow-lg); }
+  :global(html[data-theme='dark']) .ct-form { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.25), var(--shadow-lg); }
+  :global(html[data-theme='dark']) .ct-form:hover { box-shadow: 0 0 0 1px rgb(169 207 132 / 0.4), var(--shadow-lg); }
   @media (max-width: 900px) { .ct-grid { grid-template-columns: 1fr; } .ct-side { position: static; } }
   @media (max-width: 520px) { .ct-cards { grid-template-columns: 1fr; } }
 </style>
