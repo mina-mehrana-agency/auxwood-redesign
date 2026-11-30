@@ -13,7 +13,9 @@ const story = [
   'یکی از اهداف آکس چوب علاوه بر کسب در آمد، کمک به اقتصاد کشور جهت جلوگیری از خارج شدن ارز می باشد. این امر با ایجاد شغل و حل کردن معضل بیکاری امکان پذیر است به همین دلیل خانواده آکس چوب سالانه تعداد زیادی عضو جدید می پذیرد.',
 ];
 const photos = [U + '2022/07/dark-blue-cabinet.jpg', U + '2022/07/white-wood-cabinet.jpg', U + '2022/07/light-green-cabinet.jpg'];
-const counters = [[355, 'محصولات'], [3600, 'مشتری رضایتمند'], [24250, 'پروژه ها'], [300, 'پرسنل']] as const;
+// the figures as on the home page (Mina 2026-11-30): a 3D icon beside each number (staff = AUX's wooden pegs,
+// Nano Banana Pro in the other icons' style)
+const counters = [[355, 'محصولات', '/home/icons/carving.webp'], [3600, 'مشتری رضایتمند', '/home/icons/customers.webp'], [24250, 'پروژه ها', '/home/icons/projects.webp'], [300, 'پرسنل', '/home/icons/staff.webp']] as const;
 const team = [
   { name: 'ابوذر سهیلی', role: 'مدیر و موسس برند آکس چوب', img: U + '2022/06/abouzar-soheili-ceo.jpg' },
   { name: 'ناصر محمدی', role: 'مدیر تولید ممبران', img: '/team/naser-mohammadi.jpg' }, // same photo as the home team card
@@ -61,7 +63,7 @@ const num = (n: number) => fa(n.toLocaleString('en-US')).replace(/,/g, '٬');
           <p>شرکت آکس چوب مفتخر است طی ۸ سال فعالیت مداوم در عرصه تولید محصولات و مصنوعات چوبی با داشتن ۳۵۵ محصول منبت و ممبران، که در ۲۴۲۵۰ پروژه در تهران و شهرستان ها کار شده، توانسته است نظر ۳۶۰۰ مشتری رضایتمند را جلب کند.</p>
         </div>
         <dl class="ab-stats__grid">
-          {counters.map(([n, l]) => <div class="glass glass--dark"><dt data-count={n}>{num(n)}</dt><dd>{l}</dd></div>)}
+          {counters.map(([n, l, ico]) => <div class="ab-stat"><dt><img class="ab-stat__ico" src={ico} alt="" width="42" height="42" loading="lazy" decoding="async" /><span class="ab-stat__n" data-count={n}>{num(n)}</span></dt><dd>{l}</dd></div>)}
         </dl>
       </div>
     </div>
@@ -128,9 +130,13 @@ const num = (n: number) => fa(n.toLocaleString('en-US')).replace(/,/g, '٬');
   .ab-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 48px; border-radius: 36px; background: radial-gradient(120% 140% at 100% 0%, #1f2b18, var(--night) 60%); color: rgb(255 255 255 / 0.75); }
   .ab-stats__copy p:last-child { margin-top: 12px; line-height: 2.1; text-align: justify; }
   .ab-stats__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
-  .ab-stats__grid > div { padding: 20px; border-radius: 22px; }
-  .ab-stats__grid dt { font-size: 30px; font-weight: 900; color: #fff; }
-  .ab-stats__grid dd { margin: 2px 0 0; font-size: 13px; }
+  /* the home page's figure tiles (as they are at night there): a green edge, a 3D icon, the number in the
+     buttons' light green */
+  .ab-stat { position: relative; padding: 16px 18px 16px; border-radius: 22px; background: linear-gradient(160deg, rgb(40 41 45 / 0.72), rgb(30 31 35 / 0.5)); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.12), 0 14px 26px -20px rgb(0 0 0 / 0.6); }
+  .ab-stats__grid dt { display: flex; align-items: center; gap: 10px; font-size: 30px; font-weight: 900; line-height: 1.2; }
+  .ab-stat__ico { flex: none; width: 42px; height: 42px; object-fit: contain; filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.35)); }
+  .ab-stat__n { background: linear-gradient(135deg, #d6ecbf, var(--btn)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+  .ab-stats__grid dd { margin: 6px 0 0; font-size: 13px; color: rgb(255 255 255 / 0.72); }
   .ab-team { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
   .ab-mark { font-size: clamp(44px, 7vw, 96px); font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px rgb(84 114 49 / 0.4); direction: ltr; text-align: right; margin-bottom: 18px; }
   .ab-people { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-bottom: 44px; }
@@ -150,5 +156,9 @@ const num = (n: number) => fa(n.toLocaleString('en-US')).replace(/,/g, '٬');
     .ab-fan { height: 280px; }
     .ab-story__head { position: static; }
     .ab-stats { padding: 28px 22px; }
+    /* phones: the icon above the number, as on the home page */
+    .ab-stats__grid dt { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 24px; }
+    .ab-stat { padding: 12px 14px; border-radius: 18px; }
+    .ab-stat__ico { width: 34px; height: 34px; }
   }
 </style>
