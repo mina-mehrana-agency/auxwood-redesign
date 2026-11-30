@@ -123,7 +123,9 @@ function update() {
     b.classList.toggle('is-on', on);
     b.setAttribute('aria-pressed', String(on));
   });
-  const next = '/wp-content/uploads/2025/10/' + shapeImg[val('select-1') || 'cabinet'][val('select-4') || 'lshape'];
+  // the plans are this site's own copies (Mina 2026-11-30: on the GitHub preview the forms did not send: a plan
+  // from auxwood.com made the saved picture's canvas cross-origin, so it could not be exported)
+  const next = '/pc/shapes/' + shapeImg[val('select-1') || 'cabinet'][val('select-4') || 'lshape'];
   if (!plan.src.endsWith(next)) plan.src = next;
   picked.innerHTML = items().map((i) => `<div><dt>${i.k}</dt><dd>${i.v}</dd></div>`).join('');
   // Until the first choice the preview stays blurred and the picture cannot be saved.
@@ -224,14 +226,14 @@ const go = document.getElementById('saveGo') as HTMLButtonElement;
 const logo = new Image();
 logo.src = '/brand/logo-white.png';
 
-function compose() {
+function compose(withPlan = true): string {
   const W = 1600, H3 = 1000, band = 190;
   const shot = kitchen!.snapshot(W, H3);
   const c = document.createElement('canvas');
   c.width = W; c.height = H3 + band;
   const g = c.getContext('2d')!;
   g.drawImage(shot, 0, 0);
-  if (plan.complete && plan.naturalWidth) { // the wall-shape plan, bottom right, as on the page
+  if (withPlan && plan.complete && plan.naturalWidth) { // the wall-shape plan, bottom right, as on the page
     const s = 150 / Math.max(plan.naturalWidth, plan.naturalHeight);
     const w = plan.naturalWidth * s, h = plan.naturalHeight * s;
     g.fillStyle = 'rgba(255,255,255,0.9)';
@@ -253,7 +255,8 @@ function compose() {
     if (g.measureText(t).width > W - 360 && row) { g.fillText(row, W - 56, y); row = w; y += 36; } else row = t;
   }
   if (row) g.fillText(row, W - 56, y);
-  return c.toDataURL('image/jpeg', 0.86);
+  // a picture that cannot be exported never stops the form: then it goes without the plan
+  try { return c.toDataURL('image/jpeg', 0.86); } catch { return withPlan ? compose(false) : ''; }
 }
 function download(url: string) {
   const a = document.createElement('a');
