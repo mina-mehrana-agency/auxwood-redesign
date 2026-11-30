@@ -115,7 +115,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
         <h2 class="vh">آکس چوب</h2>
         <div class="hero__actions rv" style="--d:.12s">
           <a class="btn" href="/about/">درباره آکس چوب</a>
-          <a class="btn btn--ghost" href="/projects/">پروژه های آکس چوب</a><!-- the projects page in place of the designers list (Mina 2026-11-29) -->
+          <a class="btn btn--light" href="/projects/">پروژه های آکس چوب</a><!-- the projects page in place of the designers list (Mina 2026-11-29); white with the green edge like the CTA's «تماس با ما» (Mina 2026-11-30) -->
         </div>
         <dl class="hero__stats rv" style="--d:.18s">
           {stats.map((s) => <div><dt><img class="stat__ico" src={s.ico} alt="" width="34" height="34" loading="lazy" decoding="async" /><span class="stat__n" data-count={s.n}>{fa(s.n.toLocaleString('en-US')).replace(/,/g, '٬')}</span></dt><dd>{s.l}</dd></div>)}
