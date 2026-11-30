@@ -895,7 +895,7 @@ export function createKitchen(host) {
 
   // the pattern laid over a saved picture (loaded now, so it is ready when the visitor saves)
   const mark = new Image();
-  mark.src = '/home/aux-pattern.svg';
+  mark.src = '/home/aux-pattern-riz.svg'; // AUX's own pattern (Mina 2026-11-30)
 
   // Picture for saving: render once at a fixed size (at twice the pixels, averaged down), return a canvas.
   function snapshot(w = 1600, h = 1000) {
@@ -910,9 +910,9 @@ export function createKitchen(host) {
     const ctx = out.getContext('2d');
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(renderer.domElement, 0, 0, w, h);
-    // AUX's pattern, faint, over the picture, the same size as on the page (a tile about half the width)
+    // AUX's pattern, faint, over the picture, the same size as on the page (a tile a fifth of the width)
     if (mark.complete && mark.naturalWidth) {
-      const tw = Math.round(w * 0.48), th = Math.round(tw * (mark.naturalHeight / mark.naturalWidth));
+      const tw = Math.round(w * 0.2), th = Math.round(tw * (mark.naturalHeight / mark.naturalWidth));
       const tile = document.createElement('canvas');
       tile.width = tw; tile.height = th;
       tile.getContext('2d').drawImage(mark, 0, 0, tw, th);
