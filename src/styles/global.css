@@ -188,14 +188,20 @@ p { margin: 0; }
 .sheet.glass { background: linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.82)); }
 /* a line under every row of the phone menu except the last one (Mina 2026-11-30: it was missing under «دریافت
    کاتالوگ», the last dropdown, and extra under «تماس با ما», the last row) */
-.sheet details { border-bottom: 1px solid var(--line); }
+.sheet > details { border-bottom: 1px solid var(--line); }
 .sheet summary, .sheet > a { display: flex; align-items: center; justify-content: space-between; padding: 12px 10px; font-weight: 500; list-style: none; cursor: pointer; }
 .sheet summary::-webkit-details-marker { display: none; }
 .sheet summary svg { width: 10px; height: 10px; transition: transform 0.3s var(--ease); }
-.sheet details[open] summary svg { transform: rotate(180deg); }
+.sheet details[open] > summary svg { transform: rotate(180deg); }
 .sheet .sub { padding: 0 10px 12px; display: grid; gap: 2px; }
 .sheet .sub b { margin-top: 8px; font-size: 12px; color: var(--wood); font-weight: 500; }
 .sheet .sub a { padding: 5px 0; font-size: 14px; color: var(--ink-2); }
+/* the groups inside a dropdown («بر اساس جنس», «ممبران», …): closed, opened with a tap (Mina 2026-11-30) */
+.sheet .grp summary { padding: 8px 0; }
+.sheet .grp summary b { margin: 0; font-size: 13px; }
+.sheet .grp summary svg { width: 9px; height: 9px; color: var(--wood); }
+.sheet .grp + .grp { border-top: 1px dashed var(--line); }
+.sheet .grp__list { display: grid; gap: 2px; padding: 0 12px 8px 0; padding-inline: 12px 0; }
 .sheet > a { border-bottom: 1px solid var(--line); }
 .sheet > :last-child { border-bottom: 0; }
 

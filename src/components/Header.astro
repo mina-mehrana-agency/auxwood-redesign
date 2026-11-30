@@ -138,10 +138,15 @@ const productsImage = MENU_IMG.products;
       <div class="sub">
         {m.href !== '#' && <a href={m.href}><strong>{m.label}</strong></a>}
         {m.children!.map((c) => c.children?.length ? (
-          <>
-            {c.href !== '#' ? <a href={c.href}><b>{c.label}</b></a> : <b>{c.label}</b>}
-            {c.children.map((g) => <a href={g.href}>{g.label}</a>)}
-          </>
+          // each group («بر اساس جنس», «ممبران», …) closed until tapped (Mina 2026-11-30); a group with its own
+          // page lists it first, the way the top items do
+          <details class="grp">
+            <summary><b>{c.label}</b><Fragment set:html={chev} /></summary>
+            <div class="grp__list">
+              {c.href !== '#' && <a href={c.href}><strong>{c.label}</strong></a>}
+              {c.children.map((g) => <a href={g.href}>{g.label}</a>)}
+            </div>
+          </details>
         ) : isBale(c.href) ? <a class="sub__bale" href={c.href} target="_blank" rel="noopener"><span>{c.label}</span><Fragment set:html={baleLogo} /></a> : <a href={c.href}>{c.label}</a>)}
       </div>
     </details>
