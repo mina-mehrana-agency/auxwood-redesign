@@ -1,0 +1,194 @@
+---
+// The top of /projects/ (Mina 2026-11-30, after a reel of a tower site): AUX's eight projects of 1405 as the eight
+// floors of one building at dusk (Nano Banana Pro, public/home/tower/). It plays by itself when the page opens: the
+// floors light up, a floor is picked, the camera dives into it, the project's 3D floor plan comes up (made from its
+// own photos), then its photos, and back out to the next floor. Pointing at or tapping anything hands over the
+// controls: a floor opens its plan, the plan opens the photos. No headings here: the page's outline stays as it was.
+import { projects, fa, jdate } from '../lib/site';
+
+const tehranYear = new Intl.DateTimeFormat('en-u-ca-persian', { year: 'numeric', timeZone: 'Asia/Tehran' });
+const yearOf = (iso: string) => tehranYear.formatToParts(new Date(iso + '+03:30')).find((x) => x.type === 'year')?.value;
+const YEAR = '1405';
+// floor 1 = the year's first project, floor 8 = its latest
+const list = projects.filter((p) => yearOf(p.date) === YEAR).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 8);
+const floors = list.map((p, i) => {
+  const num = (p.title.match(/AUX\s*(\d+)/i) || [])[1] || '';
+  return {
+    f: fa(i + 1), t: p.title, u: p.path, d: jdate(p.date), n: fa(p.images.length),
+    plan: `/home/tower/plan-${num}.webp`,
+    im: p.images.map((x) => [x.src, x.thumb || x.src]),
+  };
+});
+// where each floor is on the building photo (2400 x 1340), bottom to top, in % of its height: the line between two
+// floors runs through the middle of the travertine slab; the facade spans 23.73% to 76.27% of the width
+const LINES = [85.352, 76.432, 66.992, 57.487, 48.047, 38.542, 29.102, 19.596, 11.263];
+const band = (i: number) => ({ top: LINES[i + 1], h: LINES[i] - LINES[i + 1] });
+const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
+const arrowR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>';
+const arrowL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>';
+---
+{floors.length > 0 && (
+<section class="tw" id="tower" aria-label={`پروژه های ${fa(YEAR)} آکس چوب`}>
+  <div class="tw__v tw__bld is-on" data-v="bld">
+    <div class="tw__stage">
+      <div class="tw__zoom">
+        <img class="tw__img" src="/home/tower/tower.webp" srcset="/home/tower/tower-1200.webp 1200w, /home/tower/tower.webp 2400w" sizes="(max-width: 700px) 184vw, 100vw" width="2400" height="1340" alt="" fetchpriority="high" decoding="async" />
+        {floors.map((x, i) => { const b = band(i); return (
+          <button class="tw__fl" type="button" data-f={i} style={`top:${b.top}%;height:${b.h}%`} aria-label={`طبقه ${x.f}، ${x.t}`}></button>
+        ); })}
+      </div>
+    </div>
+    <div class="tw__tip" aria-hidden="true">
+      <span class="tw__tip-f"><small>طبقه</small><b></b></span>
+      <span class="tw__tip-b"><span class="tw__tip-t"></span><span class="tw__tip-m"></span></span>
+    </div>
+    <p class="tw__badge"><span>{fa(YEAR)}</span><span>{fa(floors.length)} پروژه</span></p>
+  </div>
+
+  <div class="tw__v tw__plan" data-v="plan" inert>
+    <div class="tw__plan-art"><img class="tw__plan-img" alt="" decoding="async" /></div>
+    <div class="tw__panel glass glass--dark">
+      <span class="tw__chip"></span>
+      <p class="tw__title"></p>
+      <p class="tw__meta"></p>
+      <div class="tw__thumbs"></div>
+      <div class="tw__acts">
+        <button class="btn btn--s" type="button" data-go="photo">مشاهده تصاویر</button>
+        <a class="btn btn--s btn--light tw__page" href="/projects/">صفحه پروژه</a>
+      </div>
+      <button class="tw__back" type="button" data-go="bld"><Fragment set:html={arrowR} />بازگشت به ساختمان</button>
+    </div>
+  </div>
+
+  <div class="tw__v tw__ph" data-v="photo" inert>
+    <div class="tw__ph-bg"></div>
+    <img class="tw__ph-img" alt="" decoding="async" />
+    <img class="tw__ph-img" alt="" decoding="async" />
+    <div class="tw__bar glass glass--dark">
+      <button class="tw__back" type="button" data-go="plan"><Fragment set:html={arrowR} />بازگشت به پلان</button>
+      <p class="tw__bar-t"><span class="tw__bar-name"></span><span class="tw__count"></span></p>
+      <div class="tw__nav">
+        <button class="tw__arr" type="button" data-step="-1" aria-label="تصویر قبلی"><Fragment set:html={arrowR} /></button>
+        <button class="tw__arr" type="button" data-step="1" aria-label="تصویر بعدی"><Fragment set:html={arrowL} /></button>
+      </div>
+      <div class="tw__strip"></div>
+    </div>
+  </div>
+  <script type="application/json" id="twData" set:html={json(floors)}></script>
+</section>
+)}
+
+<style is:global>
+  .tw { --tw-night: #151720; position: relative; overflow: hidden; aspect-ratio: 2400 / 1340; background: var(--tw-night); color: #fff; isolation: isolate; }
+  .tw ~ .phero { padding-top: 48px; } /* (~: a script tag may sit between them) */
+  .tw__v { position: absolute; inset: 0; }
+  .tw__bld { z-index: 0; } .tw__plan { z-index: 1; } .tw__ph { z-index: 2; } /* each view over the one before */
+  .tw__stage { position: absolute; inset: 0; overflow: hidden; }
+  .tw__zoom { position: absolute; inset: 0; transform-origin: 50% 50%; transition: transform 1.15s cubic-bezier(0.65, 0, 0.25, 1), filter 1.15s ease; will-change: transform; }
+  .tw__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tw.is-in .tw__zoom { filter: blur(1.5px) brightness(0.9); }
+
+  /* a floor: the facade's width, lit warm when pointed at (or by the tour) */
+  .tw__fl { position: absolute; left: 23.73%; width: 52.54%; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .tw__fl::before, .tw__fl::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.45s ease; }
+  .tw__fl::before { background: linear-gradient(90deg, rgb(255 206 140 / 0.05), rgb(255 214 150 / 0.34) 22%, rgb(255 226 170 / 0.42) 50%, rgb(255 214 150 / 0.34) 78%, rgb(255 206 140 / 0.05)); mix-blend-mode: screen; }
+  .tw__fl::after { box-shadow: inset 0 0 0 1.5px rgb(255 238 205 / 0.9), 0 0 34px rgb(255 205 130 / 0.45); border-radius: 3px; }
+  .tw__fl:hover::before, .tw__fl:hover::after, .tw__fl.is-lit::before, .tw__fl.is-lit::after, .tw__fl:focus-visible::before, .tw__fl:focus-visible::after { opacity: 1; }
+  .tw__fl.is-wake::before { opacity: 0.85; transition-duration: 0.2s; }
+  .tw__fl:focus-visible { outline: none; }
+
+  /* the floor's card beside the building (as in the reel) */
+  .tw__tip { position: absolute; left: 0; top: 0; z-index: 3; display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 14px; border-radius: 16px; background: rgb(14 15 17 / 0.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.12); pointer-events: none; opacity: 0; transform: translate(var(--tx, 0), calc(var(--ty, 0) + 8px)); transition: opacity 0.3s ease, transform 0.45s var(--ease); white-space: nowrap; }
+  .tw__tip.is-on { opacity: 1; transform: translate(var(--tx, 0), var(--ty, 0)); }
+  .tw__tip-f { display: grid; justify-items: center; padding-inline-end: 14px; border-inline-end: 1px solid rgb(255 255 255 / 0.18); line-height: 1; }
+  .tw__tip-f small { font-size: 11px; color: rgb(255 255 255 / 0.6); }
+  .tw__tip-f b { font-size: 30px; font-weight: 800; margin-top: 4px; }
+  .tw__tip-b { display: grid; gap: 4px; }
+  .tw__tip-t { font-size: 15px; font-weight: 700; }
+  .tw__tip-m { font-size: 12px; color: rgb(255 255 255 / 0.66); }
+  .tw__badge { position: absolute; z-index: 2; inset-inline-start: max(20px, calc((100% - var(--wrap, 1268px)) / 2)); bottom: 28px; display: flex; gap: 8px; margin: 0; }
+  .tw__badge span { padding: 6px 14px; border-radius: 999px; background: rgb(14 15 17 / 0.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 13px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
+  .tw__badge span:first-child { background: var(--btn); color: var(--ink); font-weight: 700; }
+
+  /* the plan and the photos come up over the building */
+  .tw__plan, .tw__ph { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s linear 0.6s; }
+  .tw__plan.is-on, .tw__ph.is-on { opacity: 1; visibility: visible; transition: opacity 0.6s ease 0.35s, visibility 0s; }
+  .tw__plan { background: radial-gradient(70% 80% at 42% 50%, #1d2130, var(--tw-night) 70%); }
+  .tw__plan-art { position: absolute; inset: 0 0 0 0; inset-inline-start: 380px; display: grid; place-items: center; }
+  .tw__plan-img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.18); filter: blur(8px); opacity: 0; transition: transform 1.2s var(--ease), filter 1s ease, opacity 0.8s ease; -webkit-mask: radial-gradient(75% 75% at 50% 50%, #000 60%, transparent 100%); mask: radial-gradient(75% 75% at 50% 50%, #000 60%, transparent 100%); }
+  .tw__plan.is-on .tw__plan-img { transform: none; filter: none; opacity: 1; transition-delay: 0.35s; }
+  .tw__plan.is-out .tw__plan-img { transform: scale(1.4); filter: blur(6px); opacity: 0; transition-delay: 0s; }
+  .tw .tw__panel { position: absolute; z-index: 2; inset-inline-start: max(20px, calc((100% - var(--wrap, 1268px)) / 2)); top: 50%; width: 340px; padding: 26px 24px 22px; border-radius: 26px; transform: translateY(-50%); display: grid; gap: 12px; color: #fff; }
+  .tw__plan .tw__panel { opacity: 0; translate: 16px 0; transition: opacity 0.5s ease, translate 0.7s var(--ease); }
+  .tw__plan.is-on .tw__panel { opacity: 1; translate: 0 0; transition-delay: 0.7s; }
+  .tw__chip { justify-self: start; padding: 4px 12px; border-radius: 999px; background: var(--btn); color: var(--ink); font-size: 12.5px; font-weight: 700; }
+  .tw__title { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.3; }
+  .tw__meta { margin: 0; font-size: 13.5px; color: rgb(255 255 255 / 0.7); }
+  .tw__thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 4px; }
+  .tw__thumbs button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: pointer; background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15); transition: transform 0.4s var(--ease), box-shadow 0.3s ease; }
+  .tw__thumbs button:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 2px var(--btn); }
+  .tw__thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tw__acts { display: flex; gap: 8px; margin-top: 6px; }
+  .tw__acts .btn { flex: 1 1 auto; }
+  .tw__back { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; border: 0; background: none; color: rgb(255 255 255 / 0.78); font: inherit; font-size: 13.5px; cursor: pointer; transition: color 0.3s ease; }
+  .tw__back:hover { color: #fff; }
+  .tw__back svg, .tw__arr svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* the photos: the picture whole, its own colours blurred behind it */
+  .tw__ph { background: var(--tw-night); }
+  .tw__ph-bg { position: absolute; inset: -40px; background: center / cover no-repeat; filter: blur(30px) brightness(0.5) saturate(1.2); transition: background-image 0.6s ease; }
+  .tw__ph-img { position: absolute; inset: 24px 24px 132px; width: calc(100% - 48px); height: calc(100% - 156px); object-fit: contain; opacity: 0; transform: scale(1.04); transition: opacity 0.7s ease, transform 1.4s var(--ease); }
+  .tw__ph-img.is-on { opacity: 1; transform: none; }
+  .tw .tw__bar { position: absolute; z-index: 2; inset: auto max(20px, calc((100% - var(--wrap, 1268px)) / 2)) 20px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px 16px; padding: 12px 16px; border-radius: 22px; color: #fff; }
+  .tw__bar-t { margin: 0; display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+  .tw__bar-name { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tw__count { font-size: 12.5px; color: rgb(255 255 255 / 0.66); white-space: nowrap; }
+  .tw__nav { display: flex; gap: 8px; }
+  .tw__arr { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.12); color: #fff; cursor: pointer; transition: background 0.3s ease, transform 0.4s var(--ease); }
+  .tw__arr:hover { background: rgb(255 255 255 / 0.22); transform: translateY(-2px); }
+  .tw__strip { grid-column: 1 / -1; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+  .tw__strip::-webkit-scrollbar { display: none; }
+  .tw__strip button { flex: none; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; cursor: pointer; opacity: 0.55; background: rgb(255 255 255 / 0.08); transition: opacity 0.3s ease, box-shadow 0.3s ease; }
+  .tw__strip button.is-on { opacity: 1; box-shadow: 0 0 0 2px var(--btn); }
+  .tw__strip button:hover { opacity: 1; }
+  .tw__strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  @media (max-width: 1000px) {
+    .tw .tw__panel { width: 300px; padding: 20px 18px 18px; }
+    .tw__plan-art { inset-inline-start: 320px; }
+    .tw__title { font-size: 22px; }
+  }
+  /* phones: the whole building across the screen under the header, the sky above it; plan above its card */
+  @media (max-width: 700px) {
+    .tw { aspect-ratio: auto; height: calc(184vw * 1340 / 2400 + 64px); background: linear-gradient(90deg, rgb(91 152 217), rgb(64 129 197) 50%, rgb(53 118 184)); }
+    .tw ~ .phero { padding-top: 32px; }
+    .tw__stage { inset: 64px auto auto 50%; width: 184vw; height: calc(184vw * 1340 / 2400); transform: translateX(-50%); overflow: visible; }
+    .tw__img { -webkit-mask: linear-gradient(transparent, #000 36px); mask: linear-gradient(transparent, #000 36px); }
+    .tw__badge { bottom: 14px; }
+    .tw__badge span { padding: 4px 11px; font-size: 12px; }
+    .tw__tip { padding: 8px 12px 8px 10px; gap: 10px; }
+    .tw__tip-f b { font-size: 22px; }
+    .tw__tip-t { font-size: 13px; }
+    .tw__plan-art { inset: 64px 0 auto 0; height: calc(100% - 64px - 150px); } /* under the header, above the card */
+    .tw .tw__panel { inset: auto 12px 12px; width: auto; top: auto; transform: none; padding: 14px 14px 12px; gap: 8px; border-radius: 20px; }
+    .tw__title { font-size: 18px; }
+    .tw__meta { font-size: 12px; }
+    .tw__thumbs { display: none; }
+    .tw__acts { margin-top: 2px; }
+    .tw__back { padding: 2px; font-size: 12.5px; }
+    .tw__ph-img { inset: 72px 12px 76px; width: calc(100% - 24px); height: calc(100% - 148px); }
+    .tw .tw__bar { inset: auto 10px 10px; padding: 8px 10px; gap: 8px; border-radius: 18px; }
+    .tw__bar-name { display: none; }
+    .tw__strip { display: none; }
+    .tw__arr { width: 36px; height: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tw__zoom, .tw__plan-img, .tw__ph-img, .tw__tip { transition-duration: 0.01s !important; }
+  }
+</style>
+
+<script>
+  import { startTower } from '../scripts/projectTower.js';
+  const el = document.getElementById('tower');
+  if (el) startTower(el);
+</script>

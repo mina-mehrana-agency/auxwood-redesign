@@ -6,6 +6,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Cta from '../components/Cta.astro';
+import ProjectTower from '../components/ProjectTower.astro';
 import { projects, pageByPath, fa, jdate } from '../lib/site';
 import { livePage } from '../lib/seo';
 const page = pageByPath('/projects/')!;
@@ -66,6 +67,8 @@ const thumbsOf = (p: P) => p.images.slice(1, 4).map((x) => x.thumb).filter(Boole
 const splitLabel = (t: string) => { const i = t.lastIndexOf(' '); return i > 0 ? [t.slice(0, i), t.slice(i + 1)] : [t, '']; };
 ---
 <Base title={page.seoTitle} description={page.description} current="/projects/">
+  <!-- the year's projects as the floors of one building, before everything else (Mina 2026-11-30) -->
+  <ProjectTower />
   <PageHero title={page.h1 || 'پروژه ها'} path="/projects/" simple />
   <section class="section pjx" style="padding-top:24px">
     <div class="wrap">
