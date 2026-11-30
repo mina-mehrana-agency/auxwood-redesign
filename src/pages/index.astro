@@ -444,12 +444,18 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   @media (max-width: 960px) {
     /* behind the card and the words: the blurred kitchen and walnut table, as before */
     .hero { min-height: 0; padding-top: 110px; flex-direction: column; align-items: stretch; gap: 24px; background: #2b2118 url('/home/hero-plate.webp') 50% 62% / cover no-repeat; }
-    .hero__grid { grid-template-columns: 1fr; gap: 24px; width: 100%; }
+    /* the words on the same side margins as the rest of the page (the .wrap width) */
+    .hero__grid { grid-template-columns: 1fr; gap: 24px; }
     /* the film first as a card, the words under it (Mina 2026-11-29); only the look changes, the H1 stays first in
-       the page; the book (left third of the film) kept in the middle of the card */
-    .hero__scene { position: relative; inset: auto; order: -1; margin-inline: 16px; aspect-ratio: 4 / 3; border-radius: 26px; overflow: hidden; box-shadow: 0 40px 70px -40px rgb(40 28 16 / 0.55); }
-    .hero__film video, .hero__film-after { object-position: 33% 50%; }
-    .hero__copy.glass { padding: 22px 20px 20px; border-radius: 26px; }
+       the page. The card is close on the book (Mina 2026-11-30: "seen from far, the right side empty"): it shows the
+       film's area round the book, x 222-1122 and y 262-937 of 1920x1080, so the film is drawn 2.13 times the card's
+       width and moved up and right */
+    .hero__scene { position: relative; inset: auto; order: -1; width: min(var(--wrap), 100% - 40px); margin-inline: auto; aspect-ratio: 4 / 3; border-radius: 26px; overflow: hidden; box-shadow: 0 40px 70px -40px rgb(40 28 16 / 0.55); }
+    .hero__film video, .hero__film-after { inset: auto; left: -24.67%; top: -38.81%; width: 213.33%; max-width: none; height: 160%; object-fit: cover; }
+    .hero__copy.glass { padding: 22px 18px 20px; border-radius: 26px; }
+    /* the two buttons side by side, sharing the row */
+    .hero__actions { flex-wrap: nowrap; gap: 8px; }
+    .hero__actions .btn { flex: 1 1 auto; justify-content: center; padding-inline: 14px; white-space: nowrap; }
     .hero__stats { gap: 8px; margin-top: 24px; }
     .hero__stats > div { padding: 10px 10px 10px; border-radius: 16px; }
     .hero__stats dt { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 19px; }
