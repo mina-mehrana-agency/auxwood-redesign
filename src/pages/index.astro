@@ -712,6 +712,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   /* the numbers in the buttons' light green at night (Mina 2026-11-30) */
   :global(html[data-theme='dark']) .hero__stats > div { background: linear-gradient(160deg, rgb(40 41 45 / 0.72), rgb(30 31 35 / 0.5)); }
   :global(html[data-theme='dark']) .feat__icon { background: rgb(30 31 35 / 0.72); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 12px 28px -12px rgb(0 0 0 / 0.6); }
+  /* at night the cards are the panel grey (Mina 2026-12-01: «رنگ بکگراند این کارت ها همون طوسی که فرستادم») */
+  :global(html[data-theme='dark']) .feat__card { background: var(--panel); }
   :global(html[data-theme='dark']) .logos__track img { filter: grayscale(1) invert(1); opacity: 0.6; }
   :global(html[data-theme='dark']) .logos__track img:hover { filter: grayscale(1) invert(1); opacity: 1; }
   :global(html[data-theme='dark']) .step.is-on { background: rgb(255 255 255 / 0.06); box-shadow: 0 0 0 1px rgb(169 207 132 / 0.35), var(--shadow); }
