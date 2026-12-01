@@ -75,8 +75,8 @@ const ic = {
   .ct-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: start; column-gap: 12px; row-gap: 2px; padding: 20px; border-radius: 24px; background: var(--surface); box-shadow: 0 0 0 1px var(--edge), var(--shadow); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
   /* the home page's card edge and hover (Mina 2026-11-30): a green edge, lifted 4px with the large shadow */
   .ct-card:hover, .ct-card.rv.is-in:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--edge-hover), var(--shadow-lg); }
-  /* at night the cards and the form are the panel grey (Mina 2026-12-01) */
-  :global(html[data-theme='dark']) .ct-card { background: var(--panel); box-shadow: 0 0 0 1px var(--edge), var(--shadow); }
+  /* at night the form is the panel grey (Mina 2026-12-01); the info cards stay as before (Mina 2026-12-01: «به حالت قبل برگردون») */
+  :global(html[data-theme='dark']) .ct-card { box-shadow: 0 0 0 1px var(--edge), var(--shadow); }
   :global(html[data-theme='dark']) .ct-card:hover { box-shadow: 0 0 0 1px var(--edge-hover), var(--shadow-lg); }
   .ct-card > * { grid-column: 1 / -1; }
   .ct-card > .ct-ic { grid-column: 1; margin-bottom: 0; }
