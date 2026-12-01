@@ -153,11 +153,11 @@ const numbers = [
 <style>
   .pc-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 32px; align-items: start; }
   .pc-form { display: grid; gap: 14px; }
-  .pc-step { margin: 0; padding: 22px 24px 24px; border: 0; border-radius: 26px; background: var(--surface); box-shadow: 0 0 0 1px rgb(79 110 45 / 0.35), var(--shadow); transition: opacity 0.3s ease, transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+  .pc-step { margin: 0; padding: 22px 24px 24px; border: 0; border-radius: 26px; background: var(--surface); box-shadow: 0 0 0 1px var(--edge), var(--shadow); transition: opacity 0.3s ease, transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
   /* the home page's card edge and hover on the steps and the picture card (Mina 2026-11-30) */
-  .pc-step:hover, .pc-step.rv.is-in:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(79 110 45 / 0.5), var(--shadow-lg); }
-  :global(html[data-theme='dark']) .pc-step { box-shadow: 0 0 0 1px rgb(166 200 130 / 0.45), var(--shadow); }
-  :global(html[data-theme='dark']) .pc-step:hover { box-shadow: 0 0 0 1px rgb(166 200 130 / 0.7), var(--shadow-lg); }
+  .pc-step:hover, .pc-step.rv.is-in:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--edge-hover), var(--shadow-lg); }
+  :global(html[data-theme='dark']) .pc-step { box-shadow: 0 0 0 1px var(--edge), var(--shadow); }
+  :global(html[data-theme='dark']) .pc-step:hover { box-shadow: 0 0 0 1px var(--edge-hover), var(--shadow-lg); }
   .pc-step.is-off { opacity: 0.45; pointer-events: none; }
   /* a missing answer: a Persian note right under it, the card's edge in red (Mina 2026-11-29: not the browser's
      English bubble) */
@@ -183,7 +183,7 @@ const numbers = [
   .seg--swatch label, .seg--swatch span { width: 100%; }
   .seg--swatch span { flex-direction: column; justify-content: flex-start; gap: 7px; height: auto; padding: 12px 8px 11px; border-radius: 16px; background: transparent; box-shadow: none; font-size: 12px; font-weight: 500; line-height: 1.4; text-align: center; color: var(--ink-2); }
   .seg--swatch label:hover span { background: var(--bg); }
-  .seg--swatch input:checked + span { background: var(--bg); color: var(--ink); box-shadow: 0 0 0 1px rgb(79 110 45 / 0.35); } /* the home cards' thin green edge (Mina 2026-11-29) */
+  .seg--swatch input:checked + span { background: var(--bg); color: var(--ink); box-shadow: 0 0 0 1px var(--edge); } /* the home cards' thin green edge (Mina 2026-11-29) */
   .sw { width: 34px; height: 34px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), inset 0 -6px 10px rgb(0 0 0 / 0.1), inset 0 5px 8px rgb(255 255 255 / 0.25); transition: transform 0.2s ease; }
   .sw--wood { background: repeating-linear-gradient(100deg, rgb(0 0 0 / 0.1) 0 2px, transparent 2px 7px), repeating-linear-gradient(95deg, rgb(255 255 255 / 0.08) 0 1px, transparent 1px 11px), var(--c); }
   .seg--swatch input:checked + span .sw { transform: scale(1.08); }
@@ -200,10 +200,10 @@ const numbers = [
   .island { margin-top: 14px; }
   .island + .num { margin-top: 10px; max-width: 50%; }
   .pc-sum { position: sticky; top: 96px; }
-  .pc-card { padding: 14px; border-radius: 30px; display: grid; gap: 14px; background: var(--surface); box-shadow: 0 0 0 1px rgb(79 110 45 / 0.35), var(--shadow-lg); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
-  .pc-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(79 110 45 / 0.5), var(--shadow-lg); }
-  :global(html[data-theme='dark']) .pc-card { box-shadow: 0 0 0 1px rgb(166 200 130 / 0.45), var(--shadow-lg); }
-  :global(html[data-theme='dark']) .pc-card:hover { box-shadow: 0 0 0 1px rgb(166 200 130 / 0.7), var(--shadow-lg); }
+  .pc-card { padding: 14px; border-radius: 30px; display: grid; gap: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--edge), var(--shadow-lg); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+  .pc-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--edge-hover), var(--shadow-lg); }
+  :global(html[data-theme='dark']) .pc-card { box-shadow: 0 0 0 1px var(--edge), var(--shadow-lg); }
+  :global(html[data-theme='dark']) .pc-card:hover { box-shadow: 0 0 0 1px var(--edge-hover), var(--shadow-lg); }
   .pc-3d { position: relative; height: clamp(320px, calc(100vh - 380px), 600px); border-radius: 22px; overflow: hidden; background: radial-gradient(120% 100% at 50% 0%, #cfd1cc, #a9aca6); }
   .pc-3d :global(canvas) { display: block; width: 100% !important; height: 100% !important; cursor: grab; touch-action: none; }
   .pc-3d :global(canvas:active) { cursor: grabbing; }

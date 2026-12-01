@@ -21,6 +21,8 @@
   --muted: #62645f;
   --tint: 24 26 23; /* faint tints: dark on the light theme, light on the dark one */
   --line: rgb(var(--tint) / 0.12);
+  --edge: rgb(79 110 45 / 0.35); /* the 1px edge of cards and boxes (kit «edge») */
+  --edge-hover: rgb(79 110 45 / 0.5);
   --on-btn: #181a17; /* text on the green buttons */
   --on-ink: #f4f6f2; /* text on an ink (dark at day, light at night) background */
   --on-wood: #ffffff;
@@ -280,10 +282,10 @@ html[data-theme='dark'] { --btn-hover: #d6ecc2; --btn-hover-shadow: 0 10px 22px 
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 /* the green edge of the home page's article cards, on the blog and news lists too (Mina 2026-11-30) */
 /* and on every product box (.card--tall: related products, product lists, Mina 2026-11-30) */
-.card--edge, .card--tall { box-shadow: 0 0 0 1px rgb(79 110 45 / 0.35), var(--shadow); }
-.card--edge:hover, .card--tall:hover { box-shadow: 0 0 0 1px rgb(79 110 45 / 0.5), var(--shadow-lg); }
-html[data-theme='dark'] .card--edge, html[data-theme='dark'] .card--tall { box-shadow: 0 0 0 1px rgb(166 200 130 / 0.45), var(--shadow); }
-html[data-theme='dark'] .card--edge:hover, html[data-theme='dark'] .card--tall:hover { box-shadow: 0 0 0 1px rgb(166 200 130 / 0.7), var(--shadow-lg); }
+.card--edge, .card--tall { box-shadow: 0 0 0 1px var(--edge), var(--shadow); }
+.card--edge:hover, .card--tall:hover { box-shadow: 0 0 0 1px var(--edge-hover), var(--shadow-lg); }
+html[data-theme='dark'] .card--edge, html[data-theme='dark'] .card--tall { box-shadow: 0 0 0 1px var(--edge), var(--shadow); }
+html[data-theme='dark'] .card--edge:hover, html[data-theme='dark'] .card--tall:hover { box-shadow: 0 0 0 1px var(--edge-hover), var(--shadow-lg); }
 .card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--sand); }
 .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .card:hover .card__media img { transform: scale(1.045); }
@@ -404,7 +406,7 @@ html[data-theme='dark'] .card--edge:hover, html[data-theme='dark'] .card--tall:h
 /* FAQ accordion (questions keep their heading level) */
 .faq { display: grid; gap: 10px; }
 .faq details { border-radius: 20px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); transition: box-shadow 0.3s ease; }
-.faq details[open] { box-shadow: 0 0 0 1px rgb(79 110 45 / 0.35), var(--shadow); }
+.faq details[open] { box-shadow: 0 0 0 1px var(--edge), var(--shadow); }
 .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; cursor: pointer; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary > :first-child { font-size: 16px; font-weight: 700; line-height: 1.8; }
@@ -502,14 +504,14 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 /* at night the pattern a little clearer (Mina 2026-11-30): light glyphs, stronger than by day */
 html[data-theme='dark'] .pat::after { filter: invert(1); opacity: 0.85; }
 html[data-theme='dark'] .footer::before { opacity: 0.85; }
-.quote { margin: 0; padding: 32px; border-radius: var(--radius); background: var(--surface); box-shadow: 0 0 0 1px rgb(79 110 45 / 0.35), var(--shadow); color: var(--wood); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
-.quote:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgb(79 110 45 / 0.5), var(--shadow-lg); }
+.quote { margin: 0; padding: 32px; border-radius: var(--radius); background: var(--surface); box-shadow: 0 0 0 1px var(--edge), var(--shadow); color: var(--wood); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.quote:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--edge-hover), var(--shadow-lg); }
 .quote.rv.is-in:hover { transform: translateY(-4px); }
 .quote > svg { display: block; width: 34px; height: 34px; opacity: 0.6; }
 .quote blockquote, .quote h3 { margin: 14px 0 0; color: var(--ink); font-size: 17px; line-height: 2.1; font-weight: 500; }
 .quote figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
-html[data-theme='dark'] .quote { box-shadow: 0 0 0 1px rgb(166 200 130 / 0.45), var(--shadow); }
-html[data-theme='dark'] .quote:hover { box-shadow: 0 0 0 1px rgb(166 200 130 / 0.7), var(--shadow-lg); }
+html[data-theme='dark'] .quote { box-shadow: 0 0 0 1px var(--edge), var(--shadow); }
+html[data-theme='dark'] .quote:hover { box-shadow: 0 0 0 1px var(--edge-hover), var(--shadow-lg); }
 
 /* ---------- light / dark (Mina 2026-11-30) ----------
    The switch in the header (after milkinside's "UI Elements for OS"): a soft recessed pill; in the light theme its
@@ -556,7 +558,10 @@ html[data-theme='dark'] {
   --ink-2: #c2c5c0;
   --muted: #9d9f9a;
   --tint: 244 246 242;
-  --line: rgb(244 246 242 / 0.11);
+  /* at night every border and divider is the same green edge (Mina 2026-12-01: «رنگ بوردر ها را در تمام سایت یکسان کن») */
+  --edge: rgb(166 200 130 / 0.45);
+  --edge-hover: rgb(166 200 130 / 0.7);
+  --line: var(--edge);
   --wood: #a6c882;
   --wood-hover: #c2dfa5;
   --wood-2: #a6c882;
@@ -579,7 +584,8 @@ html[data-theme='dark'] .panel.glass, html[data-theme='dark'] .sheet.glass { bac
 html[data-theme='dark'] .search { background: rgb(0 0 0 / 0.5); }
 html[data-theme='dark'] .search__box input { background: rgb(255 255 255 / 0.08); color: var(--ink); }
 html[data-theme='dark'] .btn--light { background: var(--surface); }
-html[data-theme='dark'] .cta, html[data-theme='dark'] .footer, html[data-theme='dark'] .promo { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.05); }
+html[data-theme='dark'] .cta, html[data-theme='dark'] .footer, html[data-theme='dark'] .promo { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px var(--edge); }
+html[data-theme='dark'] .footer__bottom { border-top-color: var(--edge); }
 /* at night the first section's back card and the mid-page boxes are a lighter grey, so not everything is one dark
    (Mina 2026-12-01: «خیلی همه چیز یکدست تیره هست» → #6c6d6f) */
 html[data-theme='dark'] .phero__media .stack-back { background: #6c6d6f; }
