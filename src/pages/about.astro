@@ -118,7 +118,7 @@ const quoteMark = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 9c-4
   .ab-story { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 64px; }
   .ab-story__head { position: sticky; top: 110px; align-self: start; display: grid; gap: 8px; }
   .ab-story__text { display: grid; gap: 16px; font-size: 16.5px; line-height: 2.1; color: var(--ink-2); text-align: justify; }
-  .ab-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 48px; border-radius: 36px; background: radial-gradient(120% 140% at 100% 0%, #1f2b18, var(--night) 60%); color: rgb(255 255 255 / 0.75); }
+  .ab-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 48px; border-radius: 36px; background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--panel) 78%, #4f6e2d), var(--panel) 60%); color: color-mix(in srgb, var(--on-panel) 78%, transparent); }
   .ab-stats__copy p:last-child { margin-top: 12px; line-height: 2.1; text-align: justify; }
   .ab-stats__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
   /* the home page's figure tiles (as they are at night there): a green edge, a 3D icon, the number in the
@@ -126,7 +126,7 @@ const quoteMark = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 9c-4
   .ab-stat { position: relative; padding: 16px 18px 16px; border-radius: 22px; background: linear-gradient(160deg, rgb(40 41 45 / 0.72), rgb(30 31 35 / 0.5)); box-shadow: 0 0 0 1px rgb(84 114 49 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.12), 0 14px 26px -20px rgb(0 0 0 / 0.6); }
   .ab-stats__grid dt { display: flex; align-items: center; gap: 10px; font-size: 30px; font-weight: 900; line-height: 1.2; }
   .ab-stat__ico { flex: none; width: 42px; height: 42px; object-fit: contain; filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.35)); }
-  .ab-stat__n { background: linear-gradient(135deg, #d6ecbf, var(--btn)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+  .ab-stat__n { color: var(--panel-accent); font-variant-numeric: tabular-nums; }
   .ab-stats__grid dd { margin: 6px 0 0; font-size: 13px; color: rgb(255 255 255 / 0.72); }
   .ab-team { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
   .ab-mark { font-size: clamp(44px, 7vw, 96px); font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px rgb(84 114 49 / 0.4); direction: ltr; text-align: right; margin-bottom: 18px; }

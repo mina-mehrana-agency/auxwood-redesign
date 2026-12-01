@@ -8,23 +8,31 @@
 @font-face { font-family: 'IRANSans'; src: url('/fonts/iransans_Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'IRANSans'; src: url('/fonts/iransans_Black.woff2') format('woff2'); font-weight: 900; font-display: swap; }
 
+/* Colours = the AUX colour kit (Mina 2026-12-01, https://claude.ai/artifact/Xe4LZkPdPBYPcPLbHvoGkw): everything comes
+   from the brand green #c2dfa5, a green scale and a green-tinted grey scale. Text greens are only two per theme:
+   --wood (normal) and --wood-hover. */
 :root {
-  --bg: #f3f1ed;
+  --bg: #f4f6f2;
   --surface: #ffffff;
-  --sand: #e8e2d8;
-  --ink: #16171a;
-  --ink-2: #3b3e45;
-  --muted: #777b83;
-  --tint: 22 23 26; /* faint tints: dark on the light theme, light on the dark one */
-  --line: rgb(var(--tint) / 0.09);
-  --on-btn: #16171a; /* text on the green buttons, both themes */
-  --on-ink: #ffffff; /* text on an ink (dark at day, light at night) background */
+  --raised: #f9fbf8;
+  --sand: #eaece8;
+  --ink: #181a17;
+  --ink-2: #464944;
+  --muted: #62645f;
+  --tint: 24 26 23; /* faint tints: dark on the light theme, light on the dark one */
+  --line: rgb(var(--tint) / 0.12);
+  --on-btn: #181a17; /* text on the green buttons */
+  --on-ink: #f4f6f2; /* text on an ink (dark at day, light at night) background */
   --on-wood: #ffffff;
-  --wood: #547231; /* site green, darkened for text and buttons (brand #c3dfa4) */
-  --wood-2: #9cc270;
-  --wood-soft: #e7f0dc;
-  --night: #0e0f11;
-  --night-2: #17181c;
+  --wood: #4f6e2d; /* the one text green (links, eyebrows, active menu, numbers) */
+  --wood-hover: #3c5621; /* the text green on hover */
+  --wood-2: #87ad5d;
+  --wood-soft: #e6f4d8;
+  --night: #181a17; /* footer */
+  --night-2: #11120f;
+  --panel: #181a17; /* featured panels: «قیمت انواع کابینت», the home photo panels, the contact band */
+  --on-panel: #f4f6f2;
+  --panel-accent: #c2dfa5;
   --radius: 28px;
   --radius-s: 18px;
   --shadow: 0 1px 2px rgb(16 17 20 / 0.04), 0 18px 40px -22px rgb(16 17 20 / 0.28);
@@ -78,9 +86,9 @@ p { margin: 0; }
 
 /* ---------- buttons ---------- */
 /* Mina 2026-11-26: the site's black buttons are AUX's main green, the white ones get a slightly darker green edge */
-:root { --btn: #c2dfa5; --btn-2: #bbd89e; --btn-hover-shadow: 0 8px 16px -10px rgb(16 17 20 / 0.28); }
-/* the buttons' hover shadow is light at night (Mina 2026-12-01: «بجای شدو تیره از شدو روشن», #f9f9f9) */
-html[data-theme='dark'] { --btn-hover-shadow: 0 8px 16px -10px #f9f9f9; }
+:root { --btn: #c2dfa5; --btn-2: #c2dfa5; --btn-hover: #a6c882; --btn-hover-shadow: 0 10px 20px -12px rgb(17 18 15 / 0.35); }
+/* the buttons' hover shadow is light at night (Mina 2026-12-01: «بجای شدو تیره از شدو روشن»), the hover a step lighter */
+html[data-theme='dark'] { --btn-hover: #d6ecc2; --btn-hover-shadow: 0 10px 22px -12px rgb(249 249 249 / 0.45); }
 /* One hover for the whole site (Mina 2026-11-29: "the site has no unity in its hovers"), the header's
    «تماس با ما» as the model: a button rises 2px with a light shadow and keeps its colour; a card rises 4px with
    the deeper shadow; both on the same soft curve (--ease, 0.5s). Corners never change. */
@@ -92,12 +100,14 @@ html[data-theme='dark'] { --btn-hover-shadow: 0 8px 16px -10px #f9f9f9; }
   background: var(--btn); color: var(--on-btn);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
 }
-.btn:hover { transform: translateY(-2px); box-shadow: var(--btn-hover-shadow); }
+.btn:hover { transform: translateY(-2px); box-shadow: var(--btn-hover-shadow); background: var(--btn-hover); }
 .btn svg { width: 16px; height: 16px; }
 .btn--wood { background: var(--btn); color: var(--on-btn); } /* Mina 2026-11-29: no dark green buttons, only her two greens */
 .btn--light { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--btn-2); }
 .btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--btn-2); }
 .btn--ghost:hover, .btn--light:hover { box-shadow: inset 0 0 0 1.5px var(--btn-2), var(--btn-hover-shadow); }
+.btn--ghost:hover { background: var(--wood-soft); }
+.btn--light:hover { background: #fff; }
 .btn--s { --r: 20px; height: 40px; padding: 0 18px; font-size: 14px; }
 .link-arrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; color: var(--wood); }
 .link-arrow svg { width: 14px; height: 14px; transition: transform 0.35s var(--ease); }
@@ -158,7 +168,7 @@ html[data-theme='dark'] { --btn-hover-shadow: 0 8px 16px -10px #f9f9f9; }
 .nav.is-dark .nav__brand img { filter: none; }
 .nav.is-dark .nav__pill { background: rgb(255 255 255 / 0.14); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3); }
 .nav.is-dark .icon-btn { background: rgb(255 255 255 / 0.12); }
-.nav.is-dark .nav__link[aria-current='page'] { color: #c3dfa4; }
+.nav.is-dark .nav__link[aria-current='page'] { color: var(--panel-accent); }
 
 .panel { position: absolute; top: 72px; width: min(var(--wrap), calc(100% - 32px)); left: 50%; translate: -50% 0; border-radius: 28px; padding: 24px; opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.985); transform-origin: 50% 0; transition: opacity 0.28s ease, transform 0.45s var(--ease), visibility 0s linear 0.45s; color: var(--ink); }
 .panel.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity 0.28s ease, transform 0.45s var(--ease), visibility 0s; }
@@ -170,7 +180,7 @@ html[data-theme='dark'] { --btn-hover-shadow: 0 8px 16px -10px #f9f9f9; }
 .mega__group .mega__title { margin: 0 0 8px; font-size: 12px; font-weight: 500; color: var(--wood); }
 .mega__group ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(var(--subcols, 1), minmax(0, 1fr)); column-gap: 8px; }
 .mega__group a { display: block; margin: 0 -10px; padding: 5px 10px; border-radius: 10px; font-size: 14px; transition: background 0.2s ease, color 0.2s ease; }
-.mega__group a:hover { background: rgb(var(--tint) / 0.06); color: var(--wood); }
+.mega__group a:hover { background: rgb(var(--tint) / 0.06); color: var(--wood-hover); }
 .mega__group > a.mega__head { font-weight: 700; margin-bottom: 6px; }
 .mega__card { position: relative; display: flex; flex-direction: column; justify-content: end; min-height: 230px; padding: 16px; border-radius: 20px; overflow: hidden; color: #fff; }
 .mega__card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
@@ -231,7 +241,7 @@ html[data-theme='dark'] { --btn-hover-shadow: 0 8px 16px -10px #f9f9f9; }
 .phero { position: relative; padding: 130px 0 44px; overflow: clip; }
 .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 18px; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
 .crumbs li:not(:last-child)::after { content: '/'; margin-inline-start: 6px; opacity: 0.5; }
-.crumbs a:hover { color: var(--wood); }
+.crumbs a:hover { color: var(--wood-hover); }
 .phero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; min-height: 160px; }
 .phero__titles { display: flex; flex-direction: column; }
 .phero__titles h1 { order: 2; }
@@ -287,11 +297,8 @@ html[data-theme='dark'] .card--edge:hover, html[data-theme='dark'] .card--tall:h
 .card--tall .card__media { aspect-ratio: 3 / 4; background: #fff; } /* plain white behind product photos (Mina 2026-11-29) */
 /* product category grids: the whole product photo, not a zoomed crop (Mina 2026-11-29) */
 .card--tall .card__media img { object-fit: contain; padding: 14px; }
-/* the product box's name area in the site's soft green (Mina 2026-11-30); at night #6c6d6f with soft-green text,
-   white text on hover (Mina 2026-12-01) */
+/* the product box's name area in the kit's soft green (tint) in both themes (Mina 2026-12-01) */
 .card--tall .card__body { background: var(--wood-soft); }
-html[data-theme='dark'] .card--tall .card__body { background: #6c6d6f; --ink: #e7f0dc; --ink-2: rgb(231 240 220 / 0.82); --muted: rgb(231 240 220 / 0.72); --wood: #c2dfa5; color: var(--ink); }
-html[data-theme='dark'] .card--tall:hover .card__body { --ink: #fff; --ink-2: #fff; --muted: #fff; --wood: #fff; }
 .card--sq .card__media { aspect-ratio: 1; }
 .card--flat { box-shadow: none; background: transparent; border-radius: 0; overflow: visible; }
 .card--flat .card__media { border-radius: 22px; }
@@ -307,8 +314,9 @@ html[data-theme='dark'] .card--tall:hover .card__body { --ink: #fff; --ink-2: #f
 .prose h4 { margin-top: 32px; font-size: 18px; color: var(--ink); }
 .prose h5, .prose h6 { margin-top: 28px; font-size: 16px; color: var(--ink); }
 .prose h2:first-child, .prose h3:first-child, .prose h4:first-child { margin-top: 0; }
-.prose a { color: var(--wood); text-decoration: underline; text-decoration-color: rgb(84 114 49 / 0.35); text-underline-offset: 5px; transition: text-decoration-color 0.2s ease; }
+.prose a { color: var(--wood); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--wood) 35%, transparent); text-underline-offset: 5px; transition: text-decoration-color 0.2s ease; }
 .prose a:hover { text-decoration-color: currentColor; }
+.prose a:not(.btn):not(.promo__btn):hover { color: var(--wood-hover); }
 .prose a.imglink { display: block; text-decoration: none; }
 .prose a.btn { color: var(--ink); text-decoration: none; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease; } /* a button inside article text keeps the button look and the site's button hover (Mina 2026-11-29) */
 /* phone numbers inside Persian text read left to right and keep a gap from the word before them */
@@ -336,7 +344,7 @@ html[data-theme='dark'] .card--tall:hover .card__body { --ink: #fff; --ink-2: #f
 .prose table.tbl-even { table-layout: fixed; }
 .prose table.tbl-even th, .prose table.tbl-even td { text-align: center; }
 .prose table.tbl-even td img { display: block; margin-inline: auto; }
-.prose tr.tr-link:hover a.tr-link__a { color: var(--wood); }
+.prose tr.tr-link:hover a.tr-link__a { color: var(--wood-hover); }
 .prose figure.solo { margin-inline: 0; margin-block: 28px; }
 .prose figure.solo img { width: auto; max-width: 100%; max-height: 560px; margin-inline: auto; border-radius: 22px; box-shadow: var(--shadow); background: var(--sand); }
 /* in articles a picture in the text is as wide as the text (Mina 2026-11-29) */
@@ -364,7 +372,7 @@ html[data-theme='dark'] .card--tall:hover .card__body { --ink: #fff; --ink-2: #f
 .prose .tilegrid__item:has(a.imglink) { position: relative; cursor: pointer; }
 .prose .tilegrid__item a.imglink::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 24px; }
 .prose .tilegrid__item:has(a.imglink) > :not(figure) { transition: color 0.2s ease; }
-.prose .tilegrid__item:has(a.imglink):hover > :not(figure) { color: var(--wood); }
+.prose .tilegrid__item:has(a.imglink):hover > :not(figure) { color: var(--wood-hover); }
 .prose .tilegrid__item a.imglink:focus-visible::after { outline: 2px solid var(--wood); outline-offset: 3px; }
 .prose .downloads { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
 .prose .downloads p { margin: 0; }
@@ -387,6 +395,7 @@ html[data-theme='dark'] .card--tall:hover .card__body { --ink: #fff; --ink-2: #f
 @supports not selector(::-webkit-scrollbar) { .toc ol { scrollbar-width: thin; scrollbar-color: var(--wood) rgb(84 114 49 / 0.16); } }
 .toc ol a { display: block; padding: 6px 10px; border-radius: 10px; color: var(--ink-2); line-height: 1.7; transition: background 0.2s ease, color 0.2s ease; }
 .toc ol a:hover, .toc ol a.is-on { background: var(--wood-soft); color: var(--wood); }
+.toc ol a:hover { color: var(--wood-hover); }
 .toc .cta-mini { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
 /* the box buttons are ordinary site buttons: pill shape, same lift on hover */
 .toc .cta-mini .btn { width: 100%; }
@@ -406,7 +415,7 @@ html[data-theme='dark'] .card--tall:hover .card__body { --ink: #fff; --ink-2: #f
 .faq .faq__a { padding: 0 22px 20px; color: var(--ink-2); line-height: 2; text-align: justify; }
 
 /* ---------- CTA band ---------- */
-.cta { position: relative; overflow: hidden; border-radius: 36px; padding: 56px; background: var(--night); color: #fff; isolation: isolate; }
+.cta { position: relative; overflow: hidden; border-radius: 36px; padding: 56px; background: var(--panel); color: var(--on-panel); isolation: isolate; }
 .cta::before, .cta::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; filter: blur(60px); opacity: 0.55; }
 .cta::before { width: 420px; height: 420px; background: #5f8a3a; inset: -160px auto auto -120px; animation: drift 18s ease-in-out infinite alternate; }
 .cta::after { width: 360px; height: 360px; background: #3b4a58; inset: auto -100px -180px auto; animation: drift 22s ease-in-out infinite alternate-reverse; }
@@ -468,13 +477,13 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 }
 
 /* the live "قیمت انواع کابینت" box */
-.promo { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; align-items: center; margin-block: 36px; padding: 14px; border-radius: 28px; background: var(--night); color: rgb(255 255 255 / 0.78); }
+.promo { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; align-items: center; margin-block: 36px; padding: 14px; border-radius: 28px; background: var(--panel); color: rgb(255 255 255 / 0.78); }
 .promo figure.solo { margin: 0 !important; }
 .promo figure.solo img, .promo img { width: 100%; max-height: none; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; box-shadow: none; }
 .promo > div { display: grid; gap: 8px; padding: 10px 8px; }
 .promo p { margin: 0 !important; text-align: start !important; font-size: 15px; line-height: 2; }
-.promo .promo__t { color: #fff; font-size: 20px; font-weight: 700; }
-.prose .promo a.promo__btn, .promo a.promo__btn { display: inline-flex; align-items: center; height: 42px; padding: 0 20px; border-radius: 999px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 500; }
+.promo .promo__t { color: var(--on-panel); font-size: 20px; font-weight: 700; }
+.prose .promo a.promo__btn, .promo a.promo__btn { display: inline-flex; align-items: center; height: 42px; padding: 0 20px; border-radius: 999px; background: var(--btn); color: var(--on-btn); text-decoration: none; font-weight: 500; }
 @media (max-width: 700px) { .promo { grid-template-columns: 1fr; } }
 
 /* the close button in the corner of every form dialog (Mina 2026-11-29: every form on the site can be closed) */
@@ -539,22 +548,26 @@ html[data-theme='dark'] .theme-tg__knob::after { opacity: 1; transform: none; }
 
 /* the dark theme: the same design at night */
 html[data-theme='dark'] {
-  --bg: #121315;
-  --surface: #1b1c20;
-  --sand: #26251f;
-  --ink: #ecebe6;
-  --ink-2: #c5c4bf;
-  --muted: #9a9ca3;
-  --tint: 255 255 255;
-  --line: rgb(255 255 255 / 0.1);
-  --wood: #a9cf84;
-  --wood-2: #9cc270;
-  --wood-soft: #222c19;
-  --night: #0a0b0c;
-  --night-2: #16171a;
-  --btn-2: #7d9c60;
-  --on-ink: #121315;
-  --on-wood: #16171a;
+  --bg: #11120f;
+  --surface: #181a17;
+  --raised: #20221e;
+  --sand: #20221e;
+  --ink: #f4f6f2;
+  --ink-2: #c2c5c0;
+  --muted: #9d9f9a;
+  --tint: 244 246 242;
+  --line: rgb(244 246 242 / 0.11);
+  --wood: #a6c882;
+  --wood-hover: #c2dfa5;
+  --wood-2: #a6c882;
+  --wood-soft: #1f2a15;
+  --night: #181a17;
+  --night-2: #0b0d0a;
+  --panel: #464944;
+  --btn-2: #c2dfa5;
+  --on-btn: #1c2911;
+  --on-ink: #11120f;
+  --on-wood: #11120f;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 40px -22px rgb(0 0 0 / 0.8);
   --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 40px 80px -36px rgb(0 0 0 / 0.9);
   color-scheme: dark;
@@ -567,8 +580,6 @@ html[data-theme='dark'] .search { background: rgb(0 0 0 / 0.5); }
 html[data-theme='dark'] .search__box input { background: rgb(255 255 255 / 0.08); color: var(--ink); }
 html[data-theme='dark'] .btn--light { background: var(--surface); }
 html[data-theme='dark'] .cta, html[data-theme='dark'] .footer, html[data-theme='dark'] .promo { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.05); }
-html[data-theme='dark'] .prose .promo a.promo__btn, html[data-theme='dark'] .promo a.promo__btn { background: var(--btn); color: var(--on-btn); }
 /* at night the first section's back card and the mid-page boxes are a lighter grey, so not everything is one dark
    (Mina 2026-12-01: «خیلی همه چیز یکدست تیره هست» → #6c6d6f) */
 html[data-theme='dark'] .phero__media .stack-back { background: #6c6d6f; }
-html[data-theme='dark'] .promo { background: #6c6d6f; color: rgb(255 255 255 / 0.92); }
