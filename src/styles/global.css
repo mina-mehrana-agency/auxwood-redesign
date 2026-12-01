@@ -502,8 +502,8 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 .pat::after { content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: 0.5; background: url('/home/aux-pattern-riz.svg') 50% 0 / 112px auto repeat;
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
 /* at night the pattern a little clearer (Mina 2026-11-30): light glyphs, stronger than by day */
-html[data-theme='dark'] .pat::after { filter: invert(1); opacity: 0.85; }
-html[data-theme='dark'] .footer::before { opacity: 0.85; }
+html[data-theme='dark'] .pat::after { filter: invert(1); opacity: 1; } /* a touch clearer again (Mina 2026-12-01) */
+html[data-theme='dark'] .footer::before { opacity: 1; }
 .quote { margin: 0; padding: 32px; border-radius: var(--radius); background: var(--surface); box-shadow: 0 0 0 1px var(--edge), var(--shadow); color: var(--wood); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
 .quote:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--edge-hover), var(--shadow-lg); }
 .quote.rv.is-in:hover { transform: translateY(-4px); }
