@@ -114,7 +114,8 @@ const icon = {
 
           <div class="bp-box bp-box--soft rv">
             <h2 class="title title--s">انتقادات و پیشنهادات درباره مجری</h2>
-            {b.complaint && <a class="btn btn--wood" href={b.complaint.href}>{b.complaint.label}</a>}
+            {/* Mina 2026-12-01: the button says «ثبت انتقادات و پیشنهادات» (live: «نمایش فرم ارتباط با آکس چوب») */}
+            {b.complaint && <a class="btn btn--wood" href={b.complaint.href}>ثبت انتقادات و پیشنهادات</a>}
           </div>
         </div>
       </div>
