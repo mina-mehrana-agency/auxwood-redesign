@@ -59,10 +59,10 @@ const titleOf = (kind: string, fallback: string) => {
   .wlist--notes a { display: inline; padding: 0; color: var(--wood); }
   .wlist--notes a:hover { background: none; text-decoration: underline; }
   .wsearch { position: relative; display: flex; align-items: center; }
-  .wsearch input { width: 100%; height: 46px; padding: 0 16px 0 46px; border: 0; border-radius: 14px; background: var(--bg); font: inherit; font-size: 14px; outline: none; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.2s ease; }
+  .wsearch input { width: 100%; height: 46px; padding: 0 18px 0 48px; border: 0; border-radius: 999px; background: var(--bg); font: inherit; font-size: 14px; outline: none; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.2s ease; }
   .wsearch input:focus { box-shadow: inset 0 0 0 1.5px var(--wood); }
   .wsearch input::-webkit-search-cancel-button { display: none; }
-  .wsearch button { position: absolute; left: 5px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: var(--btn); color: var(--on-btn); cursor: pointer; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+  .wsearch button { position: absolute; left: 5px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 999px; background: var(--btn); color: var(--on-btn); cursor: pointer; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
   .wsearch button:hover { transform: translateY(-2px); box-shadow: var(--btn-hover-shadow); } /* the site's one button hover */
   .wsearch svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .wsearch__res { position: absolute; z-index: 5; top: calc(100% + 6px); right: 0; left: 0; max-height: 340px; overflow: auto; padding: 6px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-lg), 0 0 0 1px var(--line); }

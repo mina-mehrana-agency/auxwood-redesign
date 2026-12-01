@@ -95,6 +95,8 @@ export function enhance(html: string) {
     let k = i; const pdfs: string[] = [];
     while (k < blocks.length && isPdf(blocks[k])) pdfs.push(blocks[k++]);
     if (pdfs.length >= 2) { out.push(`<div class="downloads">${pdfs.join('')}</div>`); i = k; continue; }
+    // a lone «تماس با ما» link paragraph (a button on the live page) is the site's green button (Mina 2026-12-01)
+    if (/^<p><a href="\/contact-us\/">[^<]+<\/a><\/p>$/.test(blocks[i])) { out.push(blocks[i].replace('<a ', '<a class="btn" ')); i++; continue; }
     out.push(blocks[i].startsWith('<table') ? `<div class="table-wrap">${blocks[i]}</div>` : blocks[i]); i++;
   }
   return out.join('\n');
