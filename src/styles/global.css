@@ -78,7 +78,9 @@ p { margin: 0; }
 
 /* ---------- buttons ---------- */
 /* Mina 2026-11-26: the site's black buttons are AUX's main green, the white ones get a slightly darker green edge */
-:root { --btn: #c2dfa5; --btn-2: #bbd89e; }
+:root { --btn: #c2dfa5; --btn-2: #bbd89e; --btn-hover-shadow: 0 8px 16px -10px rgb(16 17 20 / 0.28); }
+/* the buttons' hover shadow is light at night (Mina 2026-12-01: «بجای شدو تیره از شدو روشن», #f9f9f9) */
+html[data-theme='dark'] { --btn-hover-shadow: 0 8px 16px -10px #f9f9f9; }
 /* One hover for the whole site (Mina 2026-11-29: "the site has no unity in its hovers"), the header's
    «تماس با ما» as the model: a button rises 2px with a light shadow and keeps its colour; a card rises 4px with
    the deeper shadow; both on the same soft curve (--ease, 0.5s). Corners never change. */
@@ -90,12 +92,12 @@ p { margin: 0; }
   background: var(--btn); color: var(--on-btn);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 16px -10px rgb(16 17 20 / 0.28); }
+.btn:hover { transform: translateY(-2px); box-shadow: var(--btn-hover-shadow); }
 .btn svg { width: 16px; height: 16px; }
 .btn--wood { background: var(--btn); color: var(--on-btn); } /* Mina 2026-11-29: no dark green buttons, only her two greens */
 .btn--light { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--btn-2); }
 .btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--btn-2); }
-.btn--ghost:hover, .btn--light:hover { box-shadow: inset 0 0 0 1.5px var(--btn-2), 0 8px 16px -10px rgb(16 17 20 / 0.28); }
+.btn--ghost:hover, .btn--light:hover { box-shadow: inset 0 0 0 1.5px var(--btn-2), var(--btn-hover-shadow); }
 .btn--s { --r: 20px; height: 40px; padding: 0 18px; font-size: 14px; }
 .link-arrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; color: var(--wood); }
 .link-arrow svg { width: 14px; height: 14px; transition: transform 0.35s var(--ease); }
@@ -476,7 +478,7 @@ html:not(.js) .rv { opacity: 1; transform: none; }
 
 /* the close button in the corner of every form dialog (Mina 2026-11-29: every form on the site can be closed) */
 .dlg-x { position: absolute; z-index: 3; top: 14px; left: 14px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
-.dlg-x:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--line), 0 8px 16px -10px rgb(16 17 20 / 0.28); }
+.dlg-x:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--line), var(--btn-hover-shadow); }
 .dlg-x:focus-visible { outline: 2px solid var(--wood); outline-offset: 2px; }
 .dlg-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
@@ -565,3 +567,7 @@ html[data-theme='dark'] .search__box input { background: rgb(255 255 255 / 0.08)
 html[data-theme='dark'] .btn--light { background: var(--surface); }
 html[data-theme='dark'] .cta, html[data-theme='dark'] .footer, html[data-theme='dark'] .promo { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.05); }
 html[data-theme='dark'] .prose .promo a.promo__btn, html[data-theme='dark'] .promo a.promo__btn { background: var(--btn); color: var(--on-btn); }
+/* at night the first section's back card and the mid-page boxes are a lighter grey, so not everything is one dark
+   (Mina 2026-12-01: «خیلی همه چیز یکدست تیره هست» → #6c6d6f) */
+html[data-theme='dark'] .phero__media .stack-back { background: #6c6d6f; }
+html[data-theme='dark'] .promo { background: #6c6d6f; color: rgb(255 255 255 / 0.92); }
