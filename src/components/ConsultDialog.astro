@@ -15,6 +15,7 @@ import ConsultForm from './ConsultForm.astro';
 <style>
   .cdlg { width: min(460px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 28px; background: var(--surface); color: var(--ink); box-shadow: 0 40px 100px -30px rgb(16 17 20 / 0.55); }
   .cdlg::backdrop { background: rgb(16 17 20 / 0.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  :global(html[data-theme='dark']) .cdlg { background: var(--panel); } /* the Bale form popups in the panel grey at night (Mina 2026-12-01) */
 </style>
 
 <script>

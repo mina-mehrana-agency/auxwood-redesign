@@ -230,6 +230,7 @@ const numbers = [
   .pc-actions .btn svg { width: 15px; height: 15px; }
   .pc-dlg { width: min(440px, calc(100% - 32px)); padding: 0; border: 0; border-radius: 28px; background: var(--surface); color: var(--ink); box-shadow: 0 40px 100px -30px rgb(16 17 20 / 0.55); }
   .pc-dlg::backdrop { background: rgb(16 17 20 / 0.42); backdrop-filter: blur(6px); }
+  :global(html[data-theme='dark']) .pc-dlg { background: var(--panel); } /* the Bale form popups in the panel grey at night (Mina 2026-12-01) */
   .pc-dlg__box { display: grid; gap: 10px; padding: 16px 18px 20px; }
   .pc-dlg__thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; background: var(--sand); }
   .pc-dlg__title { margin-top: 6px; font-size: 18px; font-weight: 700; }
