@@ -25,6 +25,9 @@ for (const n of fs.readdirSync(dir)) {
   names.add(e); names.add(e.replace(/%[0-9A-F]{2}/g, (m) => m.toLowerCase()));
 }
 const own = new RegExp(`${before}/(?=(?:${[...names].map(esc).join('|')})(?:[/?#&"'\`)\\s,]|$))`, 'g');
+// 4 inside scripts: the home address with only a query, e.g. the header search's `/?s=…`
+//   (Mina 2026-12-01: it opened the bare github.io domain, a 404)
+const query = new RegExp(`${before}/(?=\\?)`, 'g');
 const robots = /<meta\s+name=["']robots["'][^>]*>/gi;
 const NOINDEX = '<meta name="robots" content="noindex, nofollow">';
 
@@ -42,7 +45,7 @@ let files = 0, hits = 0;
       out = out.replace(robots, () => { c++; return ''; }).replace(/<head(\s[^>]*)?>/i, (m) => { c++; return `${m}${NOINDEX}`; });
     }
     if (n.endsWith('.json')) out = out.replace(/(")\/(?=[^/"])/g, (m, q) => { c++; return `${q}${base}/`; });
-    else out = out.replace(own, (m, q) => { c++; return `${q}${base}/`; });
+    else out = out.replace(own, (m, q) => { c++; return `${q}${base}/`; }).replace(query, (m, q) => { c++; return `${q}${base}/`; });
     if (c) { fs.writeFileSync(p, out); files++; hits += c; }
   }
 })(dir);
