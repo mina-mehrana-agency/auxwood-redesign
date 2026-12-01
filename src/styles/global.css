@@ -15,6 +15,7 @@
   --bg: #f4f6f2;
   --surface: #ffffff;
   --raised: #f9fbf8;
+  --field: #f4f6f2; /* form fields (the page colour by day) */
   --sand: #eaece8;
   --ink: #181a17;
   --ink-2: #464944;
@@ -559,6 +560,7 @@ html[data-theme='dark'] {
   --bg: #11120f;
   --surface: #181a17;
   --raised: #20221e;
+  --field: #373934; /* form fields at night: a step lighter than the page so they are not black (Mina 2026-12-01) */
   --sand: #20221e;
   --ink: #f4f6f2;
   --ink-2: #c2c5c0;
