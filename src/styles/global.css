@@ -331,6 +331,7 @@ html[data-theme='dark'] .card--edge:hover, html[data-theme='dark'] .card--tall:h
 .prose blockquote { margin-inline: 0; padding: 22px 26px; border-radius: 20px; background: var(--wood-soft); color: var(--ink); }
 /* the table fills the column; a narrow screen scrolls it inside its wrapper */
 .prose .table-wrap { overflow-x: auto; border-radius: 18px; box-shadow: 0 0 0 1px var(--line); background: var(--surface); }
+html[data-theme='dark'] .prose .table-wrap:has(tr.tr-link) { background: var(--panel); } /* the designers' table (/branch/) in the panel grey at night (Mina 2026-12-01) */
 .prose table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14.5px; }
 .prose th, .prose td { padding: 12px 16px; text-align: start; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .prose th:empty, .prose td:empty { padding: 0; width: 0; }
