@@ -387,6 +387,8 @@ html[data-theme='dark'] .card--edge:hover, html[data-theme='dark'] .card--tall:h
 .side { position: sticky; top: 96px; align-self: start; }
 .toc { padding: 18px; border-radius: 22px; background: var(--surface); box-shadow: 0 0 0 1px var(--edge), var(--shadow); font-size: 13.5px; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
 .toc:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--edge-hover), var(--shadow-lg); }
+/* at night the contents box is the panel grey like the blog sidebar (Mina 2026-12-01) */
+html[data-theme='dark'] .toc { background: var(--panel); --muted: var(--ink-2); }
 .toc b { display: block; margin-bottom: 8px; font-size: 13px; color: var(--wood); font-weight: 500; }
 .toc ol { margin: 0; padding: 0; padding-inline-end: 8px; list-style: none; display: grid; gap: 2px; max-height: 56vh; overflow: auto; }
 /* its scroll bar like the site's other bars (the stories and the months, Mina 2026-11-30): thin, the green thumb on a
