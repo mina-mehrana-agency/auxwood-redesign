@@ -622,7 +622,9 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .ring:active { cursor: grabbing; }
   .ring__spin { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(calc(var(--w) * -1.62)) rotateX(-5deg) rotateY(var(--a, 0deg)); }
   .ring__card { position: absolute; top: 8%; left: 50%; width: var(--w); height: calc(var(--w) * 1.25); margin: 0 0 0 calc(var(--w) / -2); border-radius: 24px; overflow: hidden; background: var(--sand); box-shadow: 0 30px 60px -30px rgb(16 17 20 / 0.5); transform: rotateY(calc(360deg / var(--n) * var(--i))) translateZ(calc(var(--w) * 1.62)); backface-visibility: hidden; }
-  .ring__link { display: block; height: 100%; cursor: inherit; -webkit-user-drag: none; }
+  /* a photo is a link: the hand shows on it (Mina 2026-12-06); while the ring is dragged, the grabbing hand everywhere */
+  .ring__link { display: block; height: 100%; cursor: pointer; -webkit-user-drag: none; }
+  .ring.is-drag, .ring.is-drag .ring__link { cursor: grabbing; }
   .ring__card img { width: 100%; height: 100%; object-fit: cover; pointer-events: auto; }
   @media (prefers-reduced-motion: reduce) { .ring { height: auto; perspective: none; } .ring__spin { position: static; transform: none; display: flex; gap: 12px; overflow-x: auto; padding: 0 20px; } .ring__card { position: static; margin: 0; transform: none; flex: none; } }
 

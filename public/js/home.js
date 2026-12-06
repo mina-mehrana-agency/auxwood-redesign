@@ -74,10 +74,10 @@ if (ring && !reduce) {
     if (down === null) return;
     if (e.pointerType === 'mouse' && !e.buttons) { up(); return; } // let go outside the ring before it dragged
     const dx = e.clientX - lastX; lastX = e.clientX;
-    if (!moved && Math.abs(e.clientX - down) > 4) { moved = true; ring.setPointerCapture(e.pointerId); }
+    if (!moved && Math.abs(e.clientX - down) > 4) { moved = true; ring.setPointerCapture(e.pointerId); ring.classList.add('is-drag'); }
     v = dx * 0.25; drag += v; render();
   });
-  const up = () => { if (down === null) return; down = null; raf = requestAnimationFrame(inertia); };
+  const up = () => { if (down === null) return; down = null; ring.classList.remove('is-drag'); raf = requestAnimationFrame(inertia); };
   ring.addEventListener('pointerup', up);
   ring.addEventListener('pointercancel', up);
   ring.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); } }, true);
