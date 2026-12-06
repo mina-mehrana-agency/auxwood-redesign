@@ -304,16 +304,16 @@ form.addEventListener('submit', async (e) => {
   if (!isMobile(phone)) { err.textContent = 'شماره موبایل باید ۱۱ رقم باشد و با ۰۹ شروع شود'; err.hidden = false; phoneInput.focus(); return; }
   err.hidden = true; go.disabled = true; go.textContent = '…';
   const image = compose();
-  try {
-    await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        phone, website: (form.elements.namedItem('website') as HTMLInputElement).value, items: items(), page: location.href, image,
-        price: priced && priced.key === choicesKey() ? priced.text : '', // '' = the visitor did not press «محاسبه قیمت» for these choices
-      }),
-    });
-  } catch { /* the visitor still gets the picture */ }
+  // the lead goes out in the background: the picture does not wait for auxwood.com to finish sending it to Bale
+  // (that can take a while, and the button sat on «…» meanwhile; Mina 2026-12-06)
+  fetch(ENDPOINT, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      phone, website: (form.elements.namedItem('website') as HTMLInputElement).value, items: items(), page: location.href, image,
+      price: priced && priced.key === choicesKey() ? priced.text : '', // '' = the visitor did not press «محاسبه قیمت» for these choices
+    }),
+  }).catch(() => { /* the visitor still gets the picture */ });
   download(image);
   go.textContent = 'ذخیره شد ✓';
   setTimeout(() => dlg.close(), 900);

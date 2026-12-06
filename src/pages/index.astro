@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Stories from '../components/Stories.astro';
 import CatalogueJourney from '../components/CatalogueJourney.astro';
 import SiteSearch from '../components/SiteSearch.astro';
-import { home, posts, jdate, fa } from '../lib/site';
+import { home, posts, projects, jdate, fa } from '../lib/site';
 
 const U = '/wp-content/uploads/';
 // Steps of the AUX493 home walk (the rooms of the approved demo) and where each starts, as share of the scroll.
@@ -45,16 +45,18 @@ const pillars = [
   { n: '۰۲', t: 'طراحی', d: 'طراحی منحصر به فرد انواع کابینت های کلاسیک، ممبران، ام دی اف و…' },
   { n: '۰۳', t: 'روکش طبیعی', d: 'تولیدکننده بهترین محصولات کابینت آشپزخانه با روکش طبیعی' },
 ];
+// the ring's photos, each with the project it comes from (found by matching the photos with all 156 projects' galleries);
+// a photo opens its project's page (Mina 2026-12-06). The five with 0 are in no project's gallery: they open /projects/.
 const ring = [
-  ['2026/10/aux-home-c1-black-wood-island.jpg', 'آشپزخانه مدرن مشکی با جزیره و روکش چوب - آکس چوب'],
-  ['2026/10/aux-home-c4-black-marble-white.jpg', 'کابینت مشکی شیاردار با سنگ مرمر - آکس چوب'],
-  ['2026/10/aux-home-c3-classic-mint.jpg', 'کابینت کلاسیک سفید و سبز نعنایی - آکس چوب'],
-  ['2026/10/aux-home-c5-grey-modern-island.jpg', 'آشپزخانه مدرن طوسی با جزیره - آکس چوب'],
-  ['2026/10/aux-home-c6-classic-cream-kitchen.jpg', 'آشپزخانه کلاسیک کرم با جزیره - آکس چوب'],
-  ['2026/10/aux-home-c2-dining-wood-cabinetry.jpg', 'کابینت چوبی و میز ناهارخوری - آکس چوب'],
-  ['2026/10/aux-home-b1-glass-wardrobe.jpg', 'کمد دیواری شیشه‌ای با نورپردازی طلایی - آکس چوب'],
-  ['2026/10/aux-home-a1-classic-white-marble.jpg', 'کابینت کلاسیک سفید با بک‌اسپلش سنگ مرمر مشکی - آکس چوب'],
-].map(([s, a]) => ({ src: U + s, alt: a }));
+  ['2026/10/aux-home-c1-black-wood-island.jpg', 'آشپزخانه مدرن مشکی با جزیره و روکش چوب - آکس چوب', 0],
+  ['2026/10/aux-home-c4-black-marble-white.jpg', 'کابینت مشکی شیاردار با سنگ مرمر - آکس چوب', 0],
+  ['2026/10/aux-home-c3-classic-mint.jpg', 'کابینت کلاسیک سفید و سبز نعنایی - آکس چوب', 0],
+  ['2026/10/aux-home-c5-grey-modern-island.jpg', 'آشپزخانه مدرن طوسی با جزیره - آکس چوب', 0],
+  ['2026/10/aux-home-c6-classic-cream-kitchen.jpg', 'آشپزخانه کلاسیک کرم با جزیره - آکس چوب', 0],
+  ['2026/10/aux-home-c2-dining-wood-cabinetry.jpg', 'کابینت چوبی و میز ناهارخوری - آکس چوب', 42758],
+  ['2026/10/aux-home-b1-glass-wardrobe.jpg', 'کمد دیواری شیشه‌ای با نورپردازی طلایی - آکس چوب', 42521],
+  ['2026/10/aux-home-a1-classic-white-marble.jpg', 'کابینت کلاسیک سفید با بک‌اسپلش سنگ مرمر مشکی - آکس چوب', 42521],
+].map(([s, a, id]) => ({ src: U + s, alt: a as string, href: projects.find((p) => p.id === id)?.path ?? '/projects/' }));
 const steps = [
   'مراجعه به کابینت ساز و طراح در شهری که هستید',
   'انتخاب طرح، جنس، رنگ و سبک مورد نظر برای سفارش از برند اکس چوب',
@@ -212,9 +214,9 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
       <p class="eyebrow">پروژه ها</p>
       <a class="link-arrow" href="/projects/">پروژه ها<Fragment set:html={arrow} /></a>
     </div>
-    <div class="ring" id="ring" data-lb>
+    <div class="ring" id="ring">
       <div class="ring__spin" id="spin">
-        {ring.map((r, i) => <figure class="ring__card" style={`--i:${i};--n:${ring.length}`}><img src={r.src} alt={r.alt} loading="lazy" draggable="false" /></figure>)}
+        {ring.map((r, i) => <figure class="ring__card" style={`--i:${i};--n:${ring.length}`}><a class="ring__link" href={r.href} draggable="false"><img src={r.src} alt={r.alt} loading="lazy" draggable="false" /></a></figure>)}
       </div>
     </div>
   </section>
@@ -623,6 +625,7 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .ring:active { cursor: grabbing; }
   .ring__spin { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(calc(var(--w) * -1.62)) rotateX(-5deg) rotateY(var(--a, 0deg)); }
   .ring__card { position: absolute; top: 8%; left: 50%; width: var(--w); height: calc(var(--w) * 1.25); margin: 0 0 0 calc(var(--w) / -2); border-radius: 24px; overflow: hidden; background: var(--sand); box-shadow: 0 30px 60px -30px rgb(16 17 20 / 0.5); transform: rotateY(calc(360deg / var(--n) * var(--i))) translateZ(calc(var(--w) * 1.62)); backface-visibility: hidden; }
+  .ring__link { display: block; height: 100%; cursor: inherit; -webkit-user-drag: none; }
   .ring__card img { width: 100%; height: 100%; object-fit: cover; pointer-events: auto; }
   @media (prefers-reduced-motion: reduce) { .ring { height: auto; perspective: none; } .ring__spin { position: static; transform: none; display: flex; gap: 12px; overflow-x: auto; padding: 0 20px; } .ring__card { position: static; margin: 0; transform: none; flex: none; } }
 

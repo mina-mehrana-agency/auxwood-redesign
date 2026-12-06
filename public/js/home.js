@@ -68,11 +68,13 @@ if (ring && !reduce) {
   };
   const inertia = () => { v *= 0.94; drag += v; render(); raf = Math.abs(v) > 0.02 ? requestAnimationFrame(inertia) : 0; };
   addEventListener('scroll', render, { passive: true });
-  ring.addEventListener('pointerdown', (e) => { down = e.clientX; lastX = e.clientX; moved = false; v = 0; cancelAnimationFrame(raf); ring.setPointerCapture(e.pointerId); });
+  // the pointer is captured only once it really drags: a plain click stays on the photo, whose link opens its project
+  ring.addEventListener('pointerdown', (e) => { down = e.clientX; lastX = e.clientX; moved = false; v = 0; cancelAnimationFrame(raf); });
   ring.addEventListener('pointermove', (e) => {
     if (down === null) return;
+    if (e.pointerType === 'mouse' && !e.buttons) { up(); return; } // let go outside the ring before it dragged
     const dx = e.clientX - lastX; lastX = e.clientX;
-    if (Math.abs(e.clientX - down) > 4) moved = true;
+    if (!moved && Math.abs(e.clientX - down) > 4) { moved = true; ring.setPointerCapture(e.pointerId); }
     v = dx * 0.25; drag += v; render();
   });
   const up = () => { if (down === null) return; down = null; raf = requestAnimationFrame(inertia); };

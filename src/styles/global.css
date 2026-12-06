@@ -302,6 +302,7 @@ html[data-theme='dark'] .card--edge:hover, html[data-theme='dark'] .card--tall:h
 .card--tall .card__media img { object-fit: contain; padding: 14px; }
 /* the product box's name area in the kit's soft green (tint) in both themes (Mina 2026-12-01) */
 .card--tall .card__body { background: var(--wood-soft); }
+html[data-theme='dark'] .card--tall .card__body { background: var(--panel); } /* the product boxes' title in the panel grey at night, not dark green (Mina 2026-12-06) */
 .card--sq .card__media { aspect-ratio: 1; }
 .card--flat { box-shadow: none; background: transparent; border-radius: 0; overflow: visible; }
 .card--flat .card__media { border-radius: 22px; }
