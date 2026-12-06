@@ -105,8 +105,9 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
         <video id="heroFilm" muted playsinline autoplay preload="auto" tabindex="-1"></video>
         <img class="hero__film-after" alt="" decoding="async" />
         <!-- the theme's film, picked before anything loads (the theme is set in the head): sharp 1920 px (upscaled
-             with Real-ESRGAN from Flow's 720p) on large screens, the light 1376 px file for the phone card -->
-        <script is:inline>(function(){var t=document.documentElement.dataset.theme==='dark'?'dark':'light',s=matchMedia('(max-width: 960px)').matches?'-sm':'',v=document.getElementById('heroFilm'),a=v.nextElementSibling;v.dataset.theme=t;v.poster='/home/hero-film-'+t+'-first.webp';v.src='/home/hero-film-'+t+s+'.mp4';a.src='/home/hero-film-'+t+'-noupper.webp'})()</script>
+             with Real-ESRGAN from Flow's 720p) on large screens, the light 1376 px file for the phone card; played at
+             1.5x (Mina 2026-12-06, "faster"): about 1.9 s. The default rate stays when the theme switch changes the file -->
+        <script is:inline>(function(){var t=document.documentElement.dataset.theme==='dark'?'dark':'light',s=matchMedia('(max-width: 960px)').matches?'-sm':'',v=document.getElementById('heroFilm'),a=v.nextElementSibling;v.defaultPlaybackRate=v.playbackRate=1.5;v.dataset.theme=t;v.poster='/home/hero-film-'+t+'-first.webp';v.src='/home/hero-film-'+t+s+'.mp4';a.src='/home/hero-film-'+t+'-noupper.webp'})()</script>
         <noscript><img class="hero__film-still" src="/home/hero-film-light-last.webp" alt="" /></noscript>
       </div>
     </div>

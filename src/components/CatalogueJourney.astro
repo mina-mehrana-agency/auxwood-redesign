@@ -51,7 +51,7 @@
       video.removeAttribute('autoplay'); video.pause();
       video.poster = file(theme(), '-last.webp');
     } else {
-      // the film is about 3 s (already cut to speed)
+      // the film is 2.9 s, played at 1.5x (set with its file, in the hero): about 1.9 s
       video.play().catch(() => {});
     }
     // the theme switch changes the film too: same moment, same state (playing, or finished on the kitchen)
