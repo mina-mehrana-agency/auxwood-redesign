@@ -70,6 +70,7 @@ function needed(n: string) {
   if (n === 'number-2') return ['linear', 'lshape', 'ushape'].includes(s);
   if (n === 'number-3') return ['lshape', 'ushape'].includes(s);
   if (n === 'number-4') return s === 'ushape';
+  if (n === 'number-1') return val('radio-5') === 'yes'; // with an island its length must be given too (Mina 2026-12-06)
   return false;
 }
 

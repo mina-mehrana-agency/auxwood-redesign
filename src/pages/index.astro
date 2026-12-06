@@ -45,18 +45,15 @@ const pillars = [
   { n: '۰۲', t: 'طراحی', d: 'طراحی منحصر به فرد انواع کابینت های کلاسیک، ممبران، ام دی اف و…' },
   { n: '۰۳', t: 'روکش طبیعی', d: 'تولیدکننده بهترین محصولات کابینت آشپزخانه با روکش طبیعی' },
 ];
-// the ring's photos, each with the project it comes from (found by matching the photos with all 156 projects' galleries);
-// a photo opens its project's page (Mina 2026-12-06). The five with 0 are in no project's gallery: they open /projects/.
-const ring = [
-  ['2026/10/aux-home-c1-black-wood-island.jpg', 'آشپزخانه مدرن مشکی با جزیره و روکش چوب - آکس چوب', 0],
-  ['2026/10/aux-home-c4-black-marble-white.jpg', 'کابینت مشکی شیاردار با سنگ مرمر - آکس چوب', 0],
-  ['2026/10/aux-home-c3-classic-mint.jpg', 'کابینت کلاسیک سفید و سبز نعنایی - آکس چوب', 0],
-  ['2026/10/aux-home-c5-grey-modern-island.jpg', 'آشپزخانه مدرن طوسی با جزیره - آکس چوب', 0],
-  ['2026/10/aux-home-c6-classic-cream-kitchen.jpg', 'آشپزخانه کلاسیک کرم با جزیره - آکس چوب', 0],
-  ['2026/10/aux-home-c2-dining-wood-cabinetry.jpg', 'کابینت چوبی و میز ناهارخوری - آکس چوب', 42758],
-  ['2026/10/aux-home-b1-glass-wardrobe.jpg', 'کمد دیواری شیشه‌ای با نورپردازی طلایی - آکس چوب', 42521],
-  ['2026/10/aux-home-a1-classic-white-marble.jpg', 'کابینت کلاسیک سفید با بک‌اسپلش سنگ مرمر مشکی - آکس چوب', 42521],
-].map(([s, a, id]) => ({ src: U + s, alt: a as string, href: projects.find((p) => p.id === id)?.path ?? '/projects/' }));
+// the ring: a photo from each of the 8 newest projects (AUX507 … AUX500), each opening its project's page
+// (Mina 2026-12-06: recent projects instead of the old home photos); [project id, photo in its gallery], the photo
+// picked to read well in the ring's upright card. Scrolling brings cards 0-2 to the front; AUX506's plain white wardrobe
+// sits on the far side (6th), where it shows only when the ring is dragged (Mina 2026-12-06)
+const ringPicks: [number, number][] = [[43957, 1], [42659, 0], [42796, 3], [42758, 4], [42700, 4], [43226, 0], [42598, 5], [42521, 4]];
+const ring = ringPicks.flatMap(([id, n]) => {
+  const p = projects.find((x) => x.id === id), im = p?.images[n];
+  return p && im ? [{ src: im.src, alt: im.alt || p.title, href: p.path }] : [];
+});
 const steps = [
   'مراجعه به کابینت ساز و طراح در شهری که هستید',
   'انتخاب طرح، جنس، رنگ و سبک مورد نظر برای سفارش از برند اکس چوب',
