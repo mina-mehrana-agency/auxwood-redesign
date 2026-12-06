@@ -96,13 +96,18 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
 
   <!-- 1 · Hero: real AUX projects floating in space, leaning toward the pointer -->
   <section class="hero">
-    <!-- the catalogue film across the whole section, full width and height (Mina 2026-11-30; Google Flow, Veo 3.1
-         Quality, 16:9 1080p): «کاتالوگ پروژه‌های آکس چوب» opens on the left, where the film card was, and project
-         AUX507 rises out of it; the words stay on their glass box on the right. Phones: the film as a card above them. -->
+    <!-- the catalogue film across the whole section, full width and height (Mina 2026-12-06; Google Flow): the
+         catalogue «کاتالوگ پروژه‌های آکس چوب» opens on the left and project AUX507's kitchen pops up out of it; the
+         words stay on the right. One film per theme, the same frame by frame: a dark room at night, a light one by day.
+         Phones: the film as a card above the words. -->
     <div class="hero__scene" id="scene" aria-hidden="true">
       <div class="hero__film">
-        <video id="heroFilm" src="/home/hero-wide.mp4" poster="/home/hero-wide-first.webp" muted playsinline autoplay preload="auto" tabindex="-1"></video>
-        <img class="hero__film-after" src="/home/hero-wide-noupper.webp" alt="" decoding="async" />
+        <video id="heroFilm" muted playsinline autoplay preload="auto" tabindex="-1"></video>
+        <img class="hero__film-after" alt="" decoding="async" />
+        <!-- the theme's film, picked before anything loads (the theme is set in the head): sharp 1920 px (upscaled
+             with Real-ESRGAN from Flow's 720p) on large screens, the light 1376 px file for the phone card -->
+        <script is:inline>(function(){var t=document.documentElement.dataset.theme==='dark'?'dark':'light',s=matchMedia('(max-width: 960px)').matches?'-sm':'',v=document.getElementById('heroFilm'),a=v.nextElementSibling;v.dataset.theme=t;v.poster='/home/hero-film-'+t+'-first.webp';v.src='/home/hero-film-'+t+s+'.mp4';a.src='/home/hero-film-'+t+'-noupper.webp'})()</script>
+        <noscript><img class="hero__film-still" src="/home/hero-film-light-last.webp" alt="" /></noscript>
       </div>
     </div>
     <div class="hero__veil" aria-hidden="true"></div>
@@ -410,7 +415,8 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
       linear-gradient(180deg, #efe7da, #f1ece4 70%, var(--bg)); }
   .hero__glow { position: absolute; inset: -20% -10% auto auto; width: 70vw; height: 90vh; background: radial-gradient(closest-side, rgb(156 194 112 / 0.22), transparent 70%); pointer-events: none; }
   /* the film fills the whole section behind everything; a soft veil over it melts into the page at the bottom */
-  .hero { background: #2b2118; }
+  .hero { background: #d8d3cb; }
+  :global(html[data-theme='dark']) .hero { background: #15120f; }
   .hero__veil { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(24 16 10 / 0.22), rgb(24 16 10 / 0) 30%, rgb(24 16 10 / 0) 72%, color-mix(in srgb, var(--bg) 55%, transparent) 90%, var(--bg)); }
   /* the words straight on the film (Mina 2026-12-02): a dark shade on their side keeps them readable, white text,
      one green accent; nothing big, the glass only on the small tag, the second button and the figures' strip */
@@ -437,8 +443,9 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .stat__n { color: #fff; font-variant-numeric: tabular-nums; }
   .hero__stats dd { margin: 4px 0 0; font-size: 12px; line-height: 1.6; color: rgb(255 255 255 / 0.62); white-space: nowrap; }
   .hero__scene { position: absolute; inset: 0; }
-  .hero__film { position: absolute; inset: 0; overflow: hidden; background: #2b2118; }
-  .hero__film video, .hero__film-after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+  .hero__film { position: absolute; inset: 0; overflow: hidden; background: #d8d3cb; }
+  :global(html[data-theme='dark']) .hero__film { background: #15120f; }
+  .hero__film video, .hero__film-after, .hero__film-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
   .hero__film-after { opacity: 0; pointer-events: none; }
   .hero__stack { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(var(--ry, -16deg)) rotateX(var(--rx, 7deg)); transition: transform 0.9s var(--ease); }
   .c3d { position: absolute; border-radius: 26px; overflow: hidden; background: var(--sand); box-shadow: 0 50px 80px -40px rgb(16 17 20 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.6) inset; transform-style: preserve-3d; transition: transform 1s var(--ease); }
@@ -450,18 +457,18 @@ const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 
   .c3d__tag { position: absolute; bottom: 14px; right: 14px; }
   .hero__floor { position: absolute; left: 10%; right: 6%; bottom: -6%; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgb(16 17 20 / 0.22), transparent); transform: translateZ(-120px) rotateX(80deg); filter: blur(6px); }
   @media (max-width: 960px) {
-    /* behind the card and the words: the blurred kitchen and walnut table, as before */
-    .hero { min-height: 0; padding-top: 110px; flex-direction: column; align-items: stretch; gap: 24px; background: #2b2118 url('/home/hero-plate.webp') 50% 62% / cover no-repeat; }
+    /* behind the card and the words: the film's empty wall and table, blurred (the theme's film) */
+    .hero { min-height: 0; padding-top: 110px; flex-direction: column; align-items: stretch; gap: 24px; }
     /* the words on the same side margins as the rest of the page (the .wrap width) */
     .hero__grid { grid-template-columns: 1fr; gap: 24px; }
     /* the film first as a card, the words under it (Mina 2026-11-29); only the look changes, the H1 stays first in
-       the page. The card is close on the book (Mina 2026-11-30: "seen from far, the right side empty"): it shows the
-       film's area round the book, x 222-1122 and y 262-937 of 1920x1080, so the film is drawn 2.13 times the card's
-       width and moved up and right */
+       the page. The card is close on the book (Mina 2026-11-30: "seen from far, the right side empty") */
     .hero__scene { position: relative; inset: auto; order: -1; width: min(var(--wrap), 100% - 40px); margin-inline: auto; aspect-ratio: 4 / 3; border-radius: 26px; overflow: hidden; box-shadow: 0 40px 70px -40px rgb(40 28 16 / 0.55); }
-    .hero__film video, .hero__film-after { inset: auto; left: -24.67%; top: -38.81%; width: 213.33%; max-width: none; height: 160%; object-fit: cover; }
-    /* phones: the blurred kitchen darker behind the words; no side shade */
-    .hero { background: linear-gradient(rgb(10 11 9 / 0.55), rgb(10 11 9 / 0.72)), #2b2118 url('/home/hero-plate.webp') 50% 62% / cover no-repeat; }
+    /* the card is close on the book and the kitchen: the film's area x 60-920, y 97-742 of 1376x768 */
+    .hero__film video, .hero__film-after, .hero__film-still { inset: auto; left: -6.98%; top: -15.04%; width: 160%; max-width: none; height: 119.07%; object-fit: cover; }
+    /* phones: the blurred wall and table darker behind the words; no side shade */
+    .hero { background: linear-gradient(rgb(10 11 9 / 0.55), rgb(10 11 9 / 0.72)), #d8d3cb url('/home/hero-film-light-plate.webp') 50% 50% / cover no-repeat; }
+    :global(html[data-theme='dark']) .hero { background: linear-gradient(rgb(10 11 9 / 0.55), rgb(10 11 9 / 0.72)), #15120f url('/home/hero-film-dark-plate.webp') 50% 50% / cover no-repeat; }
     .hero__shade { display: none; }
     .hero__copy { max-width: none; }
     /* the two buttons side by side, sharing the row */

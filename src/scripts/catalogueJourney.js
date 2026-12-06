@@ -31,14 +31,10 @@ function homography(src, dst) {
   return `matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,1)`;
 }
 
-// where the upper cabinets are: in the film's last frame (1920x1080, the wide film of 2026-11-30) and in the
-// project photo (1200x800)
-const FILM = [1920, 1080];
-const MINI = [[463, 421], [678, 396], [678, 483], [463, 517]];
-// the book on the table in the film (closed at the start, open at the end), and the table's far edge: the shavings
-// lie on the table round the book
-const BOOK = { x: 672, y: 615, rx: 430, ry: 250 };
-const EDGE = [[0, 590], [1530, 400], [1920, 400]];
+// where the upper cabinets are: in the film's last frame (1376x768, the Flow films of 2026-12-06; the kitchen is seen
+// from the front) and in the project photo (1200x800)
+const FILM = [1376, 768];
+const MINI = [[304, 211], [575, 211], [575, 340], [304, 340]];
 const SLOT = [[378, 222], [823, 222], [823, 362], [378, 362]];
 const rectPts = ([x0, y0, x1, y1]) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 
@@ -232,9 +228,14 @@ export function startCatalogue({ film, video, after, unit, fx, empty, photo, tra
       const t = clamp(sv / sD);
       tr = t;
       sheenAt = t > 0.3 && t < 0.62 ? (t - 0.3) / 0.32 : -1;
-      const O0 = 0.1, O1 = 0.3, H1 = 0.58, C1 = 0.75, X = 0.02, T1 = 0.97; // open over the desk, closed just above the photo (Mina 2026-11-29)
+      const O0 = 0.14, O1 = 0.3, H1 = 0.58, C1 = 0.75, X = 0.02, T1 = 0.97; // open over the desk, closed just above the photo (Mina 2026-11-29)
+      // the film's kitchen is seen from the front (2026-12-06): it leaves from the front, turns to the side (the turn's
+      // frames backwards), then the two clips' closed poses cross-fade and the doors open
+      const F0 = 0.04, F1 = 0.12;
       let tt = 0;
-      if (t < O1) draw(play(cum, 0, M.open1, (t - O0) / (O1 - O0)));
+      if (t < F1) { const f = play(cum, M.turn1, M.turn0, (t - F0) / (F1 - F0)); draw(f); tt = (cumAt(cum, f) - cum[M.turn0]) / (cum[M.turn1] - cum[M.turn0]); }
+      else if (t < O0) drawPair(M.turn0, 0, (t - F1) / (O0 - F1));
+      else if (t < O1) draw(play(cum, 0, M.open1, (t - O0) / (O1 - O0)));
       else if (t < H1) draw(M.open1);
       else if (t < C1) draw(play(cum, M.open1, 0, (t - H1) / (C1 - H1)));
       else if (t < C1 + X) drawPair(0, M.turn0, (t - C1) / X); // the two clips' closed poses, cross-faded
@@ -304,23 +305,7 @@ export function startCatalogue({ film, video, after, unit, fx, empty, photo, tra
   addEventListener('resize', request);
   photo.addEventListener('load', request);
   request();
-  // the film's pixels for a point on screen (the inverse of filmPoint)
-  const toFilm = (x, y) => {
-    const r = film.getBoundingClientRect(), s = Math.max(r.width / FILM[0], r.height / FILM[1]);
-    return [(x - r.left - (r.width - FILM[0] * s) / 2) / s, (y - r.top - (r.height - FILM[1] * s) / 2) / s];
-  };
-  const edgeY = (x) => { for (let i = 1; i < EDGE.length; i++) if (x <= EDGE[i][0]) { const [a, b] = [EDGE[i - 1], EDGE[i]]; return lerp(a[1], b[1], (x - a[0]) / (b[0] - a[0])); } return EDGE[EDGE.length - 1][1]; };
   return {
     request,
-    // the book: where the shavings gather and where the wave runs out from when the kitchen has risen
-    home: () => {
-      const [x, y] = filmPoint()([BOOK.x, BOOK.y]), s = Math.max(film.getBoundingClientRect().width / FILM[0], film.getBoundingClientRect().height / FILM[1]);
-      return { x, y: y + scrollY, r: BOOK.rx * s };
-    },
-    // a point on screen lies on the open table (below its far edge, off the book)
-    onDesk: (x, y) => {
-      const [fx, fy] = toFilm(x, y);
-      return fy > edgeY(fx) + 30 && Math.hypot((fx - BOOK.x) / BOOK.rx, (fy - BOOK.y) / BOOK.ry) > 1;
-    },
   };
 }
