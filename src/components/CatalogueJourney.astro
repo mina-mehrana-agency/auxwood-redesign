@@ -3,17 +3,29 @@
 // «کاتالوگ پروژه‌های آکس چوب» opens and the kitchen of project AUX507 pops up out of it. Scrolling, its upper-cabinet unit lifts out closed, turns to the front
 // on the way and lands on the empty wall of the same project's photo in section 2; pointing at it there makes it
 // come out of the wall, turn and open its doors (src/scripts/catalogueJourney.js). No wood shavings on the hero any
-// more (Mina 2026-12-06). The travel needs a large screen and motion; elsewhere the film just plays.
+// more (Mina 2026-12-06); instead small glass labels come in beside the unit on its way, one after another, in AUX's
+// own words (the project's title, «پنتری» for its pull-out shelves, as AUX's stories call them, and its finish, matte
+// polyurethane, confirmed by AUX through Mina on 2026-12-06). The travel needs a large screen and motion; elsewhere the
+// film just plays.
 ---
 <div class="cj" id="catalogueJourney" aria-hidden="true">
   <canvas class="cj__fx"></canvas>
   <canvas class="cj__unit"></canvas>
+  <span class="cj__tag" data-u="0.02" data-v="0.12" data-dx="-62" data-dy="-44" data-in="0.16" data-out="0.6">پروژه AUX507</span>
+  <span class="cj__tag" data-u="0.1" data-v="0.72" data-dx="-58" data-dy="34" data-in="0.26" data-out="0.66">پنتری</span>
+  <span class="cj__tag" data-u="1" data-v="0.55" data-dx="56" data-dy="32" data-in="0.34" data-out="0.7">پلی اورتان مات</span>
 </div>
 
 <style is:global>
   .cj { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
   .cj__fx { position: absolute; inset: 0; width: 100%; height: 100%; }
   .cj__unit { position: absolute; left: 0; top: 0; transform-origin: 0 0; opacity: 0; will-change: transform, opacity; }
+  /* a label: a small pill of frosted glass with a green dot (where its line meets it), clear on the dark film and on
+     the light page alike; to the left of the unit, so it keeps off the hero's words and figures */
+  .cj__tag { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; line-height: 1.4; white-space: nowrap; color: #1f231c; background: rgb(255 255 255 / 0.62); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 8px 22px rgb(20 18 12 / 0.18); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); opacity: 0; transform-origin: 50% 50%; will-change: transform, opacity; }
+  .cj__tag--r { flex-direction: row-reverse; } /* a tag right of the unit: its dot at the end its line meets */
+  .cj__tag::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #6f9a3e; box-shadow: 0 0 0 3px rgb(111 154 62 / 0.22); }
+  html[data-theme='dark'] .cj__tag { color: #f1eee8; background: rgb(28 26 22 / 0.5); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 8px 22px rgb(0 0 0 / 0.35); }
   /* the unit sits on the project photo: the photo keeps still under it (no pointer tilt) so the two stay aligned */
   html.has-unit .help__media, html.has-unit .help__media .help__a { transform: none !important; }
   .hero .hero__grid { position: relative; z-index: 1; }

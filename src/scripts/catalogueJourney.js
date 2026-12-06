@@ -74,12 +74,11 @@ export function startCatalogue({ film, video, after, unit, fx, empty, photo, tra
   let hv = 0, want = 0, px = -1, py = -1, box = null; // hover: progress 0..1, its target, the pointer, the unit's box
 
   // Round the unit on its way (Mina 2026-11-26: "raw and empty mid-way"): a warm glow and a lift shadow behind it,
-  // a blueprint (dot grid, corner marks, dimension lines) drawn in round it and gone before it lands, wood shavings
-  // shed from the edge it leaves behind, and a light sweep across its doors (drawn into the unit's own canvas).
+  // a blueprint (dot grid, corner marks, dimension lines) drawn in round it and gone before it lands, small glass
+  // labels beside it (Mina 2026-12-06, in place of the falling wood shavings), and a light sweep across
+  // its doors (drawn into the unit's own canvas).
   const fc = fx ? fx.getContext('2d') : null;
-  let fw = 0, fh = 0, sheenAt = -1, lastC = null, chips = null;
-  const parts = [];
-  fetch('/home/shavings.json').then((r) => r.json()).then((map) => { const im = new Image(); im.onload = () => (chips = { im, map }); im.src = '/home/shavings.webp'; }).catch(() => {});
+  let fw = 0, fh = 0, sheenAt = -1;
   const fxSize = () => { if (!fc) return; const d = Math.min(devicePixelRatio || 1, 2); fw = innerWidth; fh = innerHeight; fx.width = Math.round(fw * d); fx.height = Math.round(fh * d); fc.setTransform(d, 0, 0, d, 0, 0); };
   fxSize();
   addEventListener('resize', fxSize);
@@ -109,11 +108,45 @@ export function startCatalogue({ film, video, after, unit, fx, empty, photo, tra
     fc.setLineDash([4, 5]); fc.strokeStyle = ink(0.45); line([cx, tp - 12, cx, tp - 12 + (h + 24) * q]);
     fc.restore();
   }
-  function fxDraw(b, mid, t, dt) {
+  // the labels: small glass tags (.cj__tag in CatalogueJourney.astro, AUX's own words) that come in one after another
+  // on its way, each on a thin leader line from a point on the unit (data-u/v: across/down the unit; data-dx/dy: where
+  // the line ends; data-in/out: when, as travel progress) and go before it lands
+  const tags = [...unit.parentElement.querySelectorAll('.cj__tag')].map((el) => ({ el, u: +el.dataset.u, v: +el.dataset.v, dx: +el.dataset.dx, dy: +el.dataset.dy, a: +el.dataset.in, z: +el.dataset.out, w: 0, h: 0, k: 0, line: null }));
+  for (const g of tags) g.el.classList.toggle('cj__tag--r', g.dx >= 0);
+  const onQuad = (Q, u, v) => {
+    const tx = lerp(Q[0][0], Q[1][0], u), ty = lerp(Q[0][1], Q[1][1], u), bx = lerp(Q[3][0], Q[2][0], u), by = lerp(Q[3][1], Q[2][1], u);
+    return [lerp(tx, bx, v), lerp(ty, by, v)];
+  };
+  function placeTags(Q, t, vis) {
+    for (const g of tags) {
+      const k = vis * smooth((t - g.a) / 0.06) * (1 - smooth((t - g.z + 0.06) / 0.06));
+      if (k < 0.01) { if (g.k) { g.el.style.opacity = '0'; g.k = 0; g.line = null; } continue; }
+      if (!g.w) { g.w = g.el.offsetWidth; g.h = g.el.offsetHeight; }
+      const [ax, ay] = onQuad(Q, g.u, g.v), lx = ax + g.dx, ly = ay + g.dy;
+      const x = g.dx >= 0 ? lx : lx - g.w, y = ly - g.h / 2 + (1 - k) * 8; // the line meets the tag's near end
+      g.el.style.opacity = String(k);
+      g.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(0.92 + 0.08 * k).toFixed(3)})`;
+      g.k = k; g.line = [ax, ay, lx, ly + (1 - k) * 8];
+    }
+  }
+  function leaders() {
+    fc.save(); fc.lineCap = 'round';
+    for (const g of tags) {
+      if (!g.line) continue;
+      const [ax, ay, lx, ly] = g.line, e = [lerp(ax, lx, clamp(g.k * 1.4)), lerp(ay, ly, clamp(g.k * 1.4))]; // drawn out from the unit
+      fc.strokeStyle = `rgba(255, 255, 255, ${0.55 * g.k})`; fc.lineWidth = 3; line([ax, ay, e[0], e[1]]);
+      fc.strokeStyle = `rgba(84, 114, 49, ${0.95 * g.k})`; fc.lineWidth = 1.2; line([ax, ay, e[0], e[1]]);
+      fc.beginPath(); fc.arc(ax, ay, 3.5, 0, Math.PI * 2); fc.fillStyle = `rgba(255, 255, 255, ${g.k})`; fc.fill();
+      fc.lineWidth = 1.5; fc.strokeStyle = `rgba(84, 114, 49, ${g.k})`; fc.stroke();
+    }
+    fc.restore();
+  }
+  function fxDraw(b, mid, t) {
     if (!fc) return;
     fc.clearRect(0, 0, fw, fh);
-    if (!b) { parts.length = 0; lastC = null; return; }
-    const cx = (b.l + b.r) / 2, cy = (b.t + b.b) / 2, w = b.r - b.l, h = b.b - b.t;
+    leaders();
+    if (!b) return;
+    const cx = (b.l + b.r) / 2, cy = (b.t + b.b) / 2, w = b.r - b.l;
     if (mid > 0.01) {
       const g = fc.createRadialGradient(cx, cy, 0, cx, cy, w * 0.8);
       g.addColorStop(0, `rgba(244, 222, 180, ${0.5 * mid})`); g.addColorStop(0.55, `rgba(244, 222, 180, ${0.18 * mid})`); g.addColorStop(1, 'rgba(244, 222, 180, 0)');
@@ -124,31 +157,6 @@ export function startCatalogue({ film, video, after, unit, fx, empty, photo, tra
       fc.fillStyle = sg; fc.fillRect(-w, -w, w * 2, w * 2); fc.restore();
       const bp = smooth((t - 0.06) / 0.28) * (1 - smooth((t - 0.7) / 0.2));
       if (bp > 0.01) blueprint(b, bp);
-    }
-    // the trail: a few shavings fall from the edge it leaves behind while it moves
-    if (chips && mid > 0.15 && lastC) {
-      const vx = cx - lastC.x, vy = cy - lastC.y, sp = Math.hypot(vx, vy) || 1;
-      let n = Math.min(3, Math.floor(sp / 9 + Math.random()));
-      while (n-- > 0 && parts.length < 60) {
-        const e = chips.map[Math.floor(Math.random() * chips.map.length)];
-        parts.push({
-          x: cx - (vx / sp) * w * 0.45 + (Math.random() - 0.5) * w * 0.5, y: cy - (vy / sp) * h * 0.45 + (Math.random() - 0.3) * h * 0.6,
-          vx: -vx * 6 + (Math.random() - 0.5) * 60, vy: -vy * 6 - 40 - Math.random() * 60, r: Math.random() * 6.3, vr: (Math.random() - 0.5) * 8,
-          s: 9 + Math.random() * 9, e, life: 0, max: 1.1 + Math.random() * 0.8,
-        });
-      }
-    }
-    lastC = mid > 0.01 ? { x: cx, y: cy } : null;
-    for (let i = parts.length - 1; i >= 0; i--) {
-      const q = parts[i];
-      q.life += dt;
-      if (q.life > q.max) { parts.splice(i, 1); continue; }
-      q.vy += 520 * dt; q.vx *= 1 - dt * 1.2; q.x += q.vx * dt; q.y += q.vy * dt; q.r += q.vr * dt;
-      const [sx, sy, sw, sh] = q.e, k = q.s / Math.max(sw, sh);
-      fc.save(); fc.globalAlpha = 1 - smooth((q.life - q.max * 0.55) / (q.max * 0.45));
-      fc.translate(q.x, q.y); fc.rotate(q.r); fc.scale(1, 0.4 + 0.6 * Math.abs(Math.cos(q.life * 5 + q.r)));
-      fc.drawImage(chips.im, sx, sy, sw, sh, (-sw * k) / 2, (-sh * k) / 2, sw * k, sh * k);
-      fc.restore();
     }
   }
   const finishFilm = () => { if (ended) return; ended = true; if (video.duration && video.currentTime < video.duration - 0.05) { video.pause(); video.currentTime = video.duration; } request(); };
@@ -257,8 +265,8 @@ export function startCatalogue({ film, video, after, unit, fx, empty, photo, tra
     empty.style.opacity = String(wall);
     const xs = Q.map((p) => p[0]), ys = Q.map((p) => p[1]);
     box = { l: Math.min(...xs), r: Math.max(...xs), t: Math.min(...ys), b: Math.max(...ys) };
-    fxDraw(hv > 0 || !show ? null : box, mid, tr, dt);
-    if (parts.length) request(); // the falling shavings keep moving after the page stops
+    placeTags(Q, tr, hv > 0 ? 0 : show);
+    fxDraw(hv > 0 || !show ? null : box, mid, tr);
     hit();
   }
   const request = () => { if (!raf) raf = requestAnimationFrame(update); };
